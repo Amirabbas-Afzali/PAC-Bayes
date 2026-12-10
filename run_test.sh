@@ -10,5 +10,6 @@
 #SBATCH --gpus=1
 
 echo "Job $SLURM_JOB_ID started on $(hostname) at $(date)"
+module load cray-python
 python3 test_isambard.py
 echo "Job finished at $(date)"
