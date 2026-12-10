@@ -1,0 +1,271 @@
+{
+ "0": {
+  "condition_id": 0,
+  "name": "A_main",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "1": {
+  "condition_id": 1,
+  "name": "B_main",
+  "gen": "B",
+  "kwargs": {
+   "n": 14,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "2": {
+  "condition_id": 2,
+  "name": "A_wmin0.10_a0.0",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.1,
+   "a": 0.0
+  }
+ },
+ "3": {
+  "condition_id": 3,
+  "name": "A_wmin0.10_a0.4",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.1,
+   "a": 0.4
+  }
+ },
+ "4": {
+  "condition_id": 4,
+  "name": "A_wmin0.10_a0.8",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.1,
+   "a": 0.8
+  }
+ },
+ "5": {
+  "condition_id": 5,
+  "name": "A_wmin0.20_a0.0",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.2,
+   "a": 0.0
+  }
+ },
+ "6": {
+  "condition_id": 6,
+  "name": "A_wmin0.20_a0.4",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.2,
+   "a": 0.4
+  }
+ },
+ "7": {
+  "condition_id": 7,
+  "name": "A_wmin0.20_a0.8",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "8": {
+  "condition_id": 8,
+  "name": "A_wmin0.35_a0.0",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.35,
+   "a": 0.0
+  }
+ },
+ "9": {
+  "condition_id": 9,
+  "name": "A_wmin0.35_a0.4",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.35,
+   "a": 0.4
+  }
+ },
+ "10": {
+  "condition_id": 10,
+  "name": "A_wmin0.35_a0.8",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.35,
+   "a": 0.8
+  }
+ },
+ "11": {
+  "condition_id": 11,
+  "name": "A_wmin0.50_a0.0",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.5,
+   "a": 0.0
+  }
+ },
+ "12": {
+  "condition_id": 12,
+  "name": "A_wmin0.50_a0.4",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.5,
+   "a": 0.4
+  }
+ },
+ "13": {
+  "condition_id": 13,
+  "name": "A_wmin0.50_a0.8",
+  "gen": "A",
+  "kwargs": {
+   "n": 14,
+   "w_min": 0.5,
+   "a": 0.8
+  }
+ },
+ "14": {
+  "condition_id": 14,
+  "name": "B_homog",
+  "gen": "B",
+  "kwargs": {
+   "n": 14,
+   "K": 3,
+   "rho": 1.0,
+   "kappa": 0.0
+  }
+ },
+ "15": {
+  "condition_id": 15,
+  "name": "B_mild",
+  "gen": "B",
+  "kwargs": {
+   "n": 14,
+   "K": 3,
+   "rho": 0.7,
+   "kappa": 0.4
+  }
+ },
+ "16": {
+  "condition_id": 16,
+  "name": "B_n8",
+  "gen": "B",
+  "kwargs": {
+   "n": 8,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "17": {
+  "condition_id": 17,
+  "name": "B_n32",
+  "gen": "B",
+  "kwargs": {
+   "n": 32,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "18": {
+  "condition_id": 18,
+  "name": "A_largen32",
+  "gen": "A",
+  "kwargs": {
+   "n": 32,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "19": {
+  "condition_id": 19,
+  "name": "A_largen64",
+  "gen": "A",
+  "kwargs": {
+   "n": 64,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "20": {
+  "condition_id": 20,
+  "name": "A_largen128",
+  "gen": "A",
+  "kwargs": {
+   "n": 128,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "21": {
+  "condition_id": 21,
+  "name": "A_largen256",
+  "gen": "A",
+  "kwargs": {
+   "n": 256,
+   "w_min": 0.2,
+   "a": 0.8
+  }
+ },
+ "22": {
+  "condition_id": 22,
+  "name": "B_largen32",
+  "gen": "B",
+  "kwargs": {
+   "n": 32,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "23": {
+  "condition_id": 23,
+  "name": "B_largen64",
+  "gen": "B",
+  "kwargs": {
+   "n": 64,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "24": {
+  "condition_id": 24,
+  "name": "B_largen128",
+  "gen": "B",
+  "kwargs": {
+   "n": 128,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ },
+ "25": {
+  "condition_id": 25,
+  "name": "B_largen256",
+  "gen": "B",
+  "kwargs": {
+   "n": 256,
+   "K": 3,
+   "rho": 0.2,
+   "kappa": 0.8
+  }
+ }
+}

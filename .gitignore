@@ -1,0 +1,20 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Run logs
+*.log
+logs/
+
+# Large generated data and results (regenerable by the run scripts)
+*.npz
+*.csv.gz
+**/results/*.csv
+
+# Third-party papers (reference only, not needed to run code)
+papers/
+
+# Local editor / Claude settings
+.claude/settings.local.json
+.vscode/

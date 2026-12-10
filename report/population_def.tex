@@ -1,0 +1,62 @@
+% ==========================================================================
+% Population definition -- append to the end of \section{Setup},
+% after the "Exact selection" paragraph.
+%
+% Optional preamble addition (used below; write it out longhand if you prefer
+% not to add a macro):
+%   \newcommand{\Cagg}{\overline{\mathcal{C}}}
+% ==========================================================================
+
+\paragraph{Populations.}
+Part~I treats a single judge. Part~II replaces it by a population of user types,
+which we fix here so both parts share one vocabulary.
+
+\begin{definition}[Population]
+\label{def:population}
+A \emph{population} is a triple $\mathcal{P} = (R, w, \piref)$ consisting of
+\begin{itemize}
+\item a reward matrix $R \in \R^{n \times |U|}$, whose column
+  $r_u := R_{\cdot u}$ is the reward function of user type $u \in U$;
+\item type weights $w \in \Delta^{|U|}$, giving the share of the population
+  holding each type;
+\item a reference policy $\piref$.
+\end{itemize}
+The type is unobservable at serving time, so a single universal policy must be
+deployed.
+\end{definition}
+
+All three components are needed: $w$ says how the population is divided, $R$
+says what the divisions want, and $\piref$ fixes the comparison distribution
+against which calibrated rewards are measured --- changing $\piref$ alone
+changes every $\mathcal{C}_{r_u,\piref}$ with $R$ and $w$ held fixed.
+
+Two scalar summaries of a population recur, and they are \emph{not}
+interchangeable:
+\begin{equation}
+\rbar \;:=\; R\,w \;=\; \sum_{u \in U} w_u\, r_u ,
+\qquad\qquad
+\Cagg \;:=\; \sum_{u \in U} w_u\, \mathcal{C}_{r_u,\piref} .
+\label{eq:aggregates}
+\end{equation}
+The first is the \emph{pooled} reward --- what a single reward model trained on
+preference data pooled across annotators estimates. The second is the population
+average of the per-type \emph{calibrated} rewards. In general
+\begin{equation}
+\mathcal{C}_{\rbar,\piref} \;\neq\; \Cagg ,
+\label{eq:noncommute}
+\end{equation}
+that is, calibration does not commute with aggregation: one may
+\emph{average the calibrations} or \emph{calibrate the average}, and the two
+give different objects. Since calibration annihilates monotone transforms
+(\citealp{infalign}, Lemma 3), $\Cagg$ is invariant to rescaling any single
+type's reward whereas $\rbar$ is not; the discrepancy is therefore driven by
+dispersion in reward \emph{scale} across types.
+Section~\ref{sec:nbc} shows $\Cagg$ is the inference-aware optimum at
+$T = \mathrm{id}$ and identifies it with the Normalized Borda Count of
+\citet{shirali}.
+
+Part~I is the special case $|U| = 1$, where $\rbar = r$ and
+$\Cagg = \mathcal{C}_{r,\piref}$ coincide and \eqref{eq:noncommute} is vacuous.
+Throughout, the selector defaults to the pooled reward, $\rhat = \rbar$, this
+being what a deployed reranker trained on pooled preferences would score with;
+Section~\ref{sec:h3} varies it.

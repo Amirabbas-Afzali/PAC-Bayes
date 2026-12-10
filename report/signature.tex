@@ -1,0 +1,215 @@
+% ==========================================================================
+% The population signature -- the claim that H1, H2 and H4 are one statement.
+% Place after \section{Setup} (i.e. after population_def.tex) and before H1.
+%
+% Uses the macros already in main.tex:
+%   \piref \rhat \rbar \BoN \KL \sig \R \E \Cagg
+% Needs two new ones:
+%   \newcommand{\id}{\mathrm{id}}
+%   \newcommand{\Pop}{\mathcal{P}}
+% ==========================================================================
+
+\subsection{The population signature}
+\label{sec:signature}
+
+Findings H1--H5 are measurements of a single object. This subsection defines it
+and states in what sense it is sufficient; each later finding is then a
+functional of it, as summarised in Table~\ref{tab:signature}.
+
+\paragraph{Calibrated-pooled coordinates.}
+Fix an inference budget $N$ and the default selector $\rhat = \rbar$. Write
+\begin{equation}
+v(y) \;:=\; \mathcal{C}_{\rbar,\piref}(y)
+\;=\; G(y) + \tfrac{1}{2}\piref(y),
+\qquad
+G(y) = \!\!\sum_{z\,:\,\rbar(z) < \rbar(y)}\!\! \piref(z),
+\label{eq:vcoord}
+\end{equation}
+the calibrated pooled reward, which we use as a coordinate on $Y$. When $\rbar$
+has distinct values $v$ is strictly increasing in $\rbar$ and hence injective,
+so we may define the \emph{population curve}
+\begin{equation}
+\gamma_N \;:\; v(Y) \to [0,1],
+\qquad
+\gamma_N\bigl(v(y)\bigr) \;:=\; c_N(y)
+\;=\; \sum_{u \in U} w_u\, \mathcal{C}_{r_u,\,\piref^{\BoN(N)}}(y).
+\label{eq:curve}
+\end{equation}
+Note $H(y) = v(y) + \tfrac12\piref(y)$ and $G(y) = v(y) - \tfrac12\piref(y)$, so
+the pair $(\piref, v)$ already carries everything the exact selection map
+\eqref{eq:bonmap} consumes.
+
+\begin{definition}[Signature]
+\label{def:signature}
+The \emph{signature} of a population $\Pop = (R,w,\piref)$ at budget $N$ is
+\[
+\Sigma_N(\Pop) \;:=\; \bigl(\piref,\; v,\; \gamma_N\bigr),
+\]
+that is: the reference policy, the calibrated-pooled coordinate, and the curve
+\eqref{eq:curve} read in that coordinate.
+\end{definition}
+
+\paragraph{Two reductions.}
+Both are immediate; together they give Proposition~\ref{prop:sufficiency}.
+
+\begin{lemma}[The objective scores through $c_N$]
+\label{lem:scores}
+For $T = \BoN(N)$ and any $\pi$,
+\[
+\sum_{u \in U} w_u\, W^{T}_{r_u}(\pi \succ \piref)
+\;=\; \E_{y \sim \pi^{T}}\bigl[\,c_N(y)\,\bigr],
+\]
+and hence
+$J(\pi) = \E_{y \sim \pi^{T}}[\,c_N(y)\,] - \beta\,\KL(\pi \,\|\, \piref)$.
+\end{lemma}
+
+\begin{proof}
+Each $W^{T}_{r_u}(\pi \succ \piref) = \E_{y\sim\pi^T}[\mathcal{C}_{r_u,\piref^T}(y)]$
+by definition; exchange the finite sum over $u$ with the expectation.
+\end{proof}
+
+\begin{lemma}[The selection map sees only the $v$-ordering]
+\label{lem:map}
+The operator $\pi \mapsto \pi^{\BoN(N)}$ depends on $\Pop$ only through the
+ordering of $Y$ induced by $v$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:bonmap}, $\pi^{\BoN(N)}(y)$ is determined by $\pi$ and by the
+cumulative masses of $\pi$ taken in $\rhat$-order. Since $v$ is strictly
+increasing in $\rhat = \rbar$, the $v$-ordering is the $\rhat$-ordering.
+\end{proof}
+
+\begin{proposition}[Sufficiency]
+\label{prop:sufficiency}
+Fix $N$ and $\beta > 0$, and let $\Pop, \Pop'$ be populations on the same
+response set $Y$, each using its own pooled selector. If
+\[
+\text{(i)}\;\; \piref' = \piref,
+\qquad
+\text{(ii)}\;\; v' \;\text{and}\; v \;\text{induce the same ordering of } Y,
+\qquad
+\text{(iii)}\;\; c_N' = c_N,
+\]
+then $J_{\Pop'} \equiv J_{\Pop}$ as functions on $\Delta(Y)$. In particular the
+two populations have the same optimal policy, the same win-rate/$\KL$ frontier,
+and the same optimal transformation $\Phi$. Conditions (i)--(iii) are exactly
+the statement $\Sigma_N(\Pop') = \Sigma_N(\Pop)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:map} and (i)--(ii) the two populations induce the same map
+$\pi \mapsto \pi^{\BoN(N)}$. By Lemma~\ref{lem:scores} and (iii) they assign the
+same value to the reward term, for every $\pi$. The regulariser
+$\KL(\pi\|\piref)$ depends on $\Pop$ only through $\piref$, fixed by (i). Note
+that the rewards $R$, the weights $w$ and the number of user types $|U|$ appear
+nowhere in the resulting expression.
+\end{proof}
+
+\begin{corollary}[Continuous limit]
+\label{cor:continuum}
+For continuous language models $v_{\#}\piref = \mathrm{Unif}[0,1]$
+(\citealp{infalign}, Lemma 4), so the first two components of $\Sigma_N$ are
+universal and the population enters the objective \emph{only} through the curve
+$\gamma_N$.
+\end{corollary}
+
+\paragraph{When is the curve trivial?}
+
+\begin{definition}[Ordinal homogeneity]
+\label{def:ordhom}
+$\Pop$ is \emph{ordinally homogeneous} if all $r_u$, $u \in U$, induce the same
+ordering of $Y$.
+\end{definition}
+
+\begin{proposition}[Identity curve]
+\label{prop:identity}
+If $\Pop$ is ordinally homogeneous then $\mathcal{C}_{r_u,\piref} =
+\mathcal{C}_{\rbar,\piref}$ for every $u$, hence $\Cagg =
+\mathcal{C}_{\rbar,\piref}$ and $\gamma_1 = \id$. More generally
+$\gamma_N = \gamma_N^{\star}$, a function of $(N, \piref)$ alone and not of
+$(R,w)$.
+\end{proposition}
+
+\begin{proof}
+A common ordering makes each $r_u$ a strictly monotone transform of $\rbar$ on
+$Y$, and calibration annihilates monotone transforms
+(\citealp{infalign}, Lemma 3). Then $c_N = \mathcal{C}_{\rbar,\piref^{\BoN(N)}}$,
+which by Lemma~\ref{lem:map} is determined by $\piref$ and the $v$-ordering.
+\end{proof}
+
+This is \citet{infalign}'s model-agnostic property (Theorem 2) restated: the
+transformation $\Phi$ may be tuned on one model and deployed on another
+precisely because, in the homogeneous case, the curve is universal.
+
+\begin{corollary}[Reward scale is inert under ordinal homogeneity]
+\label{cor:scale}
+If $\Pop$ is ordinally homogeneous, $\Sigma_N(\Pop)$ is invariant under
+$r_u \mapsto \lambda_u r_u$ for any $\lambda_u > 0$.
+\end{corollary}
+
+\begin{proof}
+Positive rescaling preserves each $r_u$'s ordering, hence preserves the ordering
+of any positive combination, so $\rbar$ and $v$ are unchanged; each
+$\mathcal{C}_{r_u,\cdot}$ is unchanged by \citet{infalign}, Lemma 3.
+\end{proof}
+
+\noindent
+Corollary~\ref{cor:scale} is a sharp prediction about the generator
+\eqref{eq:h1pop}: at $\rho = 1$ the knob $\kappa$ must have \emph{no} effect
+whatsoever. Section~\ref{sec:h1} confirms it to machine precision.
+
+\begin{remark}[The curve, not homogeneity, is the operative condition]
+\label{rem:converse}
+The converse of Proposition~\ref{prop:identity} fails: $\gamma_1 = \id$ can hold
+by cancellation between types with different orderings. The condition that
+governs the results below is therefore a property of $\gamma_N$, not of the type
+profile --- which is why sorting populations by ``how heterogeneous'' they are
+is the wrong axis, and distance in curve space is the right one.
+\end{remark}
+
+% --------------------------------------------------------------------------
+
+\paragraph{What each finding measures.}
+Proposition~\ref{prop:sufficiency} turns the findings into functionals of one
+object. H1, H2 and H4 are functionals of the curve itself; H5 measures what
+moves it, and H3 its decomposition across types.
+
+\begin{table}[h]
+\centering
+\caption{Each finding as a functional of the signature $\Sigma_N$.}
+\label{tab:signature}
+\small
+\begin{tabular}{llp{0.40\linewidth}}
+\toprule
+ & question about $\Sigma_N$ & functional \\
+\midrule
+H1 & Does the curve \emph{transfer}? &
+$\mathrm{dist}\bigl(\gamma_N^{A},\, \gamma_N^{B}\bigr)$ across populations;
+transfer loss is zero when $\Sigma_N(A) = \Sigma_N(B)$ \\[4pt]
+H2 & How far is the curve from the \emph{identity}? &
+$d_{\mathrm{het}}$: cost of scoring by $v$ rather than $\gamma_N$.
+$d_{\mathrm{tot}} - d_{\mathrm{het}}$: distance from $\gamma_N$ to the
+CTRL family $\{\Phi_t\}$ \\[4pt]
+H3 & What does the $w$-average \emph{hide}? &
+dispersion of the per-type terms $\mathcal{C}_{r_u,\piref^{\BoN(N)}}$ whose
+$w$-average is $c_N$ \\[4pt]
+H4 & How far does the curve \emph{move} with $N$? &
+$N \mapsto \gamma_N$; drift of $\arg\max \gamma_N$, and the limit
+$\gamma_\infty$ \\[4pt]
+H5 & What \emph{drives} that motion? &
+$\mathrm{TV}\bigl(\piref^{\BoN(N)},\, \piref\bigr)$, the shift in the
+alternatives distribution defining $\gamma_N$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Two consequences are worth stating before the experiments. First, the
+homogeneous rows of every table below are not merely controls but instances of
+Proposition~\ref{prop:identity}, and must return the universal curve exactly.
+Second, since $\mathcal{C}_{r_u,D}(y) = \Pr_{z \sim D}(y \succ z \mid u)$ is a
+preference probability rather than a reward, $\gamma_N$ is estimable from
+offline rollouts of $\piref$ and anonymous pairwise labels --- no reward-model
+inversion, no policy training, and one rollout pool serves every $N$ by
+reweighting with \eqref{eq:bonmap}.

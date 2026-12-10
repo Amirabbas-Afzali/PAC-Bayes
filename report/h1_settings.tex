@@ -1,0 +1,127 @@
+% ==========================================================================
+% Experimental settings for Table \ref{tab:h1}  (H1, transfer test of Thm. 2)
+% Drop-in replacement for the setup text preceding the table.
+% Uses the macros already defined in main.tex:
+%   \piref \rhat \rbar \BoN \KL \sig \R \E
+% ==========================================================================
+
+\paragraph{Population model.}
+A \emph{population} is a triple $(R, w, \piref)$ with $R \in \R^{n \times |U|}$
+the per-type rewards, $w \in \Delta^{|U|}$ the type weights and $\piref$ the
+reference policy. Populations are sampled as
+\begin{align}
+g &\sim \mathcal{N}(0, I_n), \qquad
+E \sim \mathcal{N}(0, I_{n \times |U|}), \qquad
+\varepsilon \sim \mathcal{N}(0, I_{|U|}), \nonumber\\[2pt]
+Z &= \sqrt{\rho}\; g\,\mathbf{1}^\top \;+\; \sqrt{1-\rho}\; E,
+\qquad
+R_{\cdot u} = e^{\kappa \varepsilon_u}\, Z_{\cdot u},
+\label{eq:h1pop}\\[2pt]
+w &\sim \mathrm{Dir}(5 \cdot \mathbf{1}_{|U|}), \qquad
+\piref \sim \mathrm{Dir}(2 \cdot \mathbf{1}_{n}), \qquad
+\rhat = \rbar = R\,w . \nonumber
+\end{align}
+Two knobs are separated deliberately. The correlation $\rho$ controls how much
+the types agree on the \emph{ordering} of responses ($\rho = 1$ gives identical
+orderings), while $\kappa$ controls the dispersion of per-type reward
+\emph{scale}. Since calibration annihilates monotone transforms
+(\citealp{infalign}, Lemma 3), $\kappa$ is what separates $\rbar$ from the Borda
+aggregate, whereas $\rho$ is what makes the type profile informative beyond any
+scalar summary; H2 shows they drive the gap differently.
+
+At $\rho = 1, \kappa = 0$ every column of $R$ equals $g$, so all types coincide
+and $\rbar = g$ irrespective of $w$. Two populations drawn under that setting
+therefore differ in \emph{exactly} $r$ and $\piref$ --- the two quantities
+Theorem 2 asserts the win-rate/KL tradeoff is independent of. This is the null
+condition.
+
+\paragraph{Transfer protocol.}
+Within each condition we draw $P = 8$ populations from \eqref{eq:h1pop} and use
+all $P(P-1) = 56$ ordered pairs, writing $A$ for the \emph{donor} on which
+$\Phi$ is fitted and $B$ for the \emph{target} on which it is deployed. For
+each pair and each $\beta$ in the grid:
+\begin{enumerate}
+\item Solve $A$ to its optimum $\pi^\ast_A$ and read off the transformation it
+  implies, $R_A = \beta \log(\pi^\ast_A / \piref^A)$, centred as
+  $R_A \leftarrow R_A - \E_{\piref^A}[R_A]$ and recorded as points on the
+  $\mathcal{C}_{\rbar_A, \piref^A}$ axis. Call the resulting map $\Phi_A$,
+  extended between recorded points by linear interpolation and held constant
+  outside their range.
+\item Deploy it on $B$:
+  $\;\pi_{A \to B} \propto \piref^B \exp\bigl(\Phi_A(\mathcal{C}_{\rbar_B,
+  \piref^B})/\beta\bigr)$.
+\item Solve $B$ to its own optimum $\pi^\ast_B$.
+\end{enumerate}
+Both policies are then evaluated under $B$'s objective. Note $\Phi_A$ is fitted
+and applied at the \emph{same} $\beta$, so no $\beta$-mismatch contributes to
+the measured loss; the comparison isolates the change of population.
+
+\paragraph{Loss statistic.}
+Let $F_B$ denote $B$'s own frontier, i.e.\ the map from $\KL$ to win rate
+obtained from $\{(\KL(\pi^\ast_B \| \piref^B),\, W_B(\pi^\ast_B))\}_\beta$ by
+linear interpolation, and let $\mathcal{K}$ be the range of $\KL$ values
+attained by \emph{both} frontiers. The transfer loss of the pair is the
+worst-case vertical deficit over that range,
+\begin{equation}
+L(A \!\to\! B) \;=\;
+\max_{k \in \mathcal{K}}
+\Bigl[\, F_B(k) \;-\; W_B\bigl(\pi_{A \to B}\big|_{\KL = k}\bigr) \Bigr],
+\label{eq:h1loss}
+\end{equation}
+in units of win rate --- the same quantity \citet{infalign} plot. Each of the
+$56$ pairs contributes one such number, already maximised over the frontier;
+the table's mean, median and worst are taken over pairs.
+
+\paragraph{Solver and parameters.}
+Optima are computed by multi-start L-BFGS in a softmax parametrization with
+analytic gradients, $16$ restarts, sweeping $\beta$ in descending order with the
+previous solution as a warm start.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+responses $n$ & $14$ \\
+user types $|U|$ & $3$ \\
+inference procedure & Best-of-$N$, $N = 8$, selector $\rhat = \rbar$ \\
+populations per condition $P$ & $8$ (ordered pairs: $56$) \\
+$\beta$ grid & $10$ points, geometric on $[0.01,\, 0.8]$ \\
+restarts per solve & $16$, $\beta$-annealed warm start \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% --------------------------------------------------------------------------
+% Table, with the second knob exposed rather than folded into the row label
+% --------------------------------------------------------------------------
+
+\begin{table}[h]
+\centering
+\caption{Transfer loss \eqref{eq:h1loss} when $\Phi$ fitted on one population is
+deployed on another and evaluated under the target's own objective at matched
+KL. Theorem 2 predicts $0$. All $56$ ordered donor/target pairs per condition.
+Note that $\rho$ and $\kappa$ vary together across rows, so the trend should not
+be read as an effect of ordering disagreement alone; H2 separates them.}
+\label{tab:h1}
+\begin{tabular}{lcccccc}
+\toprule
+condition & $\rho$ & $\kappa$ & mean loss & s.e.m. & median & worst \\
+\midrule
+homogeneous & $1.0$ & $0.0$ & $0.0206$ & $0.0049$ & $\mathbf{3 \times 10^{-6}}$ & $0.1235$ \\
+mild        & $0.7$ & $0.4$ & $0.0592$ & $0.0184$ & $0.0062$ & $0.5631$ \\
+strong      & $0.2$ & $0.8$ & $0.0838$ & $0.0185$ & $0.0155$ & $0.5246$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Two caveats on the table]
+\label{rem:h1caveats}
+The $56$ pairs are not independent: they are built from $8$ populations, each
+appearing as donor and as target seven times. The quoted s.e.m., computed
+across pairs, is therefore optimistic by roughly $\sqrt{7}$; a
+population-level bootstrap would be the correct interval. The mean/median
+separation is far larger than that correction, but the error bars in
+Figure~\ref{fig:h1} should be read as indicative. Second, the nonzero
+\emph{mean} in the homogeneous row is finite-$n$ discretization --- Theorem 2
+assumes continuous language models --- and is driven by a small number of
+pairs; the median of $3\times10^{-6}$ is the theorem holding exactly.
+\end{remark}
