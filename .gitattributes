@@ -1,0 +1,3 @@
+# Keep Linux line endings so scripts run on Isambard
+*.sh text eol=lf
+*.py text eol=lf
