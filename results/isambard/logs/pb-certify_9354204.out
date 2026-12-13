@@ -1,0 +1,15 @@
+Job 9354204 (pb-certify) started on nid010029 at Sun Dec 13 18:12:13 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/tinylora_u1_svdr4_tied_n_*_s_1
+Uninstalled 1 package in 12ms
+Installed 1 package in 17ms
+Traceback (most recent call last):
+  File "/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/certify_preference.py", line 150, in <module>
+    main()
+  File "/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/certify_preference.py", line 112, in main
+    F, meta = load_fisher(args.fisher_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/certify_preference.py", line 51, in load_fisher
+    with open(os.path.join(fisher_dir, "fisher_meta.json")) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/tinylora_u1_svdr4_tied_s_1/fisher_meta.json'
