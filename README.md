@@ -21,8 +21,10 @@ the reference judge, through its Fisher).
 | `src/preference/diagnostics.py` | Real-scale checks of the Fisher |
 | `src/compute_fisher.py` | CLI: Fisher of a judge in an adapter frame, with `--checks` |
 | `src/certify_preference.py` | CLI: re-certify a finished run with Lamb's code and the preference codes |
-| `scripts/arc/` | Slurm jobs for Oxford ARC, steps 01 to 04 |
-| `tests/` | 53 CPU tests on tiny random Llama judges built with Lamb's own `build_adapter` |
+| `src/preference/subsample.py` | Nested random subsets of the training pool (`run_pipeline.py --n_train`) |
+| `src/collect_results.py` | One CSV over all runs, u, n and bit widths |
+| `scripts/isambard/` | Slurm jobs for Isambard-AI (header of `run_test.sh`), steps 00 to 04 and `submit_all.sh` |
+| `tests/` | 57 CPU tests on tiny random Llama judges built with Lamb's own `build_adapter` |
 
 ## How the code maps to the proposal
 
@@ -49,18 +51,27 @@ decoding against Lamb's quantiser bit for bit; Lemma 2 against exact Gaussian ce
 and per-coordinate widths); Kraft; the tilted-prior normaliser; Lemma 3; Proposition 1; the grid
 cost; kl⁻¹ against Lamb's Newton solver; Occam-bound coverage by simulation; and both CLIs end to end.
 
-## Running on ARC
+## Changes to Lamb et al.'s files
 
-Clone under `$DATA`, `uv sync` on a login node, accept the Llama Guard licence and
-`uv run huggingface-cli login`, check the ASSUMPTION lines in `scripts/arc/env.sh`, then from the
-repo root:
+Only `run_pipeline.py` (new `--n_train`, `--subsample_seed`; run name gains `_ss<seed>` when the seed
+is not 0) and `run_brier_bounds.py` (applies the same subsample, read from the run's config, so the
+Brier bound is on the same S). Without `--n_train` both behave exactly as before.
+
+## Running on Isambard-AI
+
+Once, on a login node from the repo root: `module load cray-python`, install uv
+(`curl -LsSf https://astral.sh/uv/install.sh | sh`), `uv sync` (the first time it regenerates
+`uv.lock` to take torch's CUDA build for aarch64 from download.pytorch.org; commit that lock), accept the Llama Guard licence and
+`uv run huggingface-cli login`. Then:
 
 ```bash
-sbatch scripts/arc/01_zero_shot.sh      # zero-shot risk, Aegis and BeaverTails
-sbatch scripts/arc/02_lora_gt_aegis.sh  # Lamb's LoRA-GT, u = 1, 2, 4, bits 2, 3, 4 (array)
-sbatch scripts/arc/03_fisher_aegis.sh   # Fisher per frame + checks (after 02 for the adapter KL check)
-bash   scripts/arc/04_certify_aegis.sh  # CPU, seconds: the comparison table
+bash scripts/isambard/submit_all.sh
 ```
 
-Outputs land under `experiments/<dataset>/<model>/`: `baseline/`, Lamb's run directories (now with
-`preference_results.json` per bit width), and `fisher/<frame>/fisher.npz` + `fisher_meta.json`.
+which queues, with dependencies: `00_smoke` (CUDA, vLLM, Hugging Face access, tests) → `01_zero_shot`
+and `02_lora_gt_aegis` (18 tasks: u ∈ {1, 2, 4} × n ∈ {500, 1k, 2k, 4k, 8k, full}) → `03_fisher_aegis`
+(3 tasks, with checks including each trained adapter's true KL) → `04_certify_aegis`, which writes
+`preference_summary.csv`. Each step can also be submitted alone with `sbatch`.
+
+Outputs land under `experiments/<dataset>/<model>/`: `baseline/`, Lamb's run directories (with
+`preference_results.json` per bit width), `fisher/<frame>/fisher.npz` + `fisher_meta.json`, and the CSV.

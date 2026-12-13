@@ -17,6 +17,7 @@ from transformers import set_seed
 
 from adapters.build import load_adapter
 from bounds import hypothesis_bits, pac_bayes_bounds, validation_bounds
+from preference.subsample import subsample_pool
 from quantisation import SCALE_SEARCH_MAX_BITS, quantise
 from training import max_token_length, train_model
 from utils.data import DATASETS, MAX_MODEL_LEN, load_splits, train_val_split
@@ -65,6 +66,13 @@ def parse_args():
         "--beta", type=float, default=0.05, help="Bound failure probability."
     )
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument(
+        "--n_train",
+        type=int,
+        default=None,
+        help="[preference] Use a fixed random subset of this size as the training pool S.",
+    )
+    p.add_argument("--subsample_seed", type=int, default=0)
     p.add_argument("--output_root", default="./experiments")
     args = p.parse_args()
     args.quant_bits = [int(b) for b in args.quant_bits.split(",")]
@@ -85,7 +93,8 @@ def run_name(args, n_train: int) -> str:
     else:
         name = f"{args.adapter_type.replace('_', '')}_r{args.rank}"
     vf = f"_vf{args.val_split_fraction}" if args.val_split_fraction > 0 else ""
-    return f"{name}_n_{n_train}{vf}_s_{args.seed}"
+    ss = f"_ss{args.subsample_seed}" if args.n_train and args.subsample_seed else ""
+    return f"{name}_n_{n_train}{vf}{ss}_s_{args.seed}"
 
 
 def scale_tag(args, bits: int) -> str:
@@ -108,6 +117,7 @@ def main():
     set_seed(args.seed)
 
     pool, test = load_splits(args.dataset_name)
+    pool = subsample_pool(pool, args.n_train, args.subsample_seed)
     train, val = train_val_split(pool, args.val_split_fraction, args.seed)
     run_dir = os.path.join(
         args.output_root,

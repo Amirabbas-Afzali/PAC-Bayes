@@ -170,3 +170,29 @@ def test_compute_fisher_main_runs(tmp_path, tok, monkeypatch):
     model = build(u=U, rank=SVD, weight_tying=True, seed=SEED, dtype=torch.float32)
     F, *_ = reference_fisher(model, tok, prompts(48, seed=11), True, batch_size=4)
     np.testing.assert_allclose(data["F"], F, rtol=1e-5, atol=1e-8)
+
+
+def test_collect_results(tmp_path, tok, monkeypatch, capsys):
+    import certify_preference
+    import collect_results
+
+    root = tmp_path / "root"
+    run_dir = make_run(tmp_path, tok)
+    root.mkdir()
+    run_dir.rename(root / "tinylora_u2_svdr4_tied_n_500_s_1")
+    for qd in (root / "tinylora_u2_svdr4_tied_n_500_s_1").glob("quantized_b_*"):
+        res = json.loads((qd / "final_results.json").read_text())
+        res["config"]["n_train"] = 500
+        (qd / "final_results.json").write_text(json.dumps(res))
+    fdir, *_ = make_fisher(tmp_path, tok)
+    monkeypatch.setattr(sys, "argv", ["x", "--run_dir", str(root / "tinylora_u2_svdr4_tied_n_500_s_1"),
+                                      "--fisher_dir", str(fdir)])
+    certify_preference.main()
+    out = tmp_path / "summary.csv"
+    monkeypatch.setattr(sys, "argv", ["x", "--root", str(root), "--out", str(out)])
+    collect_results.main()
+    import csv
+    table = list(csv.DictReader(open(out)))
+    assert [int(r["bits"]) for r in table] == [2, 4]
+    assert all(int(r["n"]) == 500 and int(r["u"]) == 3 * U for r in table)
+    assert all(float(r["train_risk"]) <= float(r["bound_pref"]) <= 1 for r in table)

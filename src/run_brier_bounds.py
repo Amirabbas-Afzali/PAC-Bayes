@@ -18,6 +18,7 @@ from vllm import SamplingParams
 
 from adapters.build import load_adapter
 from bounds import pac_bayes_bounds, validation_bounds
+from preference.subsample import subsample_pool
 from utils.brier import brier_losses
 from utils.data import MAX_MODEL_LEN, load_splits, train_val_split
 from utils.inference import merge_and_save, run_vllm
@@ -48,6 +49,7 @@ def main():
     set_seed(seed)
 
     pool, test = load_splits(dataset_name)
+    pool = subsample_pool(pool, cfg.get("n_train"), cfg.get("subsample_seed", 0))
     _, val = train_val_split(pool, cfg["val_split_fraction"], seed)
     prompts, labels, sizes = eval_prompts(pool, test, val, base_model, dataset_name)
     tokenizer = load_tokenizer(base_model, fix_mistral_regex=True)
