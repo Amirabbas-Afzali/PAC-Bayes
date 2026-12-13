@@ -13,11 +13,17 @@
 #SBATCH --gpus=1
 
 source scripts/isambard/env.sh
+shopt -s nullglob
 for U in 1 2 4; do
+    FISHER="$ROOT/fisher/tinylora_u${U}_svdr4_tied_s_1"
+    if [ ! -f "$FISHER/fisher_meta.json" ]; then echo "skip u = $U: no Fisher at $FISHER"; continue; fi
     for RUN in $ROOT/tinylora_u${U}_svdr4_tied_n_*_s_1; do
+        if ! ls $RUN/quantized_b_*/final_results.json >/dev/null 2>&1; then
+            echo "skip $RUN: unfinished"; continue
+        fi
         echo "=== $RUN"
         uv run python src/certify_preference.py --run_dir "$RUN" \
-            --fisher_dir "$ROOT/fisher/tinylora_u${U}_svdr4_tied_s_1"
+            --fisher_dir "$FISHER"
     done
 done
 uv run python src/collect_results.py --root "$ROOT" --out "$ROOT/preference_summary.csv"

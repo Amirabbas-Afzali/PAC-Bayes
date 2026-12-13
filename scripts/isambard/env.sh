@@ -4,7 +4,7 @@
 #   module load cray-python
 #   curl -LsSf https://astral.sh/uv/install.sh | sh      # installs uv to ~/.local/bin
 #   uv sync                                              # builds .venv (aarch64 wheels)
-#   uv run huggingface-cli login                         # after accepting the Llama Guard licence
+#   uv run huggingface-cli login                         # only needed for gated models
 
 module load cray-python   # before set -u: module scripts may read unset variables
 set -euo pipefail
@@ -19,12 +19,16 @@ export UV_CACHE_DIR="${UV_CACHE_DIR:-${PROJECTDIR:-$HOME}/uv_cache}"
 # Lamb et al.'s code queries the Hub when it loads tokenizers, so keep online mode.
 unset HF_HUB_OFFLINE || true
 export TOKENIZERS_PARALLELISM=false
+# Jobs use the .venv built by `uv sync` on the login node; never re-sync it from many jobs at once.
+export UV_NO_SYNC=1
 
 mkdir -p logs
 echo "Job ${SLURM_JOB_ID:-local} (${SLURM_JOB_NAME:-}) started on $(hostname) at $(date) in $REPO_DIR"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || true
 
-MODEL="meta-llama/Llama-Guard-3-1B"
+# Llama Guard 3 is gated and our access was refused; Qwen3Guard is open (Apache 2.0).
+MODEL="${MODEL:-Qwen/Qwen3Guard-Gen-0.6B}"
 AEGIS="nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
 BEAVERTAILS="PKU-Alignment/BeaverTails"
-ROOT="experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B"
+ROOT="experiments/Aegis-AI-Content-Safety-Dataset-2.0/${MODEL##*/}"
+echo "model $MODEL -> $ROOT"

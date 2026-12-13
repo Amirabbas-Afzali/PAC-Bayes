@@ -76,6 +76,12 @@ def build(args):
     if args.gradient_checkpointing:
         model.get_base_model().gradient_checkpointing_enable(
             gradient_checkpointing_kwargs={"use_reentrant": False})
+        # HF checkpoints only in train mode; that is safe only if nothing is stochastic
+        active = [n for n, m in model.named_modules()
+                  if isinstance(m, torch.nn.Dropout) and m.p > 0]
+        if active:
+            raise ValueError(f"dropout active in {active[:3]}...; cannot use train mode")
+        model.train()
     return model
 
 

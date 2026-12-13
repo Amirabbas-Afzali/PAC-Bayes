@@ -149,3 +149,21 @@ def test_lemma1_fisher_is_local_behavioural_kl(case, tok):
         # the remainder is O(t^3), so the relative error of the quadratic vanishes linearly in t
         assert rel[-1] < 0.01 and rel[-1] < 0.7 * rel[-2], rel
     set_w(units, torch.zeros(dim(units)))
+
+
+def test_gradient_checkpointing_gives_the_same_gradients(tok):
+    """compute_fisher.py --gradient_checkpointing (for long prompts with eager attention)."""
+    ps = prompts(5, seed=9)
+    s, u = verdict_token_ids(tok)
+    out = []
+    for ckpt in (False, True):
+        model = build(dtype=torch.float64)
+        if ckpt:
+            model.get_base_model().gradient_checkpointing_enable(
+                gradient_checkpointing_kwargs={"use_reentrant": False})
+            model.train()  # checkpointing is only active in train mode; the model has no dropout
+        units = adapter_units(model, True)
+        set_w(units, torch.zeros(dim(units)))
+        out.append(per_example_gradients(model, units, tok, ps, s, u, batch_size=2))
+    np.testing.assert_allclose(out[0][0], out[1][0], atol=1e-10)
+    np.testing.assert_allclose(out[0][1], out[1][1], atol=1e-10)

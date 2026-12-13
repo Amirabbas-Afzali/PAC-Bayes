@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 2: Lamb et al.'s LoRA-GT on Llama Guard 3 1B and Aegis 2.0: train, quantise (2, 3, 4 bits),
+# Step 2: Lamb et al.'s LoRA-GT on $MODEL and Aegis 2.0: train, quantise (2, 3, 4 bits),
 # certify, then Brier bounds. One array task per (u, n):
 #   u in {1, 2, 4} (r = 4, as in their paper)
 #   n in {500, 1000, 2000, 4000, 8000, full}: nested random subsets of the training pool for the

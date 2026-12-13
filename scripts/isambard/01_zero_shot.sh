@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 1: zero-shot risk of Llama Guard 3 1B on Aegis 2.0 and BeaverTails (is fine-tuning needed?).
+# Step 1: zero-shot risk of $MODEL on Aegis 2.0 and BeaverTails (is fine-tuning needed?).
 #   sbatch scripts/isambard/01_zero_shot.sh
 
 #SBATCH --account=brics.u6aes
