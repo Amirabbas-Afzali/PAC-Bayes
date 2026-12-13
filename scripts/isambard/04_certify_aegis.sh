@@ -4,6 +4,7 @@
 #   bash scripts/isambard/04_certify_aegis.sh
 # or let submit_all.sh queue it after steps 2 and 3.
 
+#SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-certify
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --time=00:30:00

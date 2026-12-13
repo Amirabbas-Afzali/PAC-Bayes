@@ -2,6 +2,7 @@
 # Step 1: zero-shot risk of Llama Guard 3 1B on Aegis 2.0 and BeaverTails (is fine-tuning needed?).
 #   sbatch scripts/isambard/01_zero_shot.sh
 
+#SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-zeroshot
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --time=06:00:00

@@ -3,6 +3,7 @@
 # to the gated model and the dataset, and the CPU test suite. Run this first; ~10 minutes.
 #   sbatch scripts/isambard/00_smoke.sh
 
+#SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-smoke
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --time=00:30:00

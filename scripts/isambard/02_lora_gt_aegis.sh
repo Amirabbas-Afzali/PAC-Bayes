@@ -6,6 +6,7 @@
 #   data-limited setting; "full" (28,984) reproduces their numbers.
 #   sbatch scripts/isambard/02_lora_gt_aegis.sh
 
+#SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-loragt
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --time=24:00:00

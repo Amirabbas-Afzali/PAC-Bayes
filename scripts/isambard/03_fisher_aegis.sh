@@ -6,6 +6,7 @@
 # adapter check (submit_all.sh does this); without step 2 it still computes F and the other checks.
 #   sbatch scripts/isambard/03_fisher_aegis.sh
 
+#SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-fisher
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --time=12:00:00
