@@ -1,5 +1,14 @@
+
+*.egg-info/
+*.out
+*.py[cod]
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
 .venv/
 __pycache__/
-*.pyc
-*.out
+experiments/
 logs/
+outputs/
+wandb/
