@@ -7,8 +7,11 @@ from conftest import build, prompts
 
 from preference.coords import adapter_units, dim, get_w, set_w
 from preference.fisher import (
-    fisher_from_gradients, log_odds, mean_bernoulli_kl, per_example_gradients,
-    reference_fisher, verdict_token_ids,
+    log_odds,
+    mean_bernoulli_kl,
+    per_example_gradients,
+    reference_fisher,
+    verdict_token_ids,
 )
 
 CASES = [

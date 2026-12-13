@@ -8,7 +8,10 @@ import numpy as np
 import pytest
 
 from preference.code_length import (
-    LOG_2PI, PreferenceCode, default_grid, exact_cell_neglog_mass,
+    LOG_2PI,
+    PreferenceCode,
+    default_grid,
+    exact_cell_neglog_mass,
 )
 from preference.occam import binary_kl, kl_inverse, occam_bound
 
@@ -31,6 +34,22 @@ def test_lemma2_upper_bounds_the_exact_cell_mass(u):
         exact = exact_cell_neglog_mass(q, c, Omega)
         bound = code.code_bound(w, c, eps, lam)
         assert bound >= exact - 1e-6, (bound, exact)
+
+
+@pytest.mark.parametrize("u", [2, 3])
+def test_lemma2_with_one_width_per_coordinate(u):
+    """The per-unit-scale version (LoRA-T without a global scale) is also an upper bound."""
+    rng = np.random.default_rng(10 + u)
+    for _ in range(30):
+        code = PreferenceCode(random_psd(u, rng))
+        eps, lam = 10 ** rng.uniform(-1, 1), 10 ** rng.uniform(-1, 1.5)
+        c = 10 ** rng.uniform(-1.5, 0, u)
+        q = rng.integers(-3, 4, u)
+        exact = exact_cell_neglog_mass(q, c, eps * np.eye(u) + lam * code.F)
+        assert code.code_bound(c * q, c, eps, lam) >= exact - 1e-6
+    # a constant vector equals the scalar
+    assert abs(code.code_bound(0.1 * q, np.full(u, 0.1), eps, lam)
+               - code.code_bound(0.1 * q, 0.1, eps, lam)) < 1e-12
 
 
 def test_lemma2_slack_vanishes_for_small_cells():
