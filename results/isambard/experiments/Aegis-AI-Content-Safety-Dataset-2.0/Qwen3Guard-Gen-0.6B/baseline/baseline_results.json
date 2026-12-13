@@ -1,0 +1,18 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "output_root": "./experiments"
+    },
+    "pool": {
+        "n": 28984,
+        "risk": 0.2921266905879106
+    },
+    "test": {
+        "n": 1925,
+        "risk": 0.16935064935064936
+    }
+}
