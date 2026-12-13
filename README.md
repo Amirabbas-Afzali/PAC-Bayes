@@ -75,3 +75,6 @@ and `02_lora_gt_aegis` (18 tasks: u ∈ {1, 2, 4} × n ∈ {500, 1k, 2k, 4k, 8k,
 
 Outputs land under `experiments/<dataset>/<model>/`: `baseline/`, Lamb's run directories (with
 `preference_results.json` per bit width), `fisher/<frame>/fisher.npz` + `fisher_meta.json`, and the CSV.
+`experiments/` and `logs/` are git-ignored (they hold adapters and large files). To see results on
+GitHub, run `bash scripts/isambard/sync_results.sh` on a login node: it copies logs and the small
+result files to `results/isambard/` and pushes them.
