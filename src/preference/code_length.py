@@ -32,6 +32,7 @@ class PreferenceCode:
         if phi.min() < -1e-8 * max(1.0, abs(phi).max()):
             raise ValueError(f"F is not PSD: smallest eigenvalue {phi.min():.3e}")
         self.phi = np.clip(phi, 0.0, None)
+        self._V2 = self.V**2  # diag(Omega^{-1}) = V^2 @ (1 / (eps + lam phi))
         self.u = F.shape[0]
         self.trF = float(self.phi.sum())
 
@@ -66,9 +67,39 @@ class PreferenceCode:
             "cell_spread": float((c * c * (eps + lam * np.diag(self.F))).sum()) / 24.0,
         }
 
-    def code_bound(self, w, c, eps: float, lam: float) -> float:
-        """Lemma 2: an upper bound on -ln pi(q | c) for w = c q, in nats."""
+    def lemma2_bound(self, w, c, eps: float, lam: float) -> float:
+        """Lemma 2: an upper bound on -ln pi(q | c) for w = c q, in nats. Tight when the cell is
+        small against the prior, c^2 (eps + lam phi_i) << 1; loose when the prior is narrower."""
         return float(sum(self.terms(w, c, eps, lam).values()))
+
+    def sidak_bound(self, w, c, eps: float, lam: float) -> float:
+        """A second upper bound on -ln pi(q | c), tight when the prior is narrower than the cell.
+
+        With B = the cell centred at 0 (a symmetric box) and X ~ N(0, Omega^{-1}):
+          shift:  P(X in w + B) >= exp(-1/2 w^T Omega w) P(X in B)   (Cameron-Martin; B symmetric,
+                  so E[x^T Omega w | B] = 0, then Jensen)
+          Sidak:  P(X in B) >= prod_i P(|X_i| <= c_i / 2)            (centred Gaussian, slabs)
+        so -ln pi <= 1/2 w^T Omega w + sum_i -ln erf(c_i / (2 sqrt(2) sigma_i)), sigma_i^2 =
+        (Omega^{-1})_ii. A direction where the prior is narrow costs ~0 instead of c^2 lam phi / 24.
+        """
+        if eps <= 0 or lam < 0:
+            raise ValueError("need eps > 0, lam >= 0")
+        from scipy.special import erf, erfc
+
+        c = self._widths(c)
+        w = np.asarray(w, np.float64)
+        prec = eps + lam * self.phi
+        sigma = np.sqrt(self._V2 @ (1.0 / prec))
+        z = c / (2.0 * np.sqrt(2.0) * sigma)
+        small = z < 3.0
+        nll = np.empty_like(z)
+        nll[small] = -np.log(erf(z[small]))
+        nll[~small] = -np.log1p(-erfc(z[~small]))
+        return float(0.5 * eps * (w @ w) + 0.5 * lam * self.quad_F(w) + nll.sum())
+
+    def code_bound(self, w, c, eps: float, lam: float) -> float:
+        """An upper bound on -ln pi(q | c): the smaller of Lemma 2 and the shift-Sidak bound."""
+        return min(self.lemma2_bound(w, c, eps, lam), self.sidak_bound(w, c, eps, lam))
 
     def grid_code_bound(self, w, c, grid) -> tuple[float, tuple[float, float]]:
         """Bound on -ln of the uniform grid mixture, and the grid point that dominates it.
@@ -80,20 +111,21 @@ class PreferenceCode:
         return float(math.log(len(grid)) - logsumexp(-C)), tuple(grid[int(C.argmin())])
 
     def best_isotropic(self, w, c) -> tuple[float, float]:
-        """(eps, bound) minimising Lemma 2 at lam = 0: eps = u / (|w|^2 + sum c_i^2/12), closed form."""
+        """(eps, Lemma 2 bound) minimising Lemma 2 at lam = 0: eps = u / (|w|^2 + sum c_i^2/12), closed form."""
         w = np.asarray(w, np.float64)
         eps = self.u / (float(w @ w) + float((self._widths(c) ** 2).sum()) / 12.0)
-        return eps, self.code_bound(w, c, eps, 0.0)
+        return eps, self.lemma2_bound(w, c, eps, 0.0)
 
     def best_continuous(self, w, c) -> tuple[float, float, float]:
-        """(eps, lam, bound) minimising Lemma 2 over eps > 0, lam >= 0. For interpretation only:
+        """(eps, lam, Lemma 2 bound) minimising Lemma 2 over eps > 0, lam >= 0 (Proposition 1's
+        quantity). For interpretation only:
         a certificate must use a grid fixed in advance (grid_code_bound)."""
         from scipy.optimize import minimize
 
         eps0, _ = self.best_isotropic(w, c)
         scale = self.trF / self.u if self.trF > 0 else 1.0
-        f = lambda z: self.code_bound(w, c, math.exp(z[0]), math.exp(z[1]) / scale)
-        best = (eps0, 0.0, self.code_bound(w, c, eps0, 0.0))
+        f = lambda z: self.lemma2_bound(w, c, math.exp(z[0]), math.exp(z[1]) / scale)
+        best = (eps0, 0.0, self.lemma2_bound(w, c, eps0, 0.0))
         for z1 in np.linspace(-10, 10, 11) + math.log(eps0):
             r = minimize(f, [math.log(eps0), z1], method="Nelder-Mead",
                          options=dict(xatol=1e-9, fatol=1e-12, maxiter=4000))

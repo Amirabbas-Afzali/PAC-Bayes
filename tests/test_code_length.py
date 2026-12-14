@@ -60,7 +60,7 @@ def test_lemma2_slack_vanishes_for_small_cells():
     gaps = []
     for c in [0.3, 0.1, 0.03, 0.01]:
         q = np.round(w_target / c)
-        gaps.append(code.code_bound(c * q, c, eps, lam)
+        gaps.append(code.lemma2_bound(c * q, c, eps, lam)
                     - exact_cell_neglog_mass(q, c, eps * np.eye(2) + lam * code.F))
     assert all(g >= -1e-7 for g in gaps)
     assert gaps[-1] < 1e-4 and gaps[-1] < gaps[0] / 100, gaps
@@ -103,7 +103,7 @@ def test_lemma3_decomposition_is_the_bound_minus_cell_spread():
     w, c, eps, lam = rng.standard_normal(5), 1e-3, 0.8, 1.7
     t = code.terms(w, c, eps, lam)
     lemma3 = t["weight_norm"] + t["preference"] + t["prior_volume"] + t["constant"]
-    assert abs(code.code_bound(w, c, eps, lam) - lemma3 - t["cell_spread"]) < 1e-12
+    assert abs(code.lemma2_bound(w, c, eps, lam) - lemma3 - t["cell_spread"]) < 1e-12
     assert t["cell_spread"] < 1e-5
     # preference term is lam/2 w^T F w and the volume is -1/2 sum ln(eps + lam phi)
     assert abs(t["preference"] - 0.5 * lam * w @ code.F @ w) < 1e-12
@@ -178,3 +178,39 @@ def test_occam_bound_coverage():
         emp = rng.binomial(n, risks) / n
         failures += any(occam_bound(e, n, cn, delta) < r for e, cn, r in zip(emp, code, risks))
     assert failures / trials <= delta
+
+
+@pytest.mark.parametrize("u", [1, 2, 3])
+def test_sidak_bound_upper_bounds_the_exact_cell_mass(u):
+    """The shift-Sidak bound is valid in every regime, including priors narrower than the cell."""
+    rng = np.random.default_rng(100 + u)
+    for _ in range(40):
+        code = PreferenceCode(random_psd(u, rng, rank=max(1, u - 1)))
+        eps, lam = 10 ** rng.uniform(-2, 2), 10 ** rng.uniform(-1, 3)
+        c = 10 ** rng.uniform(-1.5, 0.5, u)
+        q = rng.integers(-3, 4, u)
+        w = c * q
+        try:
+            exact = exact_cell_neglog_mass(q, c, eps * np.eye(u) + lam * code.F)
+        except ValueError:  # cell mass underflows to 0: nothing to compare against
+            continue
+        checked = locals().get("checked", 0) + 1
+        assert code.sidak_bound(w, c, eps, lam) >= exact - 1e-6
+        assert code.code_bound(w, c, eps, lam) >= exact - 1e-6
+    assert checked >= 20
+
+
+def test_sidak_fixes_the_narrow_prior_regime():
+    """When the prior is much narrower than the cell, Lemma 2 charges c^2 tr(Omega)/24 while the
+    exact cost of the centre cell is ~0; the shift-Sidak bound tracks the exact value."""
+    code = PreferenceCode(np.diag([1000.0, 0.01]))
+    c, eps, lam = 0.5, 1.0, 10.0  # c^2 (eps + lam phi_1) = 2500 >> 1 along the first axis
+    q = np.array([0, 1])
+    exact = exact_cell_neglog_mass(q, c, eps * np.eye(2) + lam * code.F)
+    l2, sd = code.lemma2_bound(c * q, c, eps, lam), code.sidak_bound(c * q, c, eps, lam)
+    assert sd < l2 - 100 and sd - exact < 1.0
+    assert code.code_bound(c * q, c, eps, lam) == min(l2, sd)
+    # in the wide-prior regime the two bounds agree closely
+    code2 = PreferenceCode(np.diag([0.1, 0.1]))
+    q2, c2 = np.array([3, -2]), 0.01
+    assert abs(code2.lemma2_bound(c2 * q2, c2, 1.0, 0.0) - code2.sidak_bound(c2 * q2, c2, 1.0, 0.0)) < 1e-3

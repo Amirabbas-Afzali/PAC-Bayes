@@ -125,3 +125,20 @@ def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
             assert r["train_risk"] <= v["bound"] <= 1
     w = np.load(out / "w.npz")["w"]
     assert w.shape == (6, u) and not w[0].any()
+
+
+def test_recertify_reproduces_and_updates(tmp_path, tok, monkeypatch, traj):
+    """recertify_trajectory.py recomputes the same certificates from w.npz (same code -> same
+    numbers) and keeps the previous file."""
+    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
+    import recertify_trajectory
+
+    out = next((tmp_path / "exp").rglob("trajectory.json")).parent
+    before = json.loads((out / "trajectory.json").read_text())
+    monkeypatch.setattr(sys, "argv", ["x", "--traj_dir", str(out)])
+    recertify_trajectory.main()
+    after = json.loads((out / "trajectory.json").read_text())
+    assert (out / "trajectory.prev.json").exists()
+    for a, b in zip(before["rows"], after["rows"]):
+        for k in a["codes"]:
+            assert abs(a["codes"][k]["bound"] - b["codes"][k]["bound"]) < 1e-12
