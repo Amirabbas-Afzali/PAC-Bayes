@@ -1,0 +1,70 @@
+{
+  "bits": 4,
+  "u": 16,
+  "n": 500,
+  "num_scales": 1,
+  "q_nonzero": 13,
+  "norm_w": 0.3267430769019831,
+  "max_abs_q": 7,
+  "code_nats": {
+    "lamb": 64.46268779207492,
+    "gauss_iso": 59.969760822590075,
+    "gauss_pref": 60.62924194346112
+  },
+  "overhead_nats": 11.086410351913756,
+  "grid_size": 1960,
+  "best_grid_point": {
+    "iso": [
+      177.82794100389228,
+      0.0
+    ],
+    "pref": [
+      177.82794100389228,
+      0.0
+    ]
+  },
+  "bounds": {
+    "zero_one": {
+      "lamb": 0.7194425247983016,
+      "gauss_iso": 0.7119401593912625,
+      "gauss_pref": 0.7130635587051508
+    },
+    "brier": {
+      "lamb": 0.4988383591172859,
+      "gauss_iso": 0.48982092146303813,
+      "gauss_pref": 0.4911649470321997
+    }
+  },
+  "empirical_risk": {
+    "zero_one": 0.472,
+    "brier": 0.24524375813775806
+  },
+  "test_risk": 0.3703896103896104,
+  "lamb_catoni": 0.7250775950920936,
+  "interpretation": {
+    "continuous_iso": {
+      "eps": 149.1390115345233,
+      "q_code_nats": 45.43705804942819
+    },
+    "continuous_pref": {
+      "eps": 149.13901256646736,
+      "lam": 1.3235258827346241e-14,
+      "q_code_nats": 45.437058049428174
+    },
+    "preference_gain_nats": 1.4210854715202004e-14,
+    "lemma3_terms_at_best_grid_point": {
+      "weight_norm": 9.492547810463448,
+      "preference": 0.0,
+      "prior_volume": -41.44653167389282,
+      "constant": 77.47608872402523,
+      "cell_spread": 0.04636164986795335
+    },
+    "rho": 4.1330043809624835,
+    "mean_eig": 2.0843206584115057,
+    "prop1_preference_helps": false,
+    "half_wFw": 0.22062191951197668
+  },
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/tinylora_u1_svdr4_tied_s_1",
+  "delta": 0.05,
+  "n_configs": 1
+}
