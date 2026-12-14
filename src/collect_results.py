@@ -36,6 +36,13 @@ def rows(root: str):
             "half_wFw": i["half_wFw"], "norm_w": r["norm_w"],
             "best_eps": r["best_grid_point"]["pref"][0], "best_lam": r["best_grid_point"]["pref"][1],
         }
+        held = os.path.join(os.path.dirname(path), "heldout_results.json")
+        if os.path.exists(held):
+            with open(held) as f:
+                h = json.load(f)
+            row.update(heldout_risk=h["zero_one"]["risk"], heldout_n=h["zero_one"]["n"],
+                       heldout_ci_lo=h["zero_one"]["ci95"][0], heldout_ci_hi=h["zero_one"]["ci95"][1],
+                       heldout_brier=h.get("brier", {}).get("risk"))
         brier = r["bounds"].get("brier")
         if brier:
             row.update(brier_train=r["empirical_risk"]["brier"],
@@ -59,11 +66,12 @@ def main():
         w.writerows(table)
     print(f"{len(table)} rows -> {args.out}")
     print(f"{'u':>2} {'n':>6} {'b':>2} {'R_hat':>6} {'test':>6} | {'lamb':>6} {'iso':>6} {'pref':>6}"
-          f" | {'gain nats':>9} {'rho/mean':>8}")
+          f" | {'gain nats':>9} {'rho/mean':>8} {'held-out':>8}")
     for r in table:
         print(f"{r['u_per_layer']:>2} {r['n']:>6} {r['bits']:>2} {r['train_risk']:>6.3f} "
               f"{r['test_risk'] or float('nan'):>6.3f} | {r['bound_lamb']:>6.3f} {r['bound_iso']:>6.3f} "
-              f"{r['bound_pref']:>6.3f} | {r['pref_gain_nats']:>9.2f} {r['rho_over_mean_eig']:>8.3f}")
+              f"{r['bound_pref']:>6.3f} | {r['pref_gain_nats']:>9.2f} {r['rho_over_mean_eig']:>8.3f} "
+              f"{r.get('heldout_risk', float('nan')):>8.3f}")
 
 
 if __name__ == "__main__":

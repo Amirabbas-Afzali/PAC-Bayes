@@ -30,3 +30,12 @@ def test_scripts_subsample_right_after_loading(script):
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
              and getattr(n.func, "id", None) == "subsample_pool"]
     assert len(calls) == 1
+
+
+def test_heldout_is_the_exact_complement():
+    from preference.subsample import heldout_indices
+
+    s = set(subsample_indices(1000, 300, 4))
+    h = heldout_indices(1000, 300, 4)
+    assert len(h) == 700 and not (s & set(h)) and s | set(h) == set(range(1000))
+    assert h == sorted(h)

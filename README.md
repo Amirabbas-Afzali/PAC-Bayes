@@ -23,6 +23,7 @@ the reference judge, through its Fisher).
 | `src/certify_preference.py` | CLI: re-certify a finished run with Lamb's code and the preference codes |
 | `src/preference/subsample.py` | Nested random subsets of the training pool (`run_pipeline.py --n_train`) |
 | `src/collect_results.py` | One CSV over all runs, u, n and bit widths |
+| `src/eval_heldout.py` | Risk of a subsampled run's adapters on the pool examples it never saw (the certified distribution) |
 | `scripts/isambard/` | Slurm jobs for Isambard-AI (header of `run_test.sh`), steps 00 to 04 and `submit_all.sh` |
 | `tests/` | 57 CPU tests on tiny random Llama judges built with Lamb's own `build_adapter` |
 

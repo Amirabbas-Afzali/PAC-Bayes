@@ -21,3 +21,10 @@ def subsample_pool(pool, n: int | None, seed: int = 0):
     if n is None or n >= len(pool):
         return pool
     return pool.select(subsample_indices(len(pool), n, seed))
+
+
+def heldout_indices(pool_size: int, n: int, seed: int = 0) -> list[int]:
+    """The pool examples NOT in subsample_indices(pool_size, n, seed): an independent sample from
+    the same distribution as S, of size pool_size - n, for checking a certificate."""
+    chosen = set(subsample_indices(pool_size, n, seed))
+    return [i for i in range(pool_size) if i not in chosen]
