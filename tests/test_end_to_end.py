@@ -202,9 +202,10 @@ def test_compute_fisher_main_lora_xs(tmp_path, tok, monkeypatch):
     """The LoRA-XS frame (scripts/isambard/06_fisher_loraxs.sh): no weight tying, r x r per module."""
     import copy
 
+    from conftest import tiny_llama
+
     import adapters.build as build_mod
     import compute_fisher
-    from conftest import tiny_llama
 
     base = tiny_llama(0)
     monkeypatch.setattr(build_mod, "load_base_model", lambda name, device_map=None: copy.deepcopy(base))
