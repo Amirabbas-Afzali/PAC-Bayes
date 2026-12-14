@@ -63,6 +63,35 @@ def style(ax):
         ax.spines[sp].set_visible(False)
 
 
+def pav(x, y):
+    """Isotonic (non-decreasing) least-squares fit at the points, ties in x pooled."""
+    o = np.argsort(x, kind="stable")
+    xs, ys = x[o], y[o]
+    ux, inv = np.unique(xs, return_inverse=True)
+    val = np.bincount(inv, ys) / np.bincount(inv)
+    wt = np.bincount(inv).astype(float)
+    blocks = []  # [value, weight, count]
+    for v, w in zip(val, wt):
+        blocks.append([v, w, 1])
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            v2, w2, c2 = blocks.pop()
+            blocks[-1] = [(blocks[-1][0] * blocks[-1][1] + v2 * w2) / (blocks[-1][1] + w2),
+                          blocks[-1][1] + w2, blocks[-1][2] + c2]
+    fit_u = np.concatenate([[b[0]] * b[2] for b in blocks])
+    return ux, fit_u
+
+
+def monotone_smooth(x, y, grid):
+    """Non-decreasing smooth fit: isotonic regression, then a fixed-bandwidth Gaussian
+    kernel average of it (which keeps it non-decreasing)."""
+    ux, fu = pav(x, y)
+    w = np.bincount(np.unique(x, return_inverse=True)[1]).astype(float)
+    h = 0.08 * (x.max() - x.min())
+    out = np.array([np.sum(w * fu * np.exp(-0.5 * ((ux - g) / h) ** 2)) /
+                    np.sum(w * np.exp(-0.5 * ((ux - g) / h) ** 2)) for g in grid])
+    return np.maximum.accumulate(out)
+
+
 # ---------- Figure 1: the U, one panel per path ----------
 fig, axes = plt.subplots(2, 2, figsize=(12.5, 9.2), sharey=True)
 for ax, p in zip(axes.flat, paths):
@@ -122,15 +151,12 @@ for ax, (k, lab) in zip(axes, [("kl", "True KL(π_ref ‖ π_w), nats"),
     ax.axhline(0, color=AXIS, lw=1)
     for p, c in zip(paths, PATH_C):
         x, y = p[k], p["held"] - p["train"]
-        r2 = 1 - np.sum((y - lowess(x, y, x)) ** 2) / np.sum((y - y.mean()) ** 2)
+        r2_free = 1 - np.sum((y - lowess(x, y, x)) ** 2) / np.sum((y - y.mean()) ** 2)
+        r2 = 1 - np.sum((y - monotone_smooth(x, y, x)) ** 2) / np.sum((y - y.mean()) ** 2)
         xs = np.linspace(x.min(), x.max(), 200)
-        ys = lowess(x, y, xs)
-        gap = np.array([np.abs(x - x0).min() for x0 in xs]) > 0.08 * (x.max() - x.min())
-        ys[gap] = np.interp(xs[gap], xs[~gap], ys[~gap])  # bridge empty stretches straight
-        ax.plot(xs, np.where(gap, np.nan, ys), color=c, lw=2, zorder=4)
-        edge = gap | np.r_[gap[1:], False] | np.r_[False, gap[:-1]]
-        ax.plot(xs, np.where(edge, ys, np.nan), color=c, lw=1.4, ls=(0, (1.5, 2.5)), zorder=4)
-        ax.text(xs[-1], ys[-1], f" R² {r2:.2f}", color=INK, fontsize=8, va="center",
+        ys = monotone_smooth(x, y, xs)
+        ax.plot(xs, ys, color=c, lw=2, zorder=4)
+        ax.text(xs[-1], ys[-1], f" R² {r2:.2f} ({r2_free:.2f})", color=INK, fontsize=8, va="center",
                 ha="left", zorder=5)
         ax.scatter(x, y, s=26, color=c, alpha=0.55, edgecolor="white", lw=0.8, zorder=3,
                    label=p["title"])
@@ -142,9 +168,10 @@ axes[0].set_ylabel("Generalisation gap: held-out − training error")
 axes[0].legend(loc="upper left", frameon=False, fontsize=8.8, labelcolor=INK)
 fig.suptitle("The gap grows with true behavioural divergence; the Fisher quadratic misses it "
              "far from π_ref", x=0.045, ha="left", fontsize=13, color=INK, y=0.99)
-fig.text(0.045, 0.01, f"120 points: 4 training paths × epochs 1–30. Curves: local linear smoother per path (Gaussian kernel, span {FRAC:.0%} of its points, "
-         "at least 15% of its range), drawn over its own range; dotted where there is no data. R² of that fit.",
+fig.text(0.045, 0.01, "120 points: 4 training paths × epochs 1–30. Curves: best non-decreasing fit per path (isotonic regression, "
+         "then Gaussian-kernel smoothed), over the path's own range.\nR² of that fit; in brackets, R² of an unconstrained "
+         "local linear smoother, for comparison. A large drop means the data turn down.",
          fontsize=8.5, color=INK2)
-fig.tight_layout(rect=(0, 0.04, 1, 0.94))
+fig.tight_layout(rect=(0, 0.06, 1, 0.94))
 fig.savefig(OUT + "_gap.png", dpi=160, facecolor="white")
 print("ok")
