@@ -7,7 +7,7 @@
 #   starship  prompt: host, folder, git branch/status, Python venv, command duration, exit code
 #   fzf       fuzzy search: Ctrl-R history, Ctrl-T files, Alt-C folders
 #   zoxide    `z <part of a path>` jumps to folders you have visited
-#   eza, bat, ripgrep (rg), fd   modern ls, cat, grep, find
+#   eza, bat, ripgrep (rg), fd   ll / lt (tree), cat with colour, fast grep and find; ls is untouched
 # and adds a block to ~/.bashrc with aliases for this project and Slurm. Everything there runs
 # only in interactive shells, so batch jobs are unaffected. Safe to run again (updates the tools).
 # To undo: delete the block between the "pac-bayes shell" markers in ~/.bashrc.
@@ -150,8 +150,9 @@ if [[ $- == *i* ]]; then
     export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
     export BAT_THEME="TwoDark"
 
-    command -v eza >/dev/null && alias ls='eza --group-directories-first' \
-        ll='eza -lh --git --group-directories-first' lt='eza --tree --level=2'
+    unalias ls 2>/dev/null || true   # ls stays the real ls (an eza alias broke ls -t)
+    command -v eza >/dev/null && alias ll='eza -lh --git --group-directories-first' \
+        lt='eza --tree --level=2'
     command -v bat >/dev/null && alias cat='bat --paging=never --style=plain'
     alias grep='grep --color=auto'
 
