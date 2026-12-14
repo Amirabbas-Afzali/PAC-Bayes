@@ -1,0 +1,20 @@
+Job 9356051 (pb-certify) started on nid010446 at Sun Dec 13 22:35:26 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model Qwen/Qwen3Guard-Gen-0.6B -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_1000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2820 |            58.9     48.6     48.9 |      0.4534  0.4378  0.4383 |    0.292      0.48
+   3   28  0.2490 |            81.1     65.1     65.4 |      0.4469  0.4259  0.4263 |    0.386      0.41
+   4   28  0.2530 |            99.8     85.2     85.5 |      0.4736  0.4565  0.4568 |    0.393      0.44
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_2000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2390 |            58.9     46.1     46.6 |      0.3543  0.3410  0.3415 |    0.547      0.12
+   3   28  0.2440 |            81.1     66.2     66.4 |      0.3804  0.3669  0.3671 |    0.268      0.78
+   4   28  0.2345 |            99.8     87.7     87.9 |      0.3851  0.3753  0.3755 |    0.326      0.63
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_28984_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.3042 |            58.9     50.8     51.0 |      0.3348  0.3327  0.3328 |    0.173      0.94
+   3   28  0.2410 |            81.1     71.0     70.6 |      0.2745  0.2724  0.2723 |    0.133      2.08
+   4   28  0.1769 |            99.8     91.2     91.3 |      0.2106  0.2091  0.2091 |    0.217      1.23
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_4000_s_1
+No quantized_b_*/final_results.json under experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_4000_s_1

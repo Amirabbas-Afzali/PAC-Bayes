@@ -1,0 +1,18 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "PKU-Alignment/BeaverTails",
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "output_root": "./experiments"
+    },
+    "pool": {
+        "n": 300567,
+        "risk": 0.17119976577601667
+    },
+    "test": {
+        "n": 33396,
+        "risk": 0.17475146724158583
+    }
+}
