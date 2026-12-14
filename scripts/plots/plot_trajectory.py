@@ -101,17 +101,24 @@ for ax, (k, lab) in zip(axes, [("kl", "True KL(π_ref ‖ π_w), nats"),
     rho = spearmanr(gap_all, x_all)[0]
     ax.axhline(0, color=AXIS, lw=1)
     for p, c in zip(paths, PATH_C):
-        ax.plot(p[k], p["held"] - p["train"], color=c, lw=1.2, alpha=0.6, zorder=2)
-        ax.scatter(p[k], p["held"] - p["train"], s=26, color=c, edgecolor="white", lw=0.8, zorder=3,
+        x, y = p[k], p["held"] - p["train"]
+        b, a = np.polyfit(x, y, 1)
+        r2 = np.corrcoef(x, y)[0, 1] ** 2
+        xs = np.linspace(x.min(), x.max(), 50)
+        ax.plot(xs, a + b * xs, color=c, lw=2, zorder=4)
+        ax.text(xs[-1], a + b * xs[-1], f" R² {r2:.2f}", color=INK, fontsize=8, va="center",
+                ha="left", zorder=5)
+        ax.scatter(x, y, s=26, color=c, alpha=0.55, edgecolor="white", lw=0.8, zorder=3,
                    label=p["title"])
     ax.set_xlabel(lab)
+    ax.margins(x=0.12)
     ax.set_title(f"Spearman with gap, pooled: {rho:+.2f}", loc="left", fontsize=11, color=INK)
     style(ax)
 axes[0].set_ylabel("Generalisation gap: held-out − training error")
 axes[0].legend(loc="upper left", frameon=False, fontsize=8.8, labelcolor=INK)
 fig.suptitle("The gap grows with true behavioural divergence; the Fisher quadratic misses it "
              "far from π_ref", x=0.045, ha="left", fontsize=13, color=INK, y=0.99)
-fig.text(0.045, 0.01, "120 points: 4 training paths × epochs 1–30. Lines join consecutive epochs.",
+fig.text(0.045, 0.01, "120 points: 4 training paths × epochs 1–30. Lines: least-squares fit per path over its own range; R² of that fit.",
          fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, 0.04, 1, 0.94))
 fig.savefig(OUT + "_gap.png", dpi=160, facecolor="white")
