@@ -1,0 +1,18 @@
+{
+    "config": {
+        "base_model": "meta-llama/Llama-Guard-3-1B",
+        "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "output_root": "./experiments"
+    },
+    "pool": {
+        "n": 28984,
+        "risk": 0.4342740822522771
+    },
+    "test": {
+        "n": 1925,
+        "risk": 0.3148051948051948
+    }
+}

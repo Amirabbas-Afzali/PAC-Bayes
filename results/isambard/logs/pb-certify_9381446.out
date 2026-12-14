@@ -1,0 +1,150 @@
+Job 9381446 (pb-certify) started on nid010095 at Mon Dec 14 10:53:41 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model Qwen/Qwen3Guard-Gen-0.6B -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_1000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2820 |            58.9     48.6     48.9 |      0.4534  0.4378  0.4383 |    0.292      0.48
+   3   28  0.2490 |            81.1     65.1     65.4 |      0.4469  0.4259  0.4263 |    0.386      0.41
+   4   28  0.2530 |            99.8     85.2     85.5 |      0.4736  0.4565  0.4568 |    0.393      0.44
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_2000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2390 |            58.9     46.1     46.6 |      0.3543  0.3410  0.3415 |    0.547      0.12
+   3   28  0.2440 |            81.1     66.2     66.4 |      0.3804  0.3669  0.3671 |    0.268      0.78
+   4   28  0.2345 |            99.8     87.7     87.9 |      0.3851  0.3753  0.3755 |    0.326      0.63
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_28984_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.3042 |            58.9     50.8     51.0 |      0.3348  0.3327  0.3328 |    0.173      0.94
+   3   28  0.2410 |            81.1     71.0     70.6 |      0.2745  0.2724  0.2723 |    0.133      2.08
+   4   28  0.1769 |            99.8     91.2     91.3 |      0.2106  0.2091  0.2091 |    0.217      1.23
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_4000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2240 |            58.9     47.0     47.3 |      0.3025  0.2942  0.2944 |    0.247      0.56
+   3   28  0.2345 |            81.1     69.5     69.3 |      0.3280  0.3209  0.3208 |    0.163      1.59
+   4   28  0.2213 |            99.8     89.5     89.4 |      0.3238  0.3182  0.3181 |    0.194      1.44
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_500_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2820 |            58.9     48.6     49.1 |      0.5275  0.5055  0.5066 |    0.895      0.01
+   3   28  0.2720 |            81.1     66.4     66.8 |      0.5583  0.5317  0.5323 |    0.459      0.28
+   4   28  0.2680 |            99.8     82.7     83.1 |      0.5846  0.5569  0.5576 |    0.593      0.14
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u1_svdr4_tied_n_8000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   28  0.2059 |            58.9     47.0     47.5 |      0.2591  0.2534  0.2536 |    0.361      0.33
+   3   28  0.2004 |            81.1     67.3     67.4 |      0.2624  0.2567  0.2568 |    0.225      1.02
+   4   28  0.1969 |            99.8     89.8     89.9 |      0.2655  0.2618  0.2619 |    0.212      1.27
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_1000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.1970 |            99.8     82.6     83.2 |      0.4096  0.3892  0.3900 |    0.956      0.00
+   3   56  0.1780 |           138.6    119.4    120.0 |      0.4277  0.4083  0.4089 |    0.961      0.00
+   4   56  0.1660 |           177.4    163.8    164.4 |      0.4489  0.4368  0.4373 |    0.997      0.00
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_2000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.1780 |            99.8     85.9     86.5 |      0.3199  0.3089  0.3094 |    1.095      0.00
+   3   56  0.1620 |           138.6    124.3    124.9 |      0.3281  0.3184  0.3188 |    0.761      0.05
+   4   56  0.1530 |           177.4    167.9    168.5 |      0.3413  0.3356  0.3359 |    0.824      0.03
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_28984_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.1717 |            99.8     85.1     85.4 |      0.2050  0.2024  0.2024 |    0.305      0.91
+   3   56  0.1445 |           138.6    121.0    120.8 |      0.1816  0.1790  0.1790 |    0.273      1.82
+   4   56  0.1464 |           177.4    165.5    165.4 |      0.1887  0.1872  0.1872 |    0.314      1.53
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_4000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.1665 |            99.8     83.4     84.0 |      0.2615  0.2529  0.2532 |    0.749      0.05
+   3   56  0.1610 |           138.6    123.8    124.4 |      0.2734  0.2667  0.2669 |    0.564      0.24
+   4   56  0.1588 |           177.4    164.7    165.3 |      0.2869  0.2818  0.2820 |    0.644      0.15
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_500_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.2220 |            99.8     84.0     84.6 |      0.5354  0.5092  0.5102 |    1.262      0.00
+   3   56  0.1820 |           138.6    132.2    132.8 |      0.5471  0.5382  0.5390 |    1.234      0.00
+   4   56  0.1820 |           177.4    166.4    167.0 |      0.5958  0.5827  0.5835 |    1.577      0.00
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u2_svdr4_tied_n_8000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2   56  0.1779 |            99.8     83.8     84.3 |      0.2444  0.2386  0.2388 |    0.530      0.23
+   3   56  0.1651 |           138.6    132.4    132.9 |      0.2424  0.2405  0.2407 |    0.681      0.11
+   4   56  0.1505 |           177.4    172.9    173.3 |      0.2363  0.2351  0.2352 |    0.513      0.37
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_1000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2170 |           177.4    139.3    139.8 |      0.5090  0.4743  0.4749 |    0.653      0.06
+   3  112  0.1740 |           255.8    228.1    228.7 |      0.5206  0.5001  0.5006 |    0.915      0.00
+   4  112  0.1610 |           333.4    314.2    314.9 |      0.5573  0.5451  0.5455 |    0.972      0.00
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_2000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2215 |           177.4    135.6    136.3 |      0.4234  0.3966  0.3970 |    0.901      0.00
+   3  112  0.1880 |           255.8    231.0    231.6 |      0.4275  0.4146  0.4149 |    0.753      0.04
+   4  112  0.1620 |           333.4    315.9    316.6 |      0.4331  0.4251  0.4254 |    0.803      0.02
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_28984_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2176 |           177.4    151.9    152.7 |      0.2658  0.2621  0.2623 |    1.309      0.00
+   3  112  0.1564 |           255.8    234.1    234.9 |      0.2089  0.2065  0.2066 |    1.126      0.00
+   4  112  0.1437 |           333.4    302.2    302.9 |      0.2025  0.1995  0.1995 |    0.704      0.06
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_4000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2278 |           177.4    153.4    154.2 |      0.3674  0.3570  0.3574 |    1.787      0.00
+   3  112  0.1517 |           255.8    240.3    241.0 |      0.3072  0.3018  0.3021 |    0.787      0.03
+   4  112  0.1487 |           333.4    315.5    316.1 |      0.3285  0.3230  0.3232 |    0.789      0.03
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_500_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2540 |           177.4    141.8    142.3 |      0.6694  0.6282  0.6289 |    0.788      0.02
+   3  112  0.1780 |           255.8    225.3    225.9 |      0.6715  0.6428  0.6434 |    1.041      0.00
+   4  112  0.1800 |           333.4    296.7    297.3 |      0.7349  0.7077  0.7081 |    1.033      0.00
+=== experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/tinylora_u4_svdr4_tied_n_8000_s_1
+bits    u   R_hat | code nats: lamb      iso     pref | bound: lamb     iso    pref | rho/mean pref gain
+   2  112  0.2397 |           177.4    155.0    155.8 |      0.3373  0.3307  0.3309 |    1.421      0.00
+   3  112  0.1537 |           255.8    248.5    249.2 |      0.2592  0.2576  0.2577 |    0.710      0.06
+   4  112  0.1421 |           333.4    326.2    326.9 |      0.2618  0.2603  0.2605 |    0.924      0.00
+54 rows -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/preference_summary.csv
+ u      n  b  R_hat   test |   lamb    iso   pref | gain nats rho/mean held-out
+ 1    500  2  0.282  0.197 |  0.527  0.506  0.507 |      0.01    0.895    0.258
+ 1    500  3  0.272  0.171 |  0.558  0.532  0.532 |      0.28    0.459    0.256
+ 1    500  4  0.268  0.180 |  0.585  0.557  0.558 |      0.14    0.593    0.247
+ 1   1000  2  0.282  0.177 |  0.453  0.438  0.438 |      0.48    0.292    0.256
+ 1   1000  3  0.249  0.184 |  0.447  0.426  0.426 |      0.41    0.386    0.231
+ 1   1000  4  0.253  0.182 |  0.474  0.456  0.457 |      0.44    0.393    0.233
+ 1   2000  2  0.239  0.207 |  0.354  0.341  0.341 |      0.12    0.547    0.227
+ 1   2000  3  0.244  0.178 |  0.380  0.367  0.367 |      0.78    0.268      nan
+ 1   2000  4  0.234  0.190 |  0.385  0.375  0.376 |      0.63    0.326      nan
+ 1   4000  2  0.224  0.194 |  0.303  0.294  0.294 |      0.56    0.247      nan
+ 1   4000  3  0.234  0.169 |  0.328  0.321  0.321 |      1.59    0.163      nan
+ 1   4000  4  0.221  0.172 |  0.324  0.318  0.318 |      1.44    0.194      nan
+ 1   8000  2  0.206  0.224 |  0.259  0.253  0.254 |      0.33    0.361      nan
+ 1   8000  3  0.200  0.209 |  0.262  0.257  0.257 |      1.02    0.225      nan
+ 1   8000  4  0.197  0.214 |  0.265  0.262  0.262 |      1.27    0.212      nan
+ 1  28984  2  0.304  0.192 |  0.335  0.333  0.333 |      0.94    0.173      nan
+ 1  28984  3  0.241  0.153 |  0.274  0.272  0.272 |      2.08    0.133      nan
+ 1  28984  4  0.177  0.180 |  0.211  0.209  0.209 |      1.23    0.217      nan
+ 2    500  2  0.222  0.154 |  0.535  0.509  0.510 |      0.00    1.262    0.206
+ 2    500  3  0.182  0.166 |  0.547  0.538  0.539 |      0.00    1.234    0.177
+ 2    500  4  0.182  0.163 |  0.596  0.583  0.583 |      0.00    1.577    0.174
+ 2   1000  2  0.197  0.159 |  0.410  0.389  0.390 |      0.00    0.956    0.181
+ 2   1000  3  0.178  0.166 |  0.428  0.408  0.409 |      0.00    0.961    0.172
+ 2   1000  4  0.166  0.167 |  0.449  0.437  0.437 |      0.00    0.997    0.157
+ 2   2000  2  0.178  0.216 |  0.320  0.309  0.309 |      0.00    1.095    0.178
+ 2   2000  3  0.162  0.173 |  0.328  0.318  0.319 |      0.05    0.761      nan
+ 2   2000  4  0.153  0.168 |  0.341  0.336  0.336 |      0.03    0.824      nan
+ 2   4000  2  0.167  0.182 |  0.262  0.253  0.253 |      0.05    0.749      nan
+ 2   4000  3  0.161  0.163 |  0.273  0.267  0.267 |      0.24    0.564      nan
+ 2   4000  4  0.159  0.171 |  0.287  0.282  0.282 |      0.15    0.644      nan
+ 2   8000  2  0.178  0.161 |  0.244  0.239  0.239 |      0.23    0.530      nan
+ 2   8000  3  0.165  0.194 |  0.242  0.241  0.241 |      0.11    0.681      nan
+ 2   8000  4  0.150  0.168 |  0.236  0.235  0.235 |      0.37    0.513      nan
+ 2  28984  2  0.172  0.177 |  0.205  0.202  0.202 |      0.91    0.305      nan
+ 2  28984  3  0.145  0.166 |  0.182  0.179  0.179 |      1.82    0.273      nan
+ 2  28984  4  0.146  0.165 |  0.189  0.187  0.187 |      1.53    0.314      nan
+ 4    500  2  0.254  0.159 |  0.669  0.628  0.629 |      0.02    0.788    0.232
+ 4    500  3  0.178  0.167 |  0.671  0.643  0.643 |      0.00    1.041    0.175
+ 4    500  4  0.180  0.170 |  0.735  0.708  0.708 |      0.00    1.033    0.177
+ 4   1000  2  0.217  0.167 |  0.509  0.474  0.475 |      0.06    0.653    0.202
+ 4   1000  3  0.174  0.173 |  0.521  0.500  0.501 |      0.00    0.915    0.162
+ 4   1000  4  0.161  0.173 |  0.557  0.545  0.546 |      0.00    0.972    0.157
+ 4   2000  2  0.222  0.166 |  0.423  0.397  0.397 |      0.00    0.901    0.196
+ 4   2000  3  0.188  0.228 |  0.428  0.415  0.415 |      0.04    0.753      nan
+ 4   2000  4  0.162  0.162 |  0.433  0.425  0.425 |      0.02    0.803      nan
+ 4   4000  2  0.228  0.185 |  0.367  0.357  0.357 |      0.00    1.787      nan
+ 4   4000  3  0.152  0.168 |  0.307  0.302  0.302 |      0.03    0.787      nan
+ 4   4000  4  0.149  0.160 |  0.329  0.323  0.323 |      0.03    0.789      nan
+ 4   8000  2  0.240  0.209 |  0.337  0.331  0.331 |      0.00    1.421      nan
+ 4   8000  3  0.154  0.179 |  0.259  0.258  0.258 |      0.06    0.710      nan
+ 4   8000  4  0.142  0.167 |  0.262  0.260  0.260 |      0.00    0.924      nan
+ 4  28984  2  0.218  0.198 |  0.266  0.262  0.262 |      0.00    1.309      nan
+ 4  28984  3  0.156  0.174 |  0.209  0.207  0.207 |      0.00    1.126      nan
+ 4  28984  4  0.144  0.171 |  0.202  0.199  0.200 |      0.06    0.704      nan
+Job finished at Mon Dec 14 10:54:20 UTC 2026

@@ -1,0 +1,18 @@
+{
+    "config": {
+        "base_model": "meta-llama/Llama-Guard-3-1B",
+        "dataset_name": "PKU-Alignment/BeaverTails",
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "output_root": "./experiments"
+    },
+    "pool": {
+        "n": 300567,
+        "risk": 0.2954848669348265
+    },
+    "test": {
+        "n": 33396,
+        "risk": 0.29820936639118456
+    }
+}
