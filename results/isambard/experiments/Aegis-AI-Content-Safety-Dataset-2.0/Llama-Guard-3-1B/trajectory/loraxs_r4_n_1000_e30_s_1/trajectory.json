@@ -1,0 +1,102 @@
+{
+  "config": {
+    "base_model": "meta-llama/Llama-Guard-3-1B",
+    "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+    "adapter_type": "lora_xs",
+    "rank": 4,
+    "svd_rank": 4,
+    "weight_tying": false,
+    "n_train": 1000,
+    "subsample_seed": 0,
+    "train_epochs": 30,
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "seed": 1,
+    "bits": "4",
+    "every": 1,
+    "max_heldout": 10000,
+    "n_kl": 512,
+    "delta": 0.05,
+    "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_1",
+    "output_root": "./experiments"
+  },
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_1",
+  "mean_eig": 0.01636386006428503,
+  "rows": [
+    {
+      "epoch": -1.0,
+      "bits": 4,
+      "kl_true": 0.0,
+      "train_risk": 0.438,
+      "heldout_risk": 0.4343,
+      "test_risk": 0.3184415584415584,
+      "n": 1000,
+      "n_heldout": 10000,
+      "n_test": 1925,
+      "w_norm_unquantised": 0.0,
+      "codes": {
+        "uniform": {
+          "code_nats": 4979.565400605601,
+          "bound": 0.999958315351567
+        },
+        "gauss_k0": {
+          "code_nats": 345.2665054967991,
+          "eps": 10.0,
+          "lam": 0.0,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -2063.1162433226655,
+            "constant": 1646.7378515027735,
+            "cell_spread": 746.6666666666666
+          },
+          "bound": 0.8133035804189855
+        },
+        "gauss_k1": {
+          "code_nats": 810.0295370134298,
+          "eps": 5.623413251903491,
+          "lam": 343.64833418350236,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -1691.449590756956,
+            "constant": 1646.7378515027735,
+            "cell_spread": 839.763045617588
+          },
+          "bound": 0.9262126641340565
+        },
+        "gauss_k10": {
+          "code_nats": 2079.235259224793,
+          "eps": 1.0,
+          "lam": 611.1027569726971,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -403.8141562613378,
+            "constant": 1646.7378515027735,
+            "cell_spread": 821.333333333333
+          },
+          "bound": 0.9926933098442531
+        },
+        "gauss_k100": {
+          "code_nats": 3560.619314373383,
+          "eps": 0.1,
+          "lam": 611.1027569726971,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": 1144.769898887252,
+            "constant": 1646.7378515027735,
+            "cell_spread": 754.1333333333332
+          },
+          "bound": 0.9994792232161853
+        }
+      },
+      "half_wFw": 0.0,
+      "norm_w": 0.0,
+      "u": 1792,
+      "scale": 1.0,
+      "q_nonzero": 0
+    }
+  ]
+}
