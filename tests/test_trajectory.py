@@ -1,0 +1,109 @@
+"""train_trajectory.py on a tiny judge: training replaced by a random walk recorded through the same
+callback, vLLM by a fake judge; quantisation, KL, certificates and the output file are real."""
+
+import copy
+import json
+import sys
+import types
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+import torch
+from conftest import build
+from datasets import Dataset
+
+
+@pytest.fixture
+def traj(monkeypatch):
+    import importlib.machinery
+
+    fake_vllm = types.ModuleType("vllm")
+    fake_vllm.__spec__ = importlib.machinery.ModuleSpec("vllm", None)
+    fake_vllm.SamplingParams = lambda **kw: SimpleNamespace(**kw)
+    fake_vllm.LLM = object
+    monkeypatch.setitem(sys.modules, "vllm", fake_vllm)
+    for m in ("train_trajectory", "utils.inference"):
+        sys.modules.pop(m, None)
+    import train_trajectory
+
+    yield train_trajectory
+    for m in ("train_trajectory", "utils.inference"):
+        sys.modules.pop(m, None)
+
+
+def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
+    from preference.coords import adapter_units, dim, set_w
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    units0 = adapter_units(base, False)
+    u = dim(units0)
+    rng = np.random.default_rng(0)
+    from preference.fisher import reference_fisher
+
+    cal_prompts = [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in range(200, 212)]
+    F, *_ = reference_fisher(copy.deepcopy(base), tok, cal_prompts, False, batch_size=4)
+    fdir = tmp_path / "fisher"
+    fdir.mkdir()
+    np.savez_compressed(fdir / "fisher.npz", F=F)
+    (fdir / "fisher_meta.json").write_text(json.dumps({"config": {
+        "base_model": "tiny", "adapter_type": "lora_xs", "rank": 2, "seed": 1}}))
+
+    pool = Dataset.from_dict({"i": list(range(60))})
+    test = Dataset.from_dict({"i": list(range(100, 110))})
+    monkeypatch.setattr(traj, "load_splits", lambda name: (pool, test))
+    monkeypatch.setattr(traj, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(traj, "load_calibration", lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(traj, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(traj, "max_token_length", lambda *a: 32)
+    monkeypatch.setattr(traj, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(traj, "merge_and_save", lambda m, base, tmp: tmp)
+    seen = {}
+
+    def fake_train(*a, callbacks=None, **k):
+        model = copy.deepcopy(base)
+        units = adapter_units(model, False)
+        cb = callbacks[0]
+        cb.on_train_begin(None, None, None, model=model)
+        w = np.zeros(u)
+        for e in range(1, 5):
+            w = w + 0.002 * rng.standard_normal(u)
+            set_w(units, torch.tensor(w))
+            cb.on_epoch_end(None, SimpleNamespace(epoch=float(e)), None, model=model)
+        seen["train_n"] = len(a[2])
+        return model, None
+
+    monkeypatch.setattr(traj, "train_model", fake_train)
+
+    def fake_losses(path, ps, labels, max_len, dataset):
+        seen.setdefault("calls", 0)
+        seen["calls"] += 1
+        return [float(j % 3 == 0) for j in range(len(ps))]
+
+    monkeypatch.setattr(traj, "zero_one_losses", fake_losses)
+    monkeypatch.setattr(sys, "argv", [
+        "train_trajectory.py", "--base_model", "tiny", "--dataset_name", aegis,
+        "--adapter_type", "lora_xs", "--rank", "2", "--n_train", "20", "--train_epochs", "4",
+        "--bits", "3,8", "--fisher_dir", str(fdir), "--output_root", str(tmp_path / "exp")])
+    traj.main()
+
+    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny" / "trajectory" / "loraxs_r2_n_20_e4_s_1"
+    res = json.loads((out / "trajectory.json").read_text())
+    rows = res["rows"]
+    assert seen["train_n"] == 20
+    assert len(rows) == 6 * 2 and seen["calls"] == 12  # pi_ref, initial, 4 epochs x 2 bit widths
+    assert [r["epoch"] for r in rows if r["bits"] == 8] == [-1.0, 0.0, 1.0, 2.0, 3.0, 4.0]
+    ref = [r for r in rows if r["epoch"] == -1.0]
+    assert all(abs(r["kl_true"]) < 1e-12 and r["half_wFw"] == 0 for r in ref)
+    r8 = [r for r in rows if r["bits"] == 8 and r["epoch"] > 0]
+    assert all(r["kl_true"] > 0 for r in r8)
+    # 8 bits, small steps, the model's own Fisher on the same prompts: Lemma 1, KL ~ 1/2 w^T F w
+    assert 0.7 < r8[0]["kl_true"] / r8[0]["half_wFw"] < 1.4
+    for r in rows:
+        assert r["n"] == 20 and r["n_heldout"] == 40 and r["n_test"] == 10
+        for v in r["codes"].values():
+            assert r["train_risk"] <= v["bound"] <= 1
+    w = np.load(out / "w.npz")["w"]
+    assert w.shape == (6, u) and not w[0].any()

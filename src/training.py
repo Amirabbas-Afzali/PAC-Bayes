@@ -82,8 +82,12 @@ def train_model(
     batch_size: int,
     max_length: int,
     seed: int,
+    callbacks=None,
 ):
-    """Train and save the adapter to save_dir/lora_adapter; returns (model, adapter dir)."""
+    """Train and save the adapter to save_dir/lora_adapter; returns (model, adapter dir).
+
+    callbacks: [preference] optional transformers TrainerCallbacks, e.g. to record the adapter
+    after every epoch (train_trajectory.py). None trains exactly as before."""
     # TinyLoRA trains u = rank scalars on top of a rank-svd_rank LoRA-XS frame.
     lora_rank = svd_rank if adapter_type == "tiny_lora" else rank
     model = build_adapter(
@@ -131,6 +135,7 @@ def train_model(
             remove_columns=train_ds.column_names,
         ),
         processing_class=tokenizer,
+        callbacks=callbacks,
     )
     trainer.train()
 
