@@ -16,8 +16,9 @@ export PATH="$HOME/.local/bin:$PATH"
 # Model weights and datasets: on project storage when there is one, else in home.
 export HF_HOME="${HF_HOME:-${PROJECTDIR:-$HOME}/hf_cache}"
 export UV_CACHE_DIR="${UV_CACHE_DIR:-${PROJECTDIR:-$HOME}/uv_cache}"
-# Lamb et al.'s code queries the Hub when it loads tokenizers, so keep online mode.
-unset HF_HUB_OFFLINE || true
+# Lamb et al.'s code queries the Hub when it loads tokenizers, so jobs run online by default.
+# For a gated model already in the cache and no HF_TOKEN, submit with HF_HUB_OFFLINE=1.
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-0}"
 export TOKENIZERS_PARALLELISM=false
 # Jobs use the .venv built by `uv sync` on the login node; never re-sync it from many jobs at once.
 export UV_NO_SYNC=1

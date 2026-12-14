@@ -17,7 +17,7 @@
 
 source scripts/isambard/env.sh
 US=(1 2 4)
-NS=(500 1000 2000 4000 8000 full)
+NS=(${NLIST:-500 1000 2000 4000 8000 full})  # NLIST="100 200" with --array=0-5 for other sizes
 U=${US[$((SLURM_ARRAY_TASK_ID % 3))]}
 N=${NS[$((SLURM_ARRAY_TASK_ID / 3))]}
 echo "u = $U, n = $N"
@@ -29,7 +29,8 @@ uv run python src/run_pipeline.py --base_model "$MODEL" --dataset_name "$AEGIS" 
     --quant_bits 2,3,4 ${NARG[@]+"${NARG[@]}"}
 
 if [ "$N" = "full" ]; then
-    RUN=$(ls -d $ROOT/tinylora_u${U}_svdr4_tied_n_*_s_1 | grep -v -E '_n_(500|1000|2000|4000|8000)_s_1$')
+    # the full-pool run is the one with the largest n
+    RUN=$(ls -d $ROOT/tinylora_u${U}_svdr4_tied_n_*_s_1 | awk -F'_n_' '{split($2, a, "_"); print a[1], $0}' | sort -n | tail -1 | cut -d" " -f2)
 else
     RUN=$ROOT/tinylora_u${U}_svdr4_tied_n_${N}_s_1
 fi
