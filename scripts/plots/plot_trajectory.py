@@ -14,6 +14,26 @@ from scipy.stats import spearmanr
 TRAJ, OUT = sys.argv[1], sys.argv[2]
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f1f1f1"
 C_TRAIN, C_HELD, C_ISO, C_DIV = "#257de0", "#f47230", "#00b894", "#6a4ce2"
+FRAC = float(sys.argv[3]) if len(sys.argv) > 3 else 0.6
+
+
+def lowess(x, y, xs, frac=None):
+    """Local linear smoother, Gaussian kernel. Bandwidth: distance to the nearest frac of the
+    points, but never under 15% of the path's x-range, so empty stretches stay smooth."""
+    frac = frac or FRAC
+    k = max(3, int(np.ceil(frac * len(x))))
+    floor = 0.15 * (x.max() - x.min())
+    out = np.empty(len(xs))
+    for j, x0 in enumerate(xs):
+        d = np.abs(x - x0)
+        h = max(np.sort(d)[k - 1] / 2, floor)
+        w = np.exp(-0.5 * (d / h) ** 2)
+        X = np.stack([np.ones_like(x), x - x0], 1)
+        A = X.T @ (w[:, None] * X) + 1e-9 * np.eye(2)
+        out[j] = np.linalg.solve(A, X.T @ (w * y))[0]
+    return out
+
+
 PATH_C = ["#257de0", "#f47230", "#00b894", "#6a4ce2"]
 
 ORDER = [("loraxs_r4_n_500", "LoRA-XS r = 4 · n = 500 · u = 1,792"),
@@ -102,11 +122,15 @@ for ax, (k, lab) in zip(axes, [("kl", "True KL(π_ref ‖ π_w), nats"),
     ax.axhline(0, color=AXIS, lw=1)
     for p, c in zip(paths, PATH_C):
         x, y = p[k], p["held"] - p["train"]
-        b, a = np.polyfit(x, y, 1)
-        r2 = np.corrcoef(x, y)[0, 1] ** 2
-        xs = np.linspace(x.min(), x.max(), 50)
-        ax.plot(xs, a + b * xs, color=c, lw=2, zorder=4)
-        ax.text(xs[-1], a + b * xs[-1], f" R² {r2:.2f}", color=INK, fontsize=8, va="center",
+        r2 = 1 - np.sum((y - lowess(x, y, x)) ** 2) / np.sum((y - y.mean()) ** 2)
+        xs = np.linspace(x.min(), x.max(), 200)
+        ys = lowess(x, y, xs)
+        gap = np.array([np.abs(x - x0).min() for x0 in xs]) > 0.08 * (x.max() - x.min())
+        ys[gap] = np.interp(xs[gap], xs[~gap], ys[~gap])  # bridge empty stretches straight
+        ax.plot(xs, np.where(gap, np.nan, ys), color=c, lw=2, zorder=4)
+        edge = gap | np.r_[gap[1:], False] | np.r_[False, gap[:-1]]
+        ax.plot(xs, np.where(edge, ys, np.nan), color=c, lw=1.4, ls=(0, (1.5, 2.5)), zorder=4)
+        ax.text(xs[-1], ys[-1], f" R² {r2:.2f}", color=INK, fontsize=8, va="center",
                 ha="left", zorder=5)
         ax.scatter(x, y, s=26, color=c, alpha=0.55, edgecolor="white", lw=0.8, zorder=3,
                    label=p["title"])
@@ -118,7 +142,8 @@ axes[0].set_ylabel("Generalisation gap: held-out − training error")
 axes[0].legend(loc="upper left", frameon=False, fontsize=8.8, labelcolor=INK)
 fig.suptitle("The gap grows with true behavioural divergence; the Fisher quadratic misses it "
              "far from π_ref", x=0.045, ha="left", fontsize=13, color=INK, y=0.99)
-fig.text(0.045, 0.01, "120 points: 4 training paths × epochs 1–30. Lines: least-squares fit per path over its own range; R² of that fit.",
+fig.text(0.045, 0.01, f"120 points: 4 training paths × epochs 1–30. Curves: local linear smoother per path (Gaussian kernel, span {FRAC:.0%} of its points, "
+         "at least 15% of its range), drawn over its own range; dotted where there is no data. R² of that fit.",
          fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, 0.04, 1, 0.94))
 fig.savefig(OUT + "_gap.png", dpi=160, facecolor="white")
