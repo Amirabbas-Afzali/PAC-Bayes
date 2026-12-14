@@ -18,12 +18,13 @@ for U in 1 2 4; do
     FISHER="$ROOT/fisher/tinylora_u${U}_svdr4_tied_s_1"
     if [ ! -f "$FISHER/fisher_meta.json" ]; then echo "skip u = $U: no Fisher at $FISHER"; continue; fi
     for RUN in $ROOT/tinylora_u${U}_svdr4_tied_n_*_s_1; do
-        if ! ls $RUN/quantized_b_*/final_results.json >/dev/null 2>&1; then
-            echo "skip $RUN: unfinished"; continue
-        fi
+        # with nullglob an unmatched pattern is empty, so count matches (ls would list "." instead)
+        DONE=( "$RUN"/quantized_b_*/final_results.json )
+        if [ ${#DONE[@]} -eq 0 ]; then echo "skip $RUN: unfinished"; continue; fi
         echo "=== $RUN"
+        # one failing run must not stop the others (set -e would)
         uv run python src/certify_preference.py --run_dir "$RUN" \
-            --fisher_dir "$FISHER"
+            --fisher_dir "$FISHER" || echo "!!! certify failed for $RUN"
     done
 done
 uv run python src/collect_results.py --root "$ROOT" --out "$ROOT/preference_summary.csv"
