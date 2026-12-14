@@ -33,6 +33,9 @@ def to_bf16(x: float) -> float:
     return float(torch.tensor(x, dtype=torch.float32).to(torch.bfloat16).float())
 
 
+ZERO_SCALES = [float(torch.tensor(x).to(torch.bfloat16).float()) for x in np.logspace(-6, 0, 25)]
+
+
 def quantise(w, bits: int) -> tuple[np.ndarray, float]:
     """(q, c): integer codes and the bfloat16 scale minimising |w - c q|^2 over shrunk absmax scales."""
     w = np.asarray(w, dtype=np.float64)
@@ -62,15 +65,22 @@ def certificates(q, c: float, bits: int, F: np.ndarray, emp_risk: float, n: int,
     code = PreferenceCode(F)
     mean_eig = max(code.trF / u, 1e-300)
     out = {"uniform": {"code_nats": overhead + u * bits * math.log(2)}}
+    zero = not q.any()
     for kappa in kappas:
-        lengths = [code.code_bound(w, c, e, kappa * e / mean_eig) for e in EPS_GRID]
-        i = int(np.argmin(lengths))
+        # q = 0 is pi_ref whatever the scale, so each code may name it with its best scale
+        scales = ZERO_SCALES if zero else [c]
+        best = None
+        for cc in scales:
+            lengths = [code.code_bound(w, cc, e, kappa * e / mean_eig) for e in EPS_GRID]
+            i = int(np.argmin(lengths))
+            if best is None or lengths[i] < best[0]:
+                best = (lengths[i], float(EPS_GRID[i]), cc)
+        length, e, cc = best
         # mixture over the eps grid: -ln(1/|G| sum exp(-C)) <= ln|G| + min C
-        nats = overhead + math.log(len(EPS_GRID)) + lengths[i]
-        e = float(EPS_GRID[i])
+        nats = overhead + math.log(len(EPS_GRID)) + length
         out[f"gauss_k{kappa:g}"] = {
-            "code_nats": nats, "eps": e, "lam": kappa * e / mean_eig,
-            "terms": code.terms(w, c, e, kappa * e / mean_eig),
+            "code_nats": nats, "eps": e, "lam": kappa * e / mean_eig, "scale": cc,
+            "terms": code.terms(w, cc, e, kappa * e / mean_eig),
         }
     for v in out.values():
         v["bound"] = occam_bound(emp_risk, n, v["code_nats"], delta)

@@ -148,7 +148,14 @@ def main():
     epochs = [-1.0] + rec.epochs  # -1 marks pi_ref; 0.0 is the initial adapter
     np.savez_compressed(os.path.join(out_dir, "w.npz"), w=np.stack(ws), epoch=np.array(epochs))
 
-    model = model.to(torch.float32).eval()
+    # merge_and_save (Lamb et al.) empties every CUDA tensor in the process to free the GPU for
+    # vLLM, so the master model must sit on the CPU whenever it runs. Remove accelerate's dispatch
+    # hooks once, so moving it between devices is a plain .to().
+    from accelerate.hooks import remove_hook_from_submodules
+
+    remove_hook_from_submodules(model.get_base_model())
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    model = model.to(torch.float32).eval().to(dev)
     units = adapter_units(model, args.weight_tying)
     if len(F) != sum(p.numel() for _, p in units):
         raise SystemExit("Fisher and adapter have different dimensions")
@@ -171,12 +178,19 @@ def main():
             set_w(units, torch.tensor(wq))
             l_w = log_odds_of(model, tok, p_cal, batch_size=4, **kw)
             kl = mean_bernoulli_kl(l_ref, l_w)
+            model.to("cpu")  # out of reach of merge_and_save's CUDA clean-up
+            if dev == "cuda":
+                torch.cuda.empty_cache()
             m = copy.deepcopy(model).to(torch.bfloat16)
             with tempfile.TemporaryDirectory(prefix="merged_") as tmp:
                 path = merge_and_save(m, args.base_model, tmp)
                 del m
                 losses = np.asarray(zero_one_losses(path, prompts, labels, max_len,
                                                     args.dataset_name), dtype=np.float64)
+            model.to(dev)
+            units = adapter_units(model, args.weight_tying)
+            if sum(p.numel() for _, p in units) != len(F):
+                raise RuntimeError("adapter parameters were lost during evaluation")
             emp, held, tst = losses[:cut1].mean(), losses[cut1:cut2].mean(), losses[cut2:].mean()
             cert = certificates(q, c, bits, F, float(emp), len(p_s), args.delta, args.seed)
             row = {"epoch": ep, "bits": bits, "kl_true": kl, "train_risk": float(emp),

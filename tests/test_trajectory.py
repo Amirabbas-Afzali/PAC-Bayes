@@ -59,11 +59,23 @@ def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
     monkeypatch.setattr(traj, "load_tokenizer", lambda *a, **k: tok)
     monkeypatch.setattr(traj, "max_token_length", lambda *a: 32)
     monkeypatch.setattr(traj, "MAX_MODEL_LEN", {aegis: 64})
-    monkeypatch.setattr(traj, "merge_and_save", lambda m, base, tmp: tmp)
+    masters = []
+
+    def fake_merge(m, base, tmp):
+        # like Lamb's merge_and_save: whatever it is handed is consumed (its tensors emptied), and
+        # it must never be handed the master model the script keeps evaluating
+        assert all(m is not x for x in masters)
+        with torch.no_grad():
+            for p in m.parameters():
+                p.data = torch.empty(0)
+        return tmp
+
+    monkeypatch.setattr(traj, "merge_and_save", fake_merge)
     seen = {}
 
     def fake_train(*a, callbacks=None, **k):
         model = copy.deepcopy(base)
+        masters.append(model)
         units = adapter_units(model, False)
         cb = callbacks[0]
         cb.on_train_begin(None, None, None, model=model)
@@ -97,6 +109,12 @@ def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
     assert [r["epoch"] for r in rows if r["bits"] == 8] == [-1.0, 0.0, 1.0, 2.0, 3.0, 4.0]
     ref = [r for r in rows if r["epoch"] == -1.0]
     assert all(abs(r["kl_true"]) < 1e-12 and r["half_wFw"] == 0 for r in ref)
+    # at pi_ref (q = 0, each code with its best scale) the isotropic code is the shortest: the
+    # divergence code's excess is the AM-GM gap of the eigenvalues of I + kappa F / mean_eig
+    for r in ref:
+        iso = r["codes"]["gauss_k0"]["code_nats"]
+        assert all(r["codes"][k]["code_nats"] >= iso - 1e-6 for k in ("gauss_k1", "gauss_k10", "gauss_k100"))
+        assert all(r["codes"][k]["bound"] < 1 for k in r["codes"] if k != "uniform")
     r8 = [r for r in rows if r["bits"] == 8 and r["epoch"] > 0]
     assert all(r["kl_true"] > 0 for r in r8)
     # 8 bits, small steps, the model's own Fisher on the same prompts: Lemma 1, KL ~ 1/2 w^T F w
