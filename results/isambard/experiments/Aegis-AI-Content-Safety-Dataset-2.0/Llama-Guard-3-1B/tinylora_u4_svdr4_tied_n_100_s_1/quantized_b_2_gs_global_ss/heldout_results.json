@@ -1,0 +1,47 @@
+{
+    "config": {
+        "base_model": "meta-llama/Llama-Guard-3-1B",
+        "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+        "adapter_type": "tiny_lora",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": true,
+        "global_scale": true,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "n_train": 100,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 2
+    },
+    "n_train": 100,
+    "zero_one": {
+        "risk": 0.42958039052762775,
+        "stderr": 0.00291271704718323,
+        "n": 28884,
+        "ci95": [
+            0.42386168093330195,
+            0.43531326884311244
+        ]
+    },
+    "certificate_catoni": 0.9623065887918145,
+    "train_risk": 0.44,
+    "test_risk": 0.29298701298701296,
+    "certificate_holds": true,
+    "brier": {
+        "risk": 0.3136888952226624,
+        "stderr": 0.001963110827952003,
+        "n": 28884,
+        "n_first_token_not_verdict": 0
+    }
+}
