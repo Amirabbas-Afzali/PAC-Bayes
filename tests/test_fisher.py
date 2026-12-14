@@ -167,3 +167,12 @@ def test_gradient_checkpointing_gives_the_same_gradients(tok):
         out.append(per_example_gradients(model, units, tok, ps, s, u, batch_size=2))
     np.testing.assert_allclose(out[0][0], out[1][0], atol=1e-10)
     np.testing.assert_allclose(out[0][1], out[1][1], atol=1e-10)
+
+
+def test_spectrum_summary_counts_directions():
+    from preference.fisher import spectrum_summary
+
+    F = np.diag([6.0, 3.0, 0.9, 0.1] + [0.0] * 6)
+    s = spectrum_summary(F)
+    assert s["k90"] == 2 and s["k99"] == 3 and s["u"] == 10 and s["numerical_rank"] == 4
+    assert abs(s["effective_dim"] - 100 / 45.82) < 1e-9

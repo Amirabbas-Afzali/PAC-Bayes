@@ -166,4 +166,7 @@ def spectrum_summary(F: np.ndarray) -> dict:
         # participation ratio (sum phi)^2 / sum phi^2: how many directions carry the trace
         "effective_dim": tr**2 / float((phi**2).sum()) if tr > 0 else 0.0,
         "top10_share": float(phi[:10].sum() / tr) if tr > 0 else math.nan,
+        # how many leading directions hold 90% / 99% of the trace
+        "k90": int(np.searchsorted(np.cumsum(phi) / tr, 0.90) + 1) if tr > 0 else 0,
+        "k99": int(np.searchsorted(np.cumsum(phi) / tr, 0.99) + 1) if tr > 0 else 0,
     }

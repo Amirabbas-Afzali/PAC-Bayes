@@ -196,3 +196,31 @@ def test_collect_results(tmp_path, tok, monkeypatch, capsys):
     assert [int(r["bits"]) for r in table] == [2, 4]
     assert all(int(r["n"]) == 500 and int(r["u"]) == 3 * U for r in table)
     assert all(float(r["train_risk"]) <= float(r["bound_pref"]) <= 1 for r in table)
+
+
+def test_compute_fisher_main_lora_xs(tmp_path, tok, monkeypatch):
+    """The LoRA-XS frame (scripts/isambard/06_fisher_loraxs.sh): no weight tying, r x r per module."""
+    import copy
+
+    import adapters.build as build_mod
+    import compute_fisher
+    from conftest import tiny_llama
+
+    base = tiny_llama(0)
+    monkeypatch.setattr(build_mod, "load_base_model", lambda name, device_map=None: copy.deepcopy(base))
+    monkeypatch.setattr(compute_fisher, "load_calibration", lambda name, n, seed: list(range(24)))
+    monkeypatch.setattr(compute_fisher, "judge_prompts",
+                        lambda rows, m, d: (prompts(len(rows), seed=3), [True] * len(rows)))
+    monkeypatch.setattr(compute_fisher, "load_tokenizer", lambda name, **kw: tok)
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(sys, "argv", [
+        "compute_fisher.py", "--base_model", "tiny-llama", "--dataset_name", aegis,
+        "--adapter_type", "lora_xs", "--rank", "2", "--seed", "1", "--batch_size", "1",
+        "--gradient_checkpointing", "--checks", "--n_check", "16", "--add_special_tokens", "0",
+        "--output_root", str(tmp_path / "exp")])
+    compute_fisher.main()
+    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny-llama" / "fisher" / "loraxs_r2_s_1"
+    meta = json.loads((out / "fisher_meta.json").read_text())
+    assert meta["spectrum"]["u"] == 3 * 7 * 4  # layers x modules x r^2
+    assert meta["checks"]["reference"]["max_abs_diff"] < 1e-5
+    assert 1 <= meta["spectrum"]["k90"] <= meta["spectrum"]["k99"] <= 84
