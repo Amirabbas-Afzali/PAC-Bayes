@@ -25,7 +25,10 @@ LAB = {"fisher_scaled": "Top-k Fisher directions, Fisher-scaled steps",
        "random_uniform": "Random k-dim subspace"}
 ORDER = [("loraxs_r4_n_500", "LoRA-XS r = 4, n = 500"), ("loraxs_r4_n_1000", "LoRA-XS r = 4, n = 1,000"),
          ("loraxs_r2_n_1000", "LoRA-XS r = 2, n = 1,000"), ("tinylora_u4", "LoRA-GT u = 4, n = 500")]
-if LARGE:
+if LARGE:  # show the (phi_1/phi_i)^(1/4) shape as "Fisher-scaled"; drop the (.)^(1/2) one
+    del C["fisher_scaled"]
+    C["fisher_sqrt"] = "#0f4a96"
+    LAB["fisher_sqrt"] = "Top-k Fisher directions, Fisher-scaled steps"
     ORDER = [("loraxs_r2_n_4000_e6", "LoRA-XS r = 2, n = 4,000"), ("loraxs_r2_n_8000_e6", "LoRA-XS r = 2, n = 8,000"),
              ("loraxs_r4_n_4000_e6", "LoRA-XS r = 4, n = 4,000"), ("loraxs_r4_n_8000_e6", "LoRA-XS r = 4, n = 8,000")]
 # Lamb's certificate (his code, kl^-1, best bit width) for the same rank and n, from his pipeline
@@ -81,11 +84,12 @@ axes[0, 0].set_ylabel("Training error of the projected adapter", color=INK)
 axes[1, 0].set_ylabel("Certified bound (kl⁻¹, isotropic code)", color=INK)
 h = [Line2D([], [], color=C[k], lw=2.2, marker="o", mec="white", label=LAB[k]) for k in C
      if LARGE or k != "fisher_sqrt"]
+C_ORDER = list(C)
 h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (zero-shot), same menu"),
       Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter")]
 if LARGE:
     h.append(Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"))
-    h[4] = Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref")
+    h[len(C)] = Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref")
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.92))
