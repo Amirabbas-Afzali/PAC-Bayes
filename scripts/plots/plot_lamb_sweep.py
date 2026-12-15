@@ -157,6 +157,40 @@ fig.text(0.05, 0.01, "Top: Lamb et al.'s Catoni certificate from their pipeline;
          "quantised adapter; positive = ours tighter. '–': not run.", fontsize=8.5, color=INK2)
 fig.savefig(OUT + "_grid.png", dpi=160, facecolor="white", bbox_inches="tight")
 
+# ---------------- Figure 3: certificates only, n >= 500 ----------------
+NS3 = [n for n in NS if n >= 500]
+NLAB3 = [l for n, l in zip(NS, NLAB) if n >= 500]
+fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.2), gridspec_kw={"wspace": 0.16})
+for j, (key, name) in enumerate(JUDGES):
+    A = np.full((9, len(NS3)), np.nan)
+    for r in data[key]["rows"]:
+        if r["n"] in NS3:
+            A[[1, 2, 4].index(r["u_per_layer"]) * 3 + r["bits"] - 2, NS3.index(r["n"])] = r["lamb_catoni"]
+    ax = axes[j]
+    im = ax.imshow(A, cmap=blues, vmin=0.15, vmax=1.0, aspect="auto")
+    for (a, b), v in np.ndenumerate(A):
+        if np.isnan(v):
+            ax.text(b, a, "–", ha="center", va="center", color=INK2, fontsize=9)
+            continue
+        best = v == np.nanmin(A[:, b])
+        ax.text(b, a, f"{v:.2f}", ha="center", va="center", fontsize=9,
+                color="white" if (v - 0.15) / 0.85 > 0.55 else INK, fontweight="bold" if best else "normal")
+        if best:
+            ax.add_patch(plt.Rectangle((b - 0.5, a - 0.5), 1, 1, fill=False, ec=HELD, lw=2.2))
+    for y in (2.5, 5.5):
+        ax.axhline(y, color="white", lw=3)
+    ax.set_xticks(range(len(NS3))); ax.set_xticklabels(NLAB3)
+    ax.set_yticks(range(9)); ax.set_yticklabels(ylabels if j == 0 else [], fontsize=9.5)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title(name, loc="left", fontsize=11.5, color=INK)
+    ax.set_xlabel("Training-set size n")
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.015)
+    cb.outline.set_visible(False); cb.ax.tick_params(labelsize=8.5, colors=INK2, length=0)
+    cb.set_label("certified bound", color=INK2, fontsize=9)
+fig.savefig(OUT + "_grid_cert.png", dpi=160, facecolor="white", bbox_inches="tight")
+
 # summary for the reply
 for key, name in JUDGES:
     print(name, "zero-shot pool", round(data[key]["zs_pool"], 3), "test", round(data[key]["zs_test"], 3))
