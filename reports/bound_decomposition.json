@@ -5,7 +5,7 @@
   "code": "Lamb (Elias/Brotli)",
   "n": 100,
   "emp": 0.5,
-  "heldout": null,
+  "heldout": 0.4415593408115219,
   "code_nats": 41.58883083359672,
   "parts_nats": {
    "q_codes": 22.18070977791825,
@@ -27,7 +27,7 @@
   "code": "Ours, isotropic",
   "n": 100,
   "emp": 0.5,
-  "heldout": null,
+  "heldout": 0.4415593408115219,
   "code_nats": 36.34112080434234,
   "parts_nats": {
    "config_seed": 0.6931471805599453,
@@ -55,7 +55,7 @@
   "code": "Ours, preference",
   "n": 100,
   "emp": 0.5,
-  "heldout": null,
+  "heldout": 0.4415593408115219,
   "code_nats": 36.47860694721076,
   "parts_nats": {
    "config_seed": 0.6931471805599453,

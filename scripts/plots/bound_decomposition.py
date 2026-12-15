@@ -29,6 +29,7 @@ from preference.hypothesis import read_certificate, weights
 from preference.occam import occam_bound
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
+MODE = sys.argv[3] if len(sys.argv) > 3 else "small"  # small: n <= 2,000 + paths; large: n >= 4,000
 DELTA = 0.05
 LN2 = math.log(2)
 LN_DELTA = math.log(1 / DELTA)
@@ -79,7 +80,7 @@ rows = []
 # ---------- A: Lamb's LoRA-GT grid, best configuration per n ----------
 import csv
 summ = list(csv.DictReader(open(f"{ROOT}/preference_summary.csv")))
-for n in (100, 500, 2000, 28984):
+for n in ((100, 500, 2000, 28984) if MODE == "small" else (4000, 8000, 28984)):
     cand = [r for r in summ if int(r["n"]) == n]
     best = min(cand, key=lambda r: float(r["bound_iso"]))
     run, bits = best["run"], best["bits"]
@@ -96,8 +97,8 @@ for n in (100, 500, 2000, 28984):
     grid = default_grid(F)
     iso_grid = [g for g in grid if g[1] == 0.0]
     emp = fr["pac_bayes"]["empirical_risk"]
-    ho = best["heldout_risk"] or None
-    ho = float(ho) if ho else None
+    hf = f"{qdir}/heldout_results.json"
+    ho = json.load(open(hf))["zero_one"]["risk"] if os.path.exists(hf) else None
     nn = fr["pac_bayes"]["n"]
     lab = f"n = {n:,}\nu = {u_layer}/layer, {bits}-bit"
     rows.append(entry(lab, "A", "Lamb (Elias/Brotli)", emp, nn, lamb_parts(details, seed), ho))
@@ -109,35 +110,53 @@ for n in (100, 500, 2000, 28984):
         key = "gauss_iso" if "iso" in name else "gauss_pref"
         assert sum(rows[-1]["parts_nats"].values()) <= pr["code_nats"][key] + 1e-6, (run, key)  # stored: Lemma 2 only
 
-# ---------- B: divergence paths (single-scale 4-bit code), from trajectory.json ----------
-TR = f"{ROOT}/trajectory"
-picks = [("tinylora_u4_svdr4_tied_n_500", -1, "π_ref (zero-shot)\nn = 500"),
-         ("tinylora_u4_svdr4_tied_n_500", "best", "LoRA-GT u = 4\nn = 500"),
-         ("loraxs_r2_n_1000", "best", "LoRA-XS r = 2\nn = 1,000"),
-         ("loraxs_r4_n_1000", "best", "LoRA-XS r = 4\nn = 1,000")]
-for key, ep, lab in picks:
-    t = json.load(open(glob.glob(f"{TR}/{key}*/trajectory.json")[0]))
-    rs = t["rows"]
-    if ep == "best":
-        r = min([x for x in rs if x["epoch"] >= 1], key=lambda x: x["heldout_risk"])
-        lab += f"\nepoch {r['epoch']:.0f} (best held-out)"
-    else:
-        r = [x for x in rs if x["epoch"] == ep][0]
-    seed, n, emp = t["config"]["seed"], r["n"], r["train_risk"]
-    ov = overhead_parts(seed, 1)
-    u, bits = r["u"], r["bits"]
-    rows.append(entry(lab, "B", "Uniform (raw bits)", emp, n,
-                      {**ov, "q_codes": u * bits * LN2}, r["heldout_risk"]))
-    for name, kk in (("Ours, isotropic", "gauss_k0"), ("Ours, preference κ = 10", "gauss_k10")):
-        cd = r["codes"][kk]
-        length = cd["code_nats"] - sum(ov.values()) - math.log(49)
-        tm = cd["terms"]
-        p = {**ov, "grid": math.log(49), "weight_norm": tm["weight_norm"],
-             "preference": tm["preference"],
-             "precision": length - tm["weight_norm"] - tm["preference"]}
-        e = entry(lab, "B", name, emp, n, p, r["heldout_risk"])
-        assert abs(e["kl_inv"] - cd["bound"]) < 1e-6, (key, kk)
-        rows.append(e)
+if MODE == "small":
+    # ---------- B: divergence paths (single-scale 4-bit code), from trajectory.json ----------
+    TR = f"{ROOT}/trajectory"
+    picks = [("tinylora_u4_svdr4_tied_n_500", -1, "π_ref (zero-shot)\nn = 500"),
+             ("tinylora_u4_svdr4_tied_n_500", "best", "LoRA-GT u = 4\nn = 500"),
+             ("loraxs_r2_n_1000", "best", "LoRA-XS r = 2\nn = 1,000"),
+             ("loraxs_r4_n_1000", "best", "LoRA-XS r = 4\nn = 1,000")]
+    for key, ep, lab in picks:
+        t = json.load(open(glob.glob(f"{TR}/{key}*/trajectory.json")[0]))
+        rs = t["rows"]
+        if ep == "best":
+            r = min([x for x in rs if x["epoch"] >= 1], key=lambda x: x["heldout_risk"])
+            lab += f"\nepoch {r['epoch']:.0f} (best held-out)"
+        else:
+            r = [x for x in rs if x["epoch"] == ep][0]
+        seed, n, emp = t["config"]["seed"], r["n"], r["train_risk"]
+        ov = overhead_parts(seed, 1)
+        u, bits = r["u"], r["bits"]
+        rows.append(entry(lab, "B", "Uniform (raw bits)", emp, n,
+                          {**ov, "q_codes": u * bits * LN2}, r["heldout_risk"]))
+        for name, kk in (("Ours, isotropic", "gauss_k0"), ("Ours, preference κ = 10", "gauss_k10")):
+            cd = r["codes"][kk]
+            length = cd["code_nats"] - sum(ov.values()) - math.log(49)
+            tm = cd["terms"]
+            p = {**ov, "grid": math.log(49), "weight_norm": tm["weight_norm"],
+                 "preference": tm["preference"],
+                 "precision": length - tm["weight_norm"] - tm["preference"]}
+            e = entry(lab, "B", name, emp, n, p, r["heldout_risk"])
+            assert abs(e["kl_inv"] - cd["bound"]) < 1e-6, (key, kk)
+            rows.append(e)
+
+else:
+    # ---------- B: LoRA-XS on Lamb's grid (QuIP + GPTQ, one scale per tensor): only Lamb's code applies
+    for n in (4000, 8000, 28984):
+        for r in (2, 4):
+            best = None
+            for qdir in sorted(glob.glob(f"{ROOT}/loraxs_r{r}_n_{n}_s_1/quantized_b_*")):
+                fr = json.load(open(f"{qdir}/final_results.json"))
+                e = entry(f"n = {n:,}", "B", f"r = {r}", fr["pac_bayes"]["empirical_risk"],
+                          fr["pac_bayes"]["n"], lamb_parts(fr["compression_details"], fr["config"]["seed"]))
+                hf = f"{qdir}/heldout_results.json"
+                e["heldout"] = json.load(open(hf))["zero_one"]["risk"] if os.path.exists(hf) else None
+                e["bits"] = fr["config"]["current_quant_bits"]
+                if best is None or e["kl_inv"] < best["kl_inv"]:
+                    best = e
+            best["barlabel"] = f"r = {r}\n{best['bits']}-bit"
+            rows.append(best)
 
 json.dump(rows, open(OUT + ".json", "w"), indent=1)
 
@@ -159,8 +178,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgeco
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
 fig, axes = plt.subplots(1, 2, figsize=(16, 7.6), gridspec_kw={"width_ratios": [1, 1]})
 used = set()
-for ax, grp, title in ((axes[0], "A", "Lamb's LoRA-GT grid (best configuration per n, Llama Guard 3 1B)"),
-                       (axes[1], "B", "Divergence paths (4-bit single-scale code; best held-out epoch)")):
+TITLES = {"small": ("Lamb's LoRA-GT grid (best configuration per n, Llama Guard 3 1B)",
+                    "Divergence paths (4-bit single-scale code; best held-out epoch)"),
+          "large": ("Lamb's LoRA-GT grid, n ≥ 4,000 (best configuration per n, Llama Guard 3 1B)",
+                    "LoRA-XS on Lamb's grid, Lamb's code only (best bits per n and rank)")}[MODE]
+for ax, grp, title in ((axes[0], "A", TITLES[0]), (axes[1], "B", TITLES[1])):
     rs = [r for r in rows if r["group"] == grp]
     labels = list(dict.fromkeys(r["label"] for r in rs))
     codes = list(dict.fromkeys(r["code"] for r in rs))
@@ -188,13 +210,13 @@ for ax, grp, title in ((axes[0], "A", "Lamb's LoRA-GT grid (best configuration p
                 ax.scatter([x], [r["heldout"]], marker="_", s=260, lw=2.4, color="#ec4647", zorder=6)
                 used.add("ho")
             ax.text(x, bottom + 0.012, f"{bottom:.2f}", ha="center", va="bottom", fontsize=8, color=INK)
-            ax.text(x, -0.03, {"Lamb (Elias/Brotli)": "Lamb", "Uniform (raw bits)": "raw",
+            ax.text(x, -0.012, r.get("barlabel") or {"Lamb (Elias/Brotli)": "Lamb", "Uniform (raw bits)": "raw",
                                "Ours, isotropic": "iso", "Ours, preference": "pref",
                                "Ours, preference κ = 10": "pref"}[cn],
-                    ha="center", va="top", fontsize=8.5, color=INK2, rotation=0)
+                    ha="center", va="top", fontsize=8.5, color=INK2, transform=ax.get_xaxis_transform())
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, fontsize=9, color=INK)
-    ax.tick_params(axis="x", length=0, pad=18)
+    ax.tick_params(axis="x", length=0, pad=30 if any(x.get("barlabel") for x in rs) else 18)
     ax.set_ylim(0, ymax)
     ax.set_xlim(-0.6, len(labels) - 0.4)
     ax.set_title(title, loc="left", fontsize=11, color=INK)
@@ -216,12 +238,12 @@ fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.04, 0.945), ncol=3, fr
            labelcolor=INK, columnspacing=2.2)
 fig.suptitle("Where the bound comes from: empirical risk + each term of the code length (6) + ln(1/δ)",
              x=0.04, ha="left", fontsize=13.5, color=INK, y=0.99)
+NOTE = {"small": "Red tick: held-out error (none at the full pool).\nShaded: ≥ 0.5, no better than guessing; dashed: 1 (trivial). δ = 0.05. Iso/pref = best grid point of our Gaussian cell code with λ = 0 / λ free; raw = u·b bits, as Lamb's uncompressed stream.",
+        "large": "Red tick: held-out error (none at the full pool).\nShaded: ≥ 0.5, no better than guessing. δ = 0.05. LoRA-XS: Lamb's stream = Brotli(q codes + 112 bf16 scales, 16 bits each); our Gaussian code does not apply to its rotated GPTQ grid."}[MODE]
 fig.text(0.04, 0.005,
          "Each bar is the Pinsker-form bound; its √ slack is split across the nats in proportion (Aumann–Shapley "
-         "attribution, every nat costs the same). Black tick: the kl⁻¹ bound (7) we actually certify (tighter). "
-         "Red tick: held-out error (none for n = 100 or the full pool).\nShaded: ≥ 0.5, no better than guessing; dashed: 1 (trivial). "
-         "δ = 0.05. Iso/pref = best grid point of our Gaussian cell code with λ = 0 / λ free; raw = u·b bits, as Lamb's "
-         "uncompressed stream.", fontsize=8.3, color=INK2)
+         "attribution, every nat costs the same). Black tick: the kl⁻¹ bound (7) we actually certify (tighter). " + NOTE,
+         fontsize=8.3, color=INK2)
 fig.tight_layout(rect=(0, 0.05, 1, 0.83))
 fig.savefig(OUT + ".png", dpi=160, facecolor="white")
 for r in rows:
