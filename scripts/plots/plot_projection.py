@@ -63,6 +63,10 @@ for j, (key, title) in enumerate(ORDER):
                 rr = [r for r in rows if r["kind"] == kind and r["k"] == k]
                 ys.append(np.mean([r[metric] if metric == "train_risk" else r["bounds"]["iso"] for r in rr]))
             ax.plot(ks, ys, color=C[kind], lw=2.2, marker="o", ms=5, mec="white", mew=1, zorder=4)
+            if metric == "train_risk" and LARGE:  # held-out error of the same projected adapters
+                hs = [np.mean([r["heldout_risk"] for r in rows if r["kind"] == kind and r["k"] == k]) for k in ks]
+                ax.plot(ks, hs, color=C[kind], lw=1.6, ls=(0, (4, 2)), marker="o", ms=4, mfc="white",
+                        mec=C[kind], mew=1.2, zorder=4)
         ref = p["pi_ref"]["train_risk"] if metric == "train_risk" else ref_bound
         fl = full["train_risk"] if metric == "train_risk" else full["bounds"]["iso"]
         ax.axhline(ref, color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
@@ -80,7 +84,7 @@ for j, (key, title) in enumerate(ORDER):
             ax.set_title(title if LARGE else f"{title}  (u = {p['u']}, epoch {ep:.0f})", loc="left", fontsize=11, color=INK)
         else:
             ax.set_xlabel("k: directions kept")
-axes[0, 0].set_ylabel("Training error of the projected adapter", color=INK)
+axes[0, 0].set_ylabel("Error of the projected adapter", color=INK)
 axes[1, 0].set_ylabel("Certified bound (kl⁻¹, isotropic code)", color=INK)
 h = [Line2D([], [], color=C[k], lw=2.2, marker="o", mec="white", label=LAB[k]) for k in C
      if LARGE or k != "fisher_sqrt"]
@@ -90,7 +94,10 @@ h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (zero-shot
 if LARGE:
     h.append(Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"))
     h[len(C)] = Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref")
-fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
+    h += [Line2D([], [], color=INK2, lw=2.2, marker="o", mec="white", label="Training error (top row)"),
+          Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2,
+                 label="Held-out error (top row)")]
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=4 if LARGE else 3, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.92))
 fig.savefig(OUT, dpi=160, facecolor="white")
