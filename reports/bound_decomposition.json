@@ -1,0 +1,626 @@
+[
+ {
+  "label": "n = 100\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Lamb (Elias/Brotli)",
+  "n": 100,
+  "emp": 0.5,
+  "heldout": null,
+  "code_nats": 41.58883083359672,
+  "parts_nats": {
+   "q_codes": 22.18070977791825,
+   "scale": 11.090354888959125,
+   "seed_flag_len": 8.317766166719343
+  },
+  "segments": {
+   "q_codes": 0.23489197737218115,
+   "scale": 0.11744598868609057,
+   "seed_flag_len": 0.08808449151456792,
+   "ln_delta": 0.03172456988338988
+  },
+  "pinsker": 0.9721470274562295,
+  "kl_inv": 0.884069715935766
+ },
+ {
+  "label": "n = 100\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, isotropic",
+  "n": 100,
+  "emp": 0.5,
+  "heldout": null,
+  "code_nats": 36.34112080434234,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.3973207144479254,
+   "weight_norm": 8.110599136435962,
+   "preference": 0.0,
+   "precision": 13.746790601544696
+  },
+  "segments": {
+   "config_seed": 0.007814670236155159,
+   "scale": 0.11717558209801023,
+   "grid": 0.03830202562235417,
+   "weight_norm": 0.09144040320223219,
+   "preference": 0.0,
+   "precision": 0.15498387408827993,
+   "ln_delta": 0.03377444284591904
+  },
+  "pinsker": 0.9434909980929507,
+  "kl_inv": 0.8690094573548777
+ },
+ {
+  "label": "n = 100\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, preference",
+  "n": 100,
+  "emp": 0.5,
+  "heldout": null,
+  "code_nats": 36.47860694721076,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 4.045848341813997,
+   "weight_norm": 4.5609250664711,
+   "preference": 1.8808274411695067,
+   "precision": 14.904595745842398
+  },
+  "segments": {
+   "config_seed": 0.007801049412554866,
+   "scale": 0.11697134725689891,
+   "grid": 0.04553414298633882,
+   "weight_norm": 0.051331092166830336,
+   "preference": 0.021167838832150513,
+   "precision": 0.16774429897203647,
+   "ln_delta": 0.03371557462572543
+  },
+  "pinsker": 0.9442653442525353,
+  "kl_inv": 0.8694327491975855
+ },
+ {
+  "label": "n = 500\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Lamb (Elias/Brotli)",
+  "n": 500,
+  "emp": 0.46,
+  "heldout": 0.4462154191826991,
+  "code_nats": 41.58883083359672,
+  "parts_nats": {
+   "q_codes": 22.18070977791825,
+   "scale": 11.090354888959125,
+   "seed_flag_len": 8.317766166719343
+  },
+  "segments": {
+   "q_codes": 0.10504688575470789,
+   "scale": 0.05252344287735394,
+   "seed_flag_len": 0.03939258215801545,
+   "ln_delta": 0.01418765896324047
+  },
+  "pinsker": 0.6711505697533178,
+  "kl_inv": 0.6659643513106496
+ },
+ {
+  "label": "n = 500\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, isotropic",
+  "n": 500,
+  "emp": 0.46,
+  "heldout": 0.4462154191826991,
+  "code_nats": 35.13269502375027,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.3205198881010247,
+   "weight_norm": 8.50686458032047,
+   "preference": 0.0,
+   "precision": 12.218900203415027
+  },
+  "segments": {
+   "config_seed": 0.0035497765409840927,
+   "scale": 0.053226447174093375,
+   "grid": 0.01700519591399068,
+   "weight_norm": 0.04356573779922997,
+   "preference": 0.0,
+   "precision": 0.06257598171815297,
+   "ln_delta": 0.01534187896305123
+  },
+  "pinsker": 0.6552650181095023,
+  "kl_inv": 0.651354787262244
+ },
+ {
+  "label": "n = 500\nu = 1/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, preference",
+  "n": 500,
+  "emp": 0.46,
+  "heldout": 0.4462154191826991,
+  "code_nats": 35.79850590043759,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.986330764788338,
+   "weight_norm": 8.50686458032047,
+   "preference": 0.0,
+   "precision": 12.218900203415027
+  },
+  "segments": {
+   "config_seed": 0.0035191829684900495,
+   "scale": 0.05276771768748474,
+   "grid": 0.020239031085545613,
+   "weight_norm": 0.04319026865568559,
+   "preference": 0.0,
+   "precision": 0.06203667373327641,
+   "ln_delta": 0.015209655742566252
+  },
+  "pinsker": 0.6569625298730487,
+  "kl_inv": 0.6529269762143668
+ },
+ {
+  "label": "n = 2,000\nu = 2/layer, 2-bit",
+  "group": "A",
+  "code": "Lamb (Elias/Brotli)",
+  "n": 2000,
+  "emp": 0.397,
+  "heldout": 0.38496887044174327,
+  "code_nats": 64.46268779207492,
+  "parts_nats": {
+   "q_codes": 44.3614195558365,
+   "scale": 11.090354888959125,
+   "seed_flag_len": 9.010913347279288
+  },
+  "segments": {
+   "q_codes": 0.0853998989199281,
+   "scale": 0.021349974729982023,
+   "seed_flag_len": 0.017346854468110396,
+   "ln_delta": 0.005767065975665283
+  },
+  "pinsker": 0.5268637940936858,
+  "kl_inv": 0.5265458449719962
+ },
+ {
+  "label": "n = 2,000\nu = 2/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, isotropic",
+  "n": 2000,
+  "emp": 0.397,
+  "heldout": 0.38496887044174327,
+  "code_nats": 56.78380537526015,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.4863156334796273,
+   "weight_norm": 11.522471904754639,
+   "preference": 0.0,
+   "precision": 30.68860748511213
+  },
+  "segments": {
+   "config_seed": 0.0014174873423806692,
+   "scale": 0.021254243549723432,
+   "grid": 0.007129522301467163,
+   "weight_norm": 0.023563477622072018,
+   "preference": 0.0,
+   "precision": 0.06275826243755896,
+   "ln_delta": 0.006126278369182237
+  },
+  "pinsker": 0.5192492716223844,
+  "kl_inv": 0.5189279539121898
+ },
+ {
+  "label": "n = 2,000\nu = 2/layer, 2-bit",
+  "group": "A",
+  "code": "Ours, preference",
+  "n": 2000,
+  "emp": 0.397,
+  "heldout": 0.38496887044174327,
+  "code_nats": 57.43509849663985,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 4.137608754859329,
+   "weight_norm": 11.522471904754639,
+   "preference": 0.0,
+   "precision": 30.68860748511213
+  },
+  "segments": {
+   "config_seed": 0.001409828166717558,
+   "scale": 0.021139399501338158,
+   "grid": 0.008415698035077508,
+   "weight_norm": 0.02343615598120422,
+   "preference": 0.0,
+   "precision": 0.0624191577824771,
+   "ln_delta": 0.006093175962700159
+  },
+  "pinsker": 0.5199134154295147,
+  "kl_inv": 0.5195928529242884
+ },
+ {
+  "label": "n = 28,984\nu = 4/layer, 4-bit",
+  "group": "A",
+  "code": "Lamb (Elias/Brotli)",
+  "n": 28984,
+  "emp": 0.2602125310516147,
+  "heldout": null,
+  "code_nats": 200.3195351818242,
+  "parts_nats": {
+   "q_codes": 177.445678223346,
+   "scale": 11.090354888959125,
+   "seed_flag_len": 11.78350206951907
+  },
+  "segments": {
+   "q_codes": 0.05168758867219249,
+   "scale": 0.0032304742920120305,
+   "seed_flag_len": 0.003432378935262782,
+   "ln_delta": 0.0008726173501536346
+  },
+  "pinsker": 0.3194355903012356,
+  "kl_inv": 0.3142561264965047
+ },
+ {
+  "label": "n = 28,984\nu = 4/layer, 4-bit",
+  "group": "A",
+  "code": "Ours, isotropic",
+  "n": 28984,
+  "emp": 0.2602125310516147,
+  "heldout": null,
+  "code_nats": 193.36977837572127,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.879815342711055,
+   "weight_norm": 31.37341534369374,
+   "preference": 0.0,
+   "precision": 147.03013733740272
+  },
+  "segments": {
+   "config_seed": 0.0002054464763741214,
+   "scale": 0.0030805279981931688,
+   "grid": 0.0011499641252213182,
+   "weight_norm": 0.009298974034600786,
+   "preference": 0.0,
+   "precision": 0.04357923466177926,
+   "ln_delta": 0.0008879248982369281
+  },
+  "pinsker": 0.3184146032460203,
+  "kl_inv": 0.31329220304291794
+ },
+ {
+  "label": "n = 28,984\nu = 4/layer, 4-bit",
+  "group": "A",
+  "code": "Ours, preference",
+  "n": 28984,
+  "emp": 0.2602125310516147,
+  "heldout": null,
+  "code_nats": 194.17207521991233,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 4.682112186902117,
+   "weight_norm": 31.37341534369374,
+   "preference": 0.0,
+   "precision": 147.03013733740272
+  },
+  "segments": {
+   "config_seed": 0.0002050280584779209,
+   "scale": 0.003074254110867675,
+   "grid": 0.0013849358378416328,
+   "weight_norm": 0.009280035490503805,
+   "preference": 0.0,
+   "precision": 0.043490480004084356,
+   "ln_delta": 0.0008861165261759353
+  },
+  "pinsker": 0.31853338107956597,
+  "kl_inv": 0.3134042897335213
+ },
+ {
+  "label": "\u03c0_ref (zero-shot)\nn = 500",
+  "group": "B",
+  "code": "Uniform (raw bits)",
+  "n": 500,
+  "emp": 0.456,
+  "heldout": 0.4345,
+  "code_nats": 188.53208857525973,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "q_codes": 177.445678223346
+  },
+  "segments": {
+   "config_seed": 0.0015838335100605465,
+   "scale": 0.02374848942813337,
+   "q_codes": 0.4054613785754999,
+   "ln_delta": 0.006845214544754742
+  },
+  "pinsker": 0.8936389160584486,
+  "kl_inv": 0.8385557756425698
+ },
+ {
+  "label": "\u03c0_ref (zero-shot)\nn = 500",
+  "group": "B",
+  "code": "Ours, isotropic",
+  "n": 500,
+  "emp": 0.456,
+  "heldout": 0.4345,
+  "code_nats": 14.978230650024383,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 0.0,
+   "preference": 0.0,
+   "precision": 4.440892098500626e-16
+  },
+  "segments": {
+   "config_seed": 0.005170154725744983,
+   "scale": 0.0775228987556115,
+   "grid": 0.02902891863423912,
+   "weight_norm": 0.0,
+   "preference": 0.0,
+   "precision": 3.3124421354550854e-18,
+   "ln_delta": 0.02234503696411191
+  },
+  "pinsker": 0.5900670090797075,
+  "kl_inv": 0.5892543034151894
+ },
+ {
+  "label": "\u03c0_ref (zero-shot)\nn = 500",
+  "group": "B",
+  "code": "Ours, preference \u03ba = 10",
+  "n": 500,
+  "emp": 0.456,
+  "heldout": 0.4345,
+  "code_nats": 14.978230650024383,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 0.0,
+   "preference": 0.0,
+   "precision": 4.440892098500626e-16
+  },
+  "segments": {
+   "config_seed": 0.005170154725744983,
+   "scale": 0.0775228987556115,
+   "grid": 0.02902891863423912,
+   "weight_norm": 0.0,
+   "preference": 0.0,
+   "precision": 3.3124421354550854e-18,
+   "ln_delta": 0.02234503696411191
+  },
+  "pinsker": 0.5900670090797075,
+  "kl_inv": 0.5892543034151894
+ },
+ {
+  "label": "LoRA-GT u = 4\nn = 500\nepoch 14 (best held-out)",
+  "group": "B",
+  "code": "Uniform (raw bits)",
+  "n": 500,
+  "emp": 0.278,
+  "heldout": 0.3085,
+  "code_nats": 188.53208857525973,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "q_codes": 177.445678223346
+  },
+  "segments": {
+   "config_seed": 0.0015838335100605465,
+   "scale": 0.02374848942813337,
+   "q_codes": 0.4054613785754999,
+   "ln_delta": 0.006845214544754742
+  },
+  "pinsker": 0.7156389160584485,
+  "kl_inv": 0.7028125736562725
+ },
+ {
+  "label": "LoRA-GT u = 4\nn = 500\nepoch 14 (best held-out)",
+  "group": "B",
+  "code": "Ours, isotropic",
+  "n": 500,
+  "emp": 0.278,
+  "heldout": 0.3085,
+  "code_nats": 169.99777102903644,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 40.21558324718689,
+   "preference": 0.0,
+   "precision": 114.80395713182517
+  },
+  "segments": {
+   "config_seed": 0.0016665201311575099,
+   "scale": 0.024988318194538395,
+   "grid": 0.00935702698582624,
+   "weight_norm": 0.09668953571092478,
+   "preference": 0.0,
+   "precision": 0.27602089579614797,
+   "ln_delta": 0.007202580175545014
+  },
+  "pinsker": 0.69392487699414,
+  "kl_inv": 0.6838425604343266
+ },
+ {
+  "label": "LoRA-GT u = 4\nn = 500\nepoch 14 (best held-out)",
+  "group": "B",
+  "code": "Ours, preference \u03ba = 10",
+  "n": 500,
+  "emp": 0.278,
+  "heldout": 0.3085,
+  "code_nats": 219.1251530011488,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 1.2717284049322084,
+   "preference": 24.921529997194778,
+   "precision": 177.95366394899742
+  },
+  "segments": {
+   "config_seed": 0.0014707225901516396,
+   "scale": 0.02205246931705463,
+   "grid": 0.008257680604887028,
+   "weight_norm": 0.002698358654738201,
+   "preference": 0.05287860670284623,
+   "precision": 0.3775828293186134,
+   "ln_delta": 0.006356357282161882
+  },
+  "pinsker": 0.7492970244704531,
+  "kl_inv": 0.7310735682203557
+ },
+ {
+  "label": "LoRA-XS r = 2\nn = 1,000\nepoch 22 (best held-out)",
+  "group": "B",
+  "code": "Uniform (raw bits)",
+  "n": 1000,
+  "emp": 0.194,
+  "heldout": 0.2108,
+  "code_nats": 1253.2061579153358,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "q_codes": 1242.119747563422
+  },
+  "segments": {
+   "config_seed": 0.0004373012733491315,
+   "scale": 0.0065570305218785934,
+   "q_codes": 0.7836438818416436,
+   "ln_delta": 0.0018899846592176292
+  },
+  "pinsker": 0.986528198296089,
+  "kl_inv": 0.8822017671154841
+ },
+ {
+  "label": "LoRA-XS r = 2\nn = 1,000\nepoch 22 (best held-out)",
+  "group": "B",
+  "code": "Ours, isotropic",
+  "n": 1000,
+  "emp": 0.194,
+  "heldout": 0.2108,
+  "code_nats": 1242.3031984555926,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 181.66536968206734,
+   "preference": 0.0,
+   "precision": 1045.659598123501
+  },
+  "segments": {
+   "config_seed": 0.00043921145223461576,
+   "scale": 0.0065856723347835575,
+   "grid": 0.0024660448645098336,
+   "weight_norm": 0.11511193160209171,
+   "preference": 0.0,
+   "precision": 0.6625803054754963,
+   "ln_delta": 0.0018982403150090647
+  },
+  "pinsker": 0.9830814060441251,
+  "kl_inv": 0.8805433660839754
+ },
+ {
+  "label": "LoRA-XS r = 2\nn = 1,000\nepoch 22 (best held-out)",
+  "group": "B",
+  "code": "Ours, preference \u03ba = 10",
+  "n": 1000,
+  "emp": 0.194,
+  "heldout": 0.2108,
+  "code_nats": 1875.5111908687259,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 5.7447634017183145,
+   "preference": 188.46761274006502,
+   "precision": 1666.320584076918
+  },
+  "segments": {
+   "config_seed": 0.0003576053958946748,
+   "scale": 0.005362045890494815,
+   "grid": 0.002007850536638547,
+   "weight_norm": 0.0029638126623167437,
+   "preference": 0.09723336855065881,
+   "precision": 0.8596806693708223,
+   "ln_delta": 0.0015455448074005126
+  },
+  "pinsker": 1.1631508972142264,
+  "kl_inv": 0.9464854577393436
+ },
+ {
+  "label": "LoRA-XS r = 4\nn = 1,000\nepoch 13 (best held-out)",
+  "group": "B",
+  "code": "Uniform (raw bits)",
+  "n": 1000,
+  "emp": 0.128,
+  "heldout": 0.1913,
+  "code_nats": 4979.565400605601,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "q_codes": 4968.478990253688
+  },
+  "segments": {
+   "config_seed": 0.00021957563392337596,
+   "scale": 0.0032923849557303752,
+   "q_codes": 1.5739181439627592,
+   "ln_delta": 0.0009489901012061413
+  },
+  "pinsker": 1.7063790946536188,
+  "kl_inv": 0.9978715412267991
+ },
+ {
+  "label": "LoRA-XS r = 4\nn = 1,000\nepoch 13 (best held-out)",
+  "group": "B",
+  "code": "Ours, isotropic",
+  "n": 1000,
+  "emp": 0.128,
+  "heldout": 0.1913,
+  "code_nats": 4712.342131378576,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 1013.9121116307072,
+   "preference": 0.0,
+   "precision": 3683.451789097844
+  },
+  "segments": {
+   "config_seed": 0.0002257116913241844,
+   "scale": 0.003384390897887735,
+   "grid": 0.0012673056552097912,
+   "weight_norm": 0.33016338230701414,
+   "preference": 0.0,
+   "precision": 1.1994539638129074,
+   "ln_delta": 0.0009755097000785368
+  },
+  "pinsker": 1.6634702640644217,
+  "kl_inv": 0.9971079684698707
+ },
+ {
+  "label": "LoRA-XS r = 4\nn = 1,000\nepoch 13 (best held-out)",
+  "group": "B",
+  "code": "Ours, preference \u03ba = 10",
+  "n": 1000,
+  "emp": 0.128,
+  "heldout": 0.1913,
+  "code_nats": 7600.8922120180805,
+  "parts_nats": {
+   "config_seed": 0.6931471805599453,
+   "scale": 10.39326317135381,
+   "grid": 3.8918202981106265,
+   "weight_norm": 18.030190317019727,
+   "preference": 684.0187234467744,
+   "precision": 6883.865067604262
+  },
+  "segments": {
+   "config_seed": 0.00017774304218111793,
+   "scale": 0.002665134139005039,
+   "grid": 0.0009979756086573076,
+   "weight_norm": 0.004623463772099217,
+   "preference": 0.17540224100177226,
+   "precision": 1.7652226733316299,
+   "ln_delta": 0.0007681926476733232
+  },
+  "pinsker": 2.0778574235430183,
+  "kl_inv": 0.9998947069541174
+ }
+]
