@@ -118,14 +118,16 @@ def main():
     print(f"[menu] u {u} | ks {ks} | kinds {kinds} | bits {bits_list} | random seeds {rseeds} "
           f"| K = {K} configurations (ln K = {math.log(K):.2f} nats)")
 
-    # the same S and the same held-out subset as the trajectory (first max_heldout of it)
+    # the same S as the trajectory; held-out: a seeded random subset of the trajectory's held-out set
     pool, _ = load_splits(cfg["dataset_name"])
     s_idx = subsample_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
     h_idx = heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
     if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
         rng = np.random.default_rng(12345)
         h_idx = sorted(rng.choice(h_idx, size=cfg["max_heldout"], replace=False).tolist())
-    h_idx = h_idx[: args.max_heldout]
+    if args.max_heldout and args.max_heldout < len(h_idx):  # a random subset, not a prefix
+        rng = np.random.default_rng(54321)
+        h_idx = sorted(rng.choice(h_idx, size=args.max_heldout, replace=False).tolist())
     p_s, y_s = judge_prompts(pool.select(s_idx), cfg["base_model"], cfg["dataset_name"])
     p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
     cal = load_calibration(cfg["dataset_name"], args.n_kl, 0)

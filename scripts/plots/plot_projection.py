@@ -1,0 +1,77 @@
+"""Projection certificates: training error and bound vs k, Fisher frames vs random frames.
+
+    PYTHONPATH=src python scripts/plots/plot_projection.py <trajectory dir> <out.png>
+"""
+import glob
+import json
+import sys
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+from preference.occam import occam_bound
+from preference.projection import code_lengths, fisher_eig, frame
+
+TR, OUT = sys.argv[1], sys.argv[2]
+INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
+C = {"fisher_scaled": "#0f4a96", "fisher_uniform": "#84b9f3", "random_uniform": "#f47230"}
+LAB = {"fisher_scaled": "Top-k Fisher directions, Fisher-scaled steps",
+       "fisher_uniform": "Top-k Fisher directions, equal steps",
+       "random_uniform": "Random k-dim subspace (mean of 2 seeds)"}
+ORDER = [("loraxs_r4_n_500", "LoRA-XS r = 4, n = 500"), ("loraxs_r4_n_1000", "LoRA-XS r = 4, n = 1,000"),
+         ("loraxs_r2_n_1000", "LoRA-XS r = 2, n = 1,000"), ("tinylora_u4", "LoRA-GT u = 4, n = 500")]
+
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
+                     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
+fig, axes = plt.subplots(2, 4, figsize=(17, 8.2), sharey="row")
+for j, (key, title) in enumerate(ORDER):
+    d = glob.glob(f"{TR}/{key}*")[0]
+    p = json.load(open(f"{d}/projection.json"))
+    t = json.load(open(f"{d}/trajectory.json"))
+    ep = p["epochs"][0]  # the best-held-out epoch
+    rows = [r for r in p["rows"] if r["epoch"] == ep]
+    full = [r for r in rows if r["kind"] == "full"][0]
+    F = np.load(t["fisher_dir"].replace("experiments/", "results/isambard/experiments/", 1) + "/fisher.npz")["F"]
+    phi, V = fisher_eig(F)
+    B, g = frame("fisher_scaled", 4, phi, V)
+    ref_code = code_lengths(np.zeros(4, int), g, B.T @ F @ B, 4, p["menu_size"], 1)["iso"]
+    ref_bound = occam_bound(p["pi_ref"]["train_risk"], p["n"], ref_code, 0.05)
+    ks = p["ks"]
+    for i, metric in enumerate(("train_risk", "bound")):
+        ax = axes[i, j]
+        if metric == "bound":
+            ax.axhspan(0.5, 1.02, color=SHADE, zorder=0)
+        for kind in C:
+            ys = []
+            for k in ks:
+                rr = [r for r in rows if r["kind"] == kind and r["k"] == k]
+                ys.append(np.mean([r[metric] if metric == "train_risk" else r["bounds"]["iso"] for r in rr]))
+            ax.plot(ks, ys, color=C[kind], lw=2.2, marker="o", ms=5, mec="white", mew=1, zorder=4)
+        ref = p["pi_ref"]["train_risk"] if metric == "train_risk" else ref_bound
+        fl = full["train_risk"] if metric == "train_risk" else full["bounds"]["iso"]
+        ax.axhline(ref, color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
+        ax.axhline(fl, color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(ks); ax.set_xticklabels([str(k) for k in ks], fontsize=8.5)
+        ax.minorticks_off()
+        ax.set_ylim(0, 1.02)
+        ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        if i == 0:
+            ax.set_title(f"{title}  (u = {p['u']}, epoch {ep:.0f})", loc="left", fontsize=11, color=INK)
+        else:
+            ax.set_xlabel("k: directions kept")
+axes[0, 0].set_ylabel("Training error of the projected adapter", color=INK)
+axes[1, 0].set_ylabel("Certified bound (kl⁻¹, isotropic code)", color=INK)
+h = [Line2D([], [], color=C[k], lw=2.2, marker="o", mec="white", label=LAB[k]) for k in C]
+h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (zero-shot), same menu"),
+      Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter")]
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
+           labelcolor=INK)
+fig.tight_layout(rect=(0, 0, 1, 0.92))
+fig.savefig(OUT, dpi=160, facecolor="white")
+print("ok")
