@@ -1,0 +1,57 @@
+Job 9433929 (pb-proj) started on nid010271 at Tue Dec 15 12:17:15 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+path tinylora_u4_svdr4_tied_n_500_e30_s_1
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Mon Dec 14 15:28:14 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Mon Dec 14 15:28:14 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Mon Dec 14 15:28:14 2026).
+[menu] u 64 | ks [4, 8, 16, 32, 64] | kinds ['fisher_scaled', 'fisher_uniform', 'random_uniform'] | bits [4] | random seeds [0, 1] | K = 20 configurations (ln K = 3.00 nats)
+[data] S 500 | held-out 2000 | calibration 256
+[pi_ref] train 0.456 held-out 0.309  (12s per evaluation)
+[epoch 14.0 full, 4-bit] train 0.280 (vLLM 0.278) held-out 0.290 KL 0.368 | bound iso 0.686
+[epoch 14.0 fisher_scaled  k    4 s0 4-bit] train 0.444 held-out 0.354 KL 0.272 | code iso    28.6 | bound iso 0.620 pref 0.619 uniform 0.610
+[epoch 14.0 fisher_uniform k    4 s0 4-bit] train 0.430 held-out 0.340 KL 0.263 | code iso    29.0 | bound iso 0.607 pref 0.607 uniform 0.597
+[epoch 14.0 random_uniform k    4 s0 4-bit] train 0.460 held-out 0.307 KL 0.003 | code iso    28.4 | bound iso 0.634 pref 0.631 uniform 0.626
+[epoch 14.0 random_uniform k    4 s1 4-bit] train 0.440 held-out 0.304 KL 0.016 | code iso    28.6 | bound iso 0.616 pref 0.616 uniform 0.606
+[epoch 14.0 fisher_scaled  k    8 s0 4-bit] train 0.438 held-out 0.432 KL 0.334 | code iso    36.9 | bound iso 0.635 pref 0.636 uniform 0.633
+[epoch 14.0 fisher_uniform k    8 s0 4-bit] train 0.440 held-out 0.418 KL 0.318 | code iso    40.0 | bound iso 0.644 pref 0.645 uniform 0.635
+[epoch 14.0 random_uniform k    8 s0 4-bit] train 0.464 held-out 0.304 KL 0.010 | code iso    39.6 | bound iso 0.665 pref 0.665 uniform 0.658
+[epoch 14.0 random_uniform k    8 s1 4-bit] train 0.454 held-out 0.307 KL 0.027 | code iso    39.3 | bound iso 0.655 pref 0.656 uniform 0.648
+[epoch 14.0 fisher_scaled  k   16 s0 4-bit] train 0.424 held-out 0.398 KL 0.327 | code iso    48.2 | bound iso 0.646 pref 0.648 uniform 0.666
+[epoch 14.0 fisher_uniform k   16 s0 4-bit] train 0.422 held-out 0.408 KL 0.329 | code iso    58.9 | bound iso 0.665 pref 0.667 uniform 0.665
+[epoch 14.0 random_uniform k   16 s0 4-bit] train 0.456 held-out 0.299 KL 0.027 | code iso    56.3 | bound iso 0.691 pref 0.692 uniform 0.695
+[epoch 14.0 random_uniform k   16 s1 4-bit] train 0.470 held-out 0.317 KL 0.059 | code iso    62.6 | bound iso 0.715 pref 0.716 uniform 0.708
+[epoch 14.0 fisher_scaled  k   32 s0 4-bit] train 0.412 held-out 0.439 KL 0.416 | code iso    66.1 | bound iso 0.669 pref 0.670 uniform 0.723
+[epoch 14.0 fisher_uniform k   32 s0 4-bit] train 0.404 held-out 0.457 KL 0.466 | code iso    98.2 | bound iso 0.711 pref 0.711 uniform 0.717
+[epoch 14.0 random_uniform k   32 s0 4-bit] train 0.466 held-out 0.312 KL 0.107 | code iso    96.4 | bound iso 0.760 pref 0.761 uniform 0.768
+[epoch 14.0 random_uniform k   32 s1 4-bit] train 0.478 held-out 0.344 KL 0.199 | code iso    98.9 | bound iso 0.772 pref 0.773 uniform 0.777
+[epoch 14.0 fisher_scaled  k   64 s0 4-bit] train 0.342 held-out 0.279 KL 0.301 | code iso    82.1 | bound iso 0.630 pref 0.631 uniform 0.759
+[epoch 14.0 fisher_uniform k   64 s0 4-bit] train 0.280 held-out 0.301 KL 0.381 | code iso   192.1 | bound iso 0.708 pref 0.709 uniform 0.708
+[epoch 14.0 random_uniform k   64 s0 4-bit] train 0.276 held-out 0.291 KL 0.371 | code iso   197.3 | bound iso 0.710 pref 0.710 uniform 0.704
+[epoch 14.0 random_uniform k   64 s1 4-bit] train 0.276 held-out 0.291 KL 0.371 | code iso   180.8 | bound iso 0.693 pref 0.694 uniform 0.704
+[epoch 30.0 full, 4-bit] train 0.296 (vLLM 0.294) held-out 0.303 KL 0.380 | bound iso 0.701
+[epoch 30.0 fisher_scaled  k    4 s0 4-bit] train 0.446 held-out 0.373 KL 0.291 | code iso    28.6 | bound iso 0.622 pref 0.621 uniform 0.612
+[epoch 30.0 fisher_uniform k    4 s0 4-bit] train 0.450 held-out 0.341 KL 0.268 | code iso    29.0 | bound iso 0.626 pref 0.626 uniform 0.616
+[epoch 30.0 random_uniform k    4 s0 4-bit] train 0.456 held-out 0.309 KL 0.004 | code iso    28.5 | bound iso 0.631 pref 0.628 uniform 0.622
+[epoch 30.0 random_uniform k    4 s1 4-bit] train 0.442 held-out 0.303 KL 0.016 | code iso    28.6 | bound iso 0.618 pref 0.618 uniform 0.608
+[epoch 30.0 fisher_scaled  k    8 s0 4-bit] train 0.430 held-out 0.428 KL 0.323 | code iso    36.9 | bound iso 0.627 pref 0.628 uniform 0.626
+[epoch 30.0 fisher_uniform k    8 s0 4-bit] train 0.428 held-out 0.425 KL 0.324 | code iso    40.0 | bound iso 0.633 pref 0.633 uniform 0.624
+[epoch 30.0 random_uniform k    8 s0 4-bit] train 0.460 held-out 0.308 KL 0.011 | code iso    40.1 | bound iso 0.663 pref 0.662 uniform 0.654
+[epoch 30.0 random_uniform k    8 s1 4-bit] train 0.464 held-out 0.305 KL 0.028 | code iso    39.6 | bound iso 0.665 pref 0.666 uniform 0.658
+[epoch 30.0 fisher_scaled  k   16 s0 4-bit] train 0.428 held-out 0.415 KL 0.339 | code iso    48.2 | bound iso 0.650 pref 0.652 uniform 0.670
+[epoch 30.0 fisher_uniform k   16 s0 4-bit] train 0.426 held-out 0.422 KL 0.336 | code iso    59.1 | bound iso 0.669 pref 0.671 uniform 0.668
+[epoch 30.0 random_uniform k   16 s0 4-bit] train 0.458 held-out 0.301 KL 0.029 | code iso    56.8 | bound iso 0.694 pref 0.695 uniform 0.697
+[epoch 30.0 random_uniform k   16 s1 4-bit] train 0.484 held-out 0.320 KL 0.063 | code iso    62.7 | bound iso 0.727 pref 0.728 uniform 0.720
+[epoch 30.0 fisher_scaled  k   32 s0 4-bit] train 0.408 held-out 0.443 KL 0.422 | code iso    69.9 | bound iso 0.672 pref 0.673 uniform 0.720
+[epoch 30.0 fisher_uniform k   32 s0 4-bit] train 0.408 held-out 0.463 KL 0.465 | code iso    97.5 | bound iso 0.713 pref 0.714 uniform 0.720
+[epoch 30.0 random_uniform k   32 s0 4-bit] train 0.450 held-out 0.311 KL 0.095 | code iso    98.5 | bound iso 0.750 pref 0.750 uniform 0.755
+[epoch 30.0 random_uniform k   32 s1 4-bit] train 0.472 held-out 0.340 KL 0.200 | code iso    98.6 | bound iso 0.767 pref 0.768 uniform 0.772
+[epoch 30.0 fisher_scaled  k   64 s0 4-bit] train 0.320 held-out 0.282 KL 0.321 | code iso    84.9 | bound iso 0.613 pref 0.615 uniform 0.742
+[epoch 30.0 fisher_uniform k   64 s0 4-bit] train 0.278 held-out 0.307 KL 0.394 | code iso   185.0 | bound iso 0.699 pref 0.700 uniform 0.706
+[epoch 30.0 random_uniform k   64 s0 4-bit] train 0.284 held-out 0.312 KL 0.390 | code iso   191.4 | bound iso 0.711 pref 0.712 uniform 0.711
+[epoch 30.0 random_uniform k   64 s1 4-bit] train 0.278 held-out 0.299 KL 0.384 | code iso   173.9 | bound iso 0.688 pref 0.689 uniform 0.706
+[done] 42 rows in 536s -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/trajectory/tinylora_u4_svdr4_tied_n_500_e30_s_1/projection.json
+Job finished at Tue Dec 15 12:26:50 UTC 2026
