@@ -1,0 +1,1586 @@
+[
+ {
+  "run": "tinylora_u1_svdr4_tied_n_1000_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 1000,
+  "emp": 0.45,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 34.45757845398429,
+   "exact_code": 33.300121284909494,
+   "best_gap_at_same_point": 42831.49203229317,
+   "bound_risk": 0.5861017028038531,
+   "exact_risk": 0.5840212534128568
+  },
+  "pref": {
+   "bound_code": 35.120811827112355,
+   "exact_code": 33.94208573188063,
+   "best_gap_at_same_point": 126269.14650537987,
+   "bound_risk": 0.5872782620299403,
+   "exact_risk": 0.5851794691734087
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_1000_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 1000,
+  "emp": 0.431,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 48.854518146112326,
+   "exact_code": 48.67526486080008,
+   "best_gap_at_same_point": 23503.00843585749,
+   "bound_risk": 0.591085065576627,
+   "exact_risk": 0.5908141642326018
+  },
+  "pref": {
+   "bound_code": 49.48281132814259,
+   "exact_code": 49.301207473821954,
+   "best_gap_at_same_point": 56971.597542024305,
+   "bound_risk": 0.5920305587297261,
+   "exact_risk": 0.5917579113095454
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_1000_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 1000,
+  "emp": 0.431,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 60.37320645197041,
+   "exact_code": 60.331030050913355,
+   "best_gap_at_same_point": 12187.912060617338,
+   "bound_risk": 0.6075168347790549,
+   "exact_risk": 0.6074598519511143
+  },
+  "pref": {
+   "bound_code": 61.0345301766637,
+   "exact_code": 60.991753876819416,
+   "best_gap_at_same_point": 33722.75579986913,
+   "bound_risk": 0.608407547898565,
+   "exact_risk": 0.6083500910621533
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_100_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 100,
+  "emp": 0.5,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 36.34112080434234,
+   "exact_code": 35.44105273226968,
+   "best_gap_at_same_point": 3375.0878213837464,
+   "bound_risk": 0.8690094573548777,
+   "exact_risk": 0.8661970692510295
+  },
+  "pref": {
+   "bound_code": 36.47860694721076,
+   "exact_code": 35.61029677338417,
+   "best_gap_at_same_point": 5398.996406268039,
+   "bound_risk": 0.8694327491975855,
+   "exact_risk": 0.8667314235444792
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_100_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 100,
+  "emp": 0.51,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 52.00784114902245,
+   "exact_code": 51.887156472147865,
+   "best_gap_at_same_point": 2129.4877048459357,
+   "bound_risk": 0.9130114111518561,
+   "exact_risk": 0.912773212725533
+  },
+  "pref": {
+   "bound_code": 52.09084955686684,
+   "exact_code": 51.9779742942122,
+   "best_gap_at_same_point": 3485.092022225248,
+   "bound_risk": 0.9131748238496769,
+   "exact_risk": 0.9129525301355169
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_100_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 100,
+  "emp": 0.51,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 64.49070696779668,
+   "exact_code": 64.46552608263346,
+   "best_gap_at_same_point": 1011.0570306008258,
+   "bound_risk": 0.9341626282157085,
+   "exact_risk": 0.9341261054039931
+  },
+  "pref": {
+   "bound_code": 64.6171492727684,
+   "exact_code": 64.59344889375133,
+   "best_gap_at_same_point": 1669.2143577722454,
+   "bound_risk": 0.9343456906843857,
+   "exact_risk": 0.9343114194922236
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_2000_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 2000,
+  "emp": 0.4525,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 35.139543853405925,
+   "exact_code": 34.07785383307707,
+   "best_gap_at_same_point": 46257.15045350267,
+   "bound_risk": 0.5499779126022488,
+   "exact_risk": 0.5486202455588818
+  },
+  "pref": {
+   "bound_code": 35.79600489585689,
+   "exact_code": 34.71583863376776,
+   "best_gap_at_same_point": 129548.4100988304,
+   "bound_risk": 0.5508076374950952,
+   "exact_risk": 0.5494384551979696
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_2000_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 2000,
+  "emp": 0.4285,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 49.31148894361488,
+   "exact_code": 49.14329437426796,
+   "best_gap_at_same_point": 26222.00459744931,
+   "bound_risk": 0.5426826435439529,
+   "exact_risk": 0.542499704172456
+  },
+  "pref": {
+   "bound_code": 49.97878980816955,
+   "exact_code": 49.80808843259951,
+   "best_gap_at_same_point": 74087.67856625516,
+   "bound_risk": 0.5434054606289093,
+   "exact_risk": 0.5432210084565143
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_2000_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 2000,
+  "emp": 0.427,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 62.31197098676753,
+   "exact_code": 62.279194768673435,
+   "best_gap_at_same_point": 12605.092827772954,
+   "bound_risk": 0.5545079653007507,
+   "exact_risk": 0.5544762114508857
+  },
+  "pref": {
+   "bound_code": 62.99119267722547,
+   "exact_code": 62.95792899848615,
+   "best_gap_at_same_point": 36256.901593406306,
+   "bound_risk": 0.5551641298373107,
+   "exact_risk": 0.555132078038935
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_200_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 200,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 33.71529364283292,
+   "exact_code": 32.44094169431824,
+   "best_gap_at_same_point": 8090.207824397648,
+   "bound_risk": 0.7451217148009892,
+   "exact_risk": 0.7408218426705206
+  },
+  "pref": {
+   "bound_code": 33.96045457681477,
+   "exact_code": 32.7126983899363,
+   "best_gap_at_same_point": 13263.184528532565,
+   "bound_risk": 0.7459361818470643,
+   "exact_risk": 0.741748266516006
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_200_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 200,
+  "emp": 0.475,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 49.735849616668226,
+   "exact_code": 49.57850623026218,
+   "best_gap_at_same_point": 5359.132557585885,
+   "bound_risk": 0.802250395658939,
+   "exact_risk": 0.80186851035337
+  },
+  "pref": {
+   "bound_code": 50.10641521767286,
+   "exact_code": 49.9496511255344,
+   "best_gap_at_same_point": 10067.147243587486,
+   "bound_risk": 0.8031458504636706,
+   "exact_risk": 0.8027677097164541
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_200_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 200,
+  "emp": 0.475,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 61.08604977436527,
+   "exact_code": 61.048311310973524,
+   "best_gap_at_same_point": 2653.940528698715,
+   "bound_risk": 0.827400008071163,
+   "exact_risk": 0.8273235192679294
+  },
+  "pref": {
+   "bound_code": 61.48518542540209,
+   "exact_code": 61.44744063892065,
+   "best_gap_at_same_point": 5105.60783897504,
+   "bound_risk": 0.8282063315674806,
+   "exact_risk": 0.8281302871888785
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_28984_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 28984,
+  "emp": 0.4154361026773392,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 35.13619839196474,
+   "exact_code": 34.07835250733241,
+   "best_gap_at_same_point": 98148.13002757914,
+   "bound_risk": 0.4408462501902146,
+   "exact_risk": 0.4404897205264437
+  },
+  "pref": {
+   "bound_code": 35.663210964228625,
+   "exact_code": 34.60575334805865,
+   "best_gap_at_same_point": 181776.13355946998,
+   "bound_risk": 0.4410220395299631,
+   "exact_risk": 0.44066809443536337
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_28984_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 28984,
+  "emp": 0.3446729229919956,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 49.19695811917759,
+   "exact_code": 49.027911372028534,
+   "best_gap_at_same_point": 53621.645981681184,
+   "bound_risk": 0.3735425730782169,
+   "exact_risk": 0.3734952597432175
+  },
+  "pref": {
+   "bound_code": 49.714597898191464,
+   "exact_code": 49.54625888435714,
+   "best_gap_at_same_point": 98885.14412948064,
+   "bound_risk": 0.3736869868145519,
+   "exact_risk": 0.3736400992820874
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_28984_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 28984,
+  "emp": 0.35153878001656086,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 61.138080779636525,
+   "exact_code": 61.100516543161795,
+   "best_gap_at_same_point": 26827.568258413405,
+   "bound_risk": 0.38370460922832017,
+   "exact_risk": 0.3836950797364578
+  },
+  "pref": {
+   "bound_code": 61.67033006823739,
+   "exact_code": 61.632864384820756,
+   "best_gap_at_same_point": 49854.369924127066,
+   "bound_risk": 0.38383934041473927,
+   "exact_risk": 0.3838298743304488
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_4000_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 4000,
+  "emp": 0.444,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 34.45247850728674,
+   "exact_code": 33.30048492701412,
+   "best_gap_at_same_point": 64164.658614438755,
+   "bound_risk": 0.5123674447287629,
+   "exact_risk": 0.5113066793166688
+  },
+  "pref": {
+   "bound_code": 35.08907421963569,
+   "exact_code": 33.91931974906864,
+   "best_gap_at_same_point": 153973.33109025328,
+   "bound_risk": 0.512946580476055,
+   "exact_risk": 0.5118785815976514
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_4000_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 4000,
+  "emp": 0.42875,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 49.52307451364601,
+   "exact_code": 49.36128977402265,
+   "best_gap_at_same_point": 31868.72859422466,
+   "bound_risk": 0.5096656332034253,
+   "exact_risk": 0.509540618665409
+  },
+  "pref": {
+   "bound_code": 50.12113605025541,
+   "exact_code": 49.9576677077828,
+   "best_gap_at_same_point": 66316.29407861424,
+   "bound_risk": 0.5101260904611116,
+   "exact_risk": 0.5100004943567398
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_4000_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 4000,
+  "emp": 0.4045,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 59.10909800939461,
+   "exact_code": 59.060729528677356,
+   "best_gap_at_same_point": 18479.11720960957,
+   "bound_risk": 0.49228915352638986,
+   "exact_risk": 0.4922547198794411
+  },
+  "pref": {
+   "bound_code": 59.74491517150469,
+   "exact_code": 59.695920568803494,
+   "best_gap_at_same_point": 38902.313655986014,
+   "bound_risk": 0.49274055080326257,
+   "exact_risk": 0.4927058488868071
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_500_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 500,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 35.13269502375027,
+   "exact_code": 34.07836464753851,
+   "best_gap_at_same_point": 35825.83299505568,
+   "bound_risk": 0.651354787262244,
+   "exact_risk": 0.6488315082553162
+  },
+  "pref": {
+   "bound_code": 35.79850590043759,
+   "exact_code": 34.7241707906925,
+   "best_gap_at_same_point": 113892.51942134627,
+   "bound_risk": 0.6529269762143668,
+   "exact_risk": 0.6503820498279674
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_500_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 500,
+  "emp": 0.452,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 49.304693389630025,
+   "exact_code": 49.137937530228726,
+   "best_gap_at_same_point": 19092.552870354724,
+   "bound_risk": 0.6745705123167136,
+   "exact_risk": 0.6742412343305332
+  },
+  "pref": {
+   "bound_code": 49.95472070342366,
+   "exact_code": 49.78529639093144,
+   "best_gap_at_same_point": 51232.15355070596,
+   "bound_risk": 0.6758478062379728,
+   "exact_risk": 0.6755158441427851
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_500_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 500,
+  "emp": 0.472,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 59.969718555838796,
+   "exact_code": 59.92611051315843,
+   "best_gap_at_same_point": 10053.167139247162,
+   "bound_risk": 0.7119400871393445,
+   "exact_risk": 0.7118655245477569
+  },
+  "pref": {
+   "bound_code": 60.629210875756755,
+   "exact_code": 60.58491205110111,
+   "best_gap_at_same_point": 27466.60387525038,
+   "bound_risk": 0.7130635059681372,
+   "exact_risk": 0.71298829061506
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_8000_s_1",
+  "bits": 2,
+  "u": 16,
+  "n": 8000,
+  "emp": 0.44025,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 34.45245086357431,
+   "exact_code": 33.30052693777644,
+   "best_gap_at_same_point": 62262.2286607459,
+   "bound_risk": 0.4885425551505234,
+   "exact_risk": 0.4877917286869047
+  },
+  "pref": {
+   "bound_code": 35.08667845561079,
+   "exact_code": 33.91705616403839,
+   "best_gap_at_same_point": 149409.62836606678,
+   "bound_risk": 0.48895102696521303,
+   "exact_risk": 0.4881950396041548
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_8000_s_1",
+  "bits": 3,
+  "u": 16,
+  "n": 8000,
+  "emp": 0.4095,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 48.11415571788651,
+   "exact_code": 47.92054615973027,
+   "best_gap_at_same_point": 35700.06361189965,
+   "bound_risk": 0.4656787497706236,
+   "exact_risk": 0.46557145907033537
+  },
+  "pref": {
+   "bound_code": 48.66230440561752,
+   "exact_code": 48.4677111852001,
+   "best_gap_at_same_point": 66559.40538077286,
+   "bound_risk": 0.46598142364238493,
+   "exact_risk": 0.4658741573507832
+  }
+ },
+ {
+  "run": "tinylora_u1_svdr4_tied_n_8000_s_1",
+  "bits": 4,
+  "u": 16,
+  "n": 8000,
+  "emp": 0.402125,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 60.90559298369053,
+   "exact_code": 60.86649233007702,
+   "best_gap_at_same_point": 18827.23107133273,
+   "bound_risk": 0.46489422240464845,
+   "exact_risk": 0.4648748489571037
+  },
+  "pref": {
+   "bound_code": 61.526635911384766,
+   "exact_code": 61.48713644450445,
+   "best_gap_at_same_point": 38748.518142465735,
+   "bound_risk": 0.46520115070587253,
+   "exact_risk": 0.4651816732068834
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_1000_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 1000,
+  "emp": 0.408,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 57.9061875411225,
+   "exact_code": 56.179341570872054,
+   "best_gap_at_same_point": 69908.63155180532,
+   "bound_risk": 0.5817116265302613,
+   "exact_risk": 0.5792737177984966
+  },
+  "pref": {
+   "bound_code": 58.59395601989579,
+   "exact_code": 56.84559214267881,
+   "best_gap_at_same_point": 189505.5323056523,
+   "bound_risk": 0.5826720377670573,
+   "exact_risk": 0.5802188650827158
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_1000_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 1000,
+  "emp": 0.399,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 84.83694001482462,
+   "exact_code": 84.52001115080787,
+   "best_gap_at_same_point": 36357.07625469947,
+   "bound_risk": 0.6069358497664179,
+   "exact_risk": 0.6065718595777597
+  },
+  "pref": {
+   "bound_code": 85.559803932771,
+   "exact_code": 85.23942060410985,
+   "best_gap_at_same_point": 103506.54492679576,
+   "bound_risk": 0.6077632365510015,
+   "exact_risk": 0.6073970085888831
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_1000_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 1000,
+  "emp": 0.377,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 110.48139324693061,
+   "exact_code": 110.415141351676,
+   "best_gap_at_same_point": 18885.345126370128,
+   "bound_risk": 0.6131209631576546,
+   "exact_risk": 0.6130543959824298
+  },
+  "pref": {
+   "bound_code": 111.2082771229613,
+   "exact_code": 111.14149763731822,
+   "best_gap_at_same_point": 52687.64119035704,
+   "bound_risk": 0.6138498006425261,
+   "exact_risk": 0.6137829564542296
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_100_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 100,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 59.61910115939545,
+   "exact_code": 57.993643719666174,
+   "best_gap_at_same_point": 7751.539307206706,
+   "bound_risk": 0.9048221487081174,
+   "exact_risk": 0.901616656346341
+  },
+  "pref": {
+   "bound_code": 60.084695486857626,
+   "exact_code": 58.448109003262424,
+   "best_gap_at_same_point": 17488.571627849138,
+   "bound_risk": 0.9057188418284567,
+   "exact_risk": 0.90252480851188
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_100_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 100,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 92.34269885107328,
+   "exact_code": 92.16448755480648,
+   "best_gap_at_same_point": 4723.652032985747,
+   "bound_risk": 0.9501971258604681,
+   "exact_risk": 0.950024772428078
+  },
+  "pref": {
+   "bound_code": 92.8231910680394,
+   "exact_code": 92.64285918157253,
+   "best_gap_at_same_point": 10893.90424915927,
+   "bound_risk": 0.9506587241265513,
+   "exact_risk": 0.9504860115466365
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_100_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 100,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 117.11068887138534,
+   "exact_code": 117.0729253342053,
+   "best_gap_at_same_point": 2251.9363474346756,
+   "bound_risk": 0.969040546165379,
+   "exact_risk": 0.9690182815009758
+  },
+  "pref": {
+   "bound_code": 117.57771407942991,
+   "exact_code": 117.53949163051803,
+   "best_gap_at_same_point": 5272.543910530792,
+   "bound_risk": 0.9693145387118058,
+   "exact_risk": 0.9692922085271131
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_2000_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 2000,
+  "emp": 0.397,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 56.78380537526015,
+   "exact_code": 54.82133949987921,
+   "best_gap_at_same_point": 86307.39554738248,
+   "bound_risk": 0.5189279539121898,
+   "exact_risk": 0.5169017939366038
+  },
+  "pref": {
+   "bound_code": 57.43509849663985,
+   "exact_code": 55.45879504112904,
+   "best_gap_at_same_point": 202315.60453394076,
+   "bound_risk": 0.5195928529242884,
+   "exact_risk": 0.5175637372532973
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_2000_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 2000,
+  "emp": 0.384,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 85.2068447987764,
+   "exact_code": 84.9198815079657,
+   "best_gap_at_same_point": 49475.948501914565,
+   "bound_risk": 0.5320369866405599,
+   "exact_risk": 0.5317954698459215
+  },
+  "pref": {
+   "bound_code": 85.90732406459209,
+   "exact_code": 85.61764268830918,
+   "best_gap_at_same_point": 124163.75944219562,
+   "bound_risk": 0.5326248195920271,
+   "exact_risk": 0.5323820160836406
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_2000_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 2000,
+  "emp": 0.377,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 109.5368840029625,
+   "exact_code": 109.47509418271156,
+   "best_gap_at_same_point": 24943.013425367593,
+   "bound_risk": 0.5441548193842527,
+   "exact_risk": 0.5441089660418912
+  },
+  "pref": {
+   "bound_code": 110.24110872718386,
+   "exact_code": 110.17873732623666,
+   "best_gap_at_same_point": 62493.90750520822,
+   "bound_risk": 0.5446764758109057,
+   "exact_risk": 0.5446303434768525
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_200_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 200,
+  "emp": 0.41,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 60.60301668489353,
+   "exact_code": 59.108849889088575,
+   "best_gap_at_same_point": 23578.375488621074,
+   "bound_risk": 0.7798365627028762,
+   "exact_risk": 0.7763320684107566
+  },
+  "pref": {
+   "bound_code": 61.19834119311899,
+   "exact_code": 59.68902211142175,
+   "best_gap_at_same_point": 62493.539264041945,
+   "bound_risk": 0.781212749153001,
+   "exact_risk": 0.7777015049180045
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_200_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 200,
+  "emp": 0.415,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 88.68094481366197,
+   "exact_code": 88.42297549450194,
+   "best_gap_at_same_point": 11562.41465377291,
+   "bound_risk": 0.8376372565894963,
+   "exact_risk": 0.8372215625140236
+  },
+  "pref": {
+   "bound_code": 89.29018864604082,
+   "exact_code": 89.03026972446611,
+   "best_gap_at_same_point": 31370.268702977126,
+   "bound_risk": 0.8386139933264576,
+   "exact_risk": 0.8381981497506149
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_200_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 200,
+  "emp": 0.425,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 112.20710393419418,
+   "exact_code": 112.14767891465048,
+   "best_gap_at_same_point": 5905.07397888328,
+   "bound_risk": 0.8763141002660177,
+   "exact_risk": 0.8762427193076292
+  },
+  "pref": {
+   "bound_code": 112.83249063155687,
+   "exact_code": 112.7726445087381,
+   "best_gap_at_same_point": 16547.918981271112,
+   "bound_risk": 0.8770624900187158,
+   "exact_risk": 0.8769910954471698
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_28984_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 28984,
+  "emp": 0.31251725089704663,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 56.71064501261807,
+   "exact_code": 54.83034379281561,
+   "best_gap_at_same_point": 223815.5426444494,
+   "bound_risk": 0.3427550138187909,
+   "exact_risk": 0.3422679396480578
+  },
+  "pref": {
+   "bound_code": 57.34896228738387,
+   "exact_code": 55.44908993733919,
+   "best_gap_at_same_point": 436993.81333644723,
+   "bound_risk": 0.3429186637068409,
+   "exact_risk": 0.3424290587528555
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_28984_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 28984,
+  "emp": 0.2833287330941209,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 83.0370688593016,
+   "exact_code": 82.67334806912554,
+   "best_gap_at_same_point": 121196.9758612776,
+   "bound_risk": 0.31885798077882993,
+   "exact_risk": 0.31878119151159
+  },
+  "pref": {
+   "bound_code": 83.6352857186234,
+   "exact_code": 83.27141416172655,
+   "best_gap_at_same_point": 246043.80738646048,
+   "bound_risk": 0.3189839387825646,
+   "exact_risk": 0.3189073735054807
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_28984_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 28984,
+  "emp": 0.28360474744686726,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 106.83715179950615,
+   "exact_code": 106.75585941771983,
+   "best_gap_at_same_point": 61232.254087446025,
+   "bound_risk": 0.3238694626916988,
+   "exact_risk": 0.3238542065609889
+  },
+  "pref": {
+   "bound_code": 107.45344516705963,
+   "exact_code": 107.37200137271735,
+   "best_gap_at_same_point": 125456.05211308424,
+   "bound_risk": 0.3239849470278502,
+   "exact_risk": 0.3239697033738184
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_4000_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 4000,
+  "emp": 0.38175,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 55.3789447219561,
+   "exact_code": 53.371163766141414,
+   "best_gap_at_same_point": 117241.0006083538,
+   "bound_risk": 0.46644286538840585,
+   "exact_risk": 0.4649551080312164
+  },
+  "pref": {
+   "bound_code": 56.09428169674797,
+   "exact_code": 54.0601197277397,
+   "best_gap_at_same_point": 300901.23167936876,
+   "bound_risk": 0.4669667945167943,
+   "exact_risk": 0.465468532016747
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_4000_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 4000,
+  "emp": 0.34475,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 85.76919227085548,
+   "exact_code": 85.47422397583908,
+   "best_gap_at_same_point": 61337.78532175321,
+   "bound_risk": 0.4483628281315869,
+   "exact_risk": 0.4481866555470104
+  },
+  "pref": {
+   "bound_code": 86.47629099069935,
+   "exact_code": 86.17796560544585,
+   "best_gap_at_same_point": 146194.1512113047,
+   "bound_risk": 0.44878398705791683,
+   "exact_risk": 0.44860649913619577
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_4000_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 4000,
+  "emp": 0.35275,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 106.952191737974,
+   "exact_code": 106.874080532066,
+   "best_gap_at_same_point": 32857.00938685189,
+   "bound_risk": 0.4686329865345896,
+   "exact_risk": 0.46859101667942726
+  },
+  "pref": {
+   "bound_code": 107.66528270569165,
+   "exact_code": 107.5863099844479,
+   "best_gap_at_same_point": 79564.49531124707,
+   "bound_risk": 0.4690154566071033,
+   "exact_risk": 0.4689731593540426
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_500_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 500,
+  "emp": 0.444,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 55.43918482852423,
+   "exact_code": 53.36120228842635,
+   "best_gap_at_same_point": 52894.56387675638,
+   "bound_risk": 0.6790497077487561,
+   "exact_risk": 0.6751517164347169
+  },
+  "pref": {
+   "bound_code": 56.13589887931437,
+   "exact_code": 54.03680226278697,
+   "best_gap_at_same_point": 166333.3897734252,
+   "bound_risk": 0.6803368174887692,
+   "exact_risk": 0.6764289238719174
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_500_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 500,
+  "emp": 0.43,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 82.68842287165606,
+   "exact_code": 82.3548108337474,
+   "best_gap_at_same_point": 29689.28347381582,
+   "bound_risk": 0.7113362745572341,
+   "exact_risk": 0.7108486255484786
+  },
+  "pref": {
+   "bound_code": 83.39370117362611,
+   "exact_code": 83.05662101658942,
+   "best_gap_at_same_point": 85883.91449692525,
+   "bound_risk": 0.7123628244518567,
+   "exact_risk": 0.7118729339572292
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_500_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 500,
+  "emp": 0.416,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 106.95868026154018,
+   "exact_code": 106.88650273068619,
+   "best_gap_at_same_point": 14908.086416583174,
+   "bound_risk": 0.7320637293664694,
+   "exact_risk": 0.7319741216616529
+  },
+  "pref": {
+   "bound_code": 107.68215944904168,
+   "exact_code": 107.60924052728713,
+   "best_gap_at_same_point": 45081.91674106437,
+   "bound_risk": 0.7329594762990455,
+   "exact_risk": 0.7328693955693231
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_8000_s_1",
+  "bits": 2,
+  "u": 32,
+  "n": 8000,
+  "emp": 0.373,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 54.757180250543,
+   "exact_code": 52.562575208473426,
+   "best_gap_at_same_point": 134143.9037527786,
+   "bound_risk": 0.4321236295347679,
+   "exact_risk": 0.43097423057142153
+  },
+  "pref": {
+   "bound_code": 55.395360603683564,
+   "exact_code": 53.18223086372188,
+   "best_gap_at_same_point": 280052.220499824,
+   "bound_risk": 0.43245383384028174,
+   "exact_risk": 0.43130098870810346
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_8000_s_1",
+  "bits": 3,
+  "u": 32,
+  "n": 8000,
+  "emp": 0.3515,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 83.92304221555928,
+   "exact_code": 83.59063114496516,
+   "best_gap_at_same_point": 82560.59530662978,
+   "bound_risk": 0.4236520723529779,
+   "exact_risk": 0.4235113265587087
+  },
+  "pref": {
+   "bound_code": 84.62158793619935,
+   "exact_code": 84.28786567483776,
+   "best_gap_at_same_point": 199141.15087980469,
+   "bound_risk": 0.4239469918304294,
+   "exact_risk": 0.4238062407037123
+  }
+ },
+ {
+  "run": "tinylora_u2_svdr4_tied_n_8000_s_1",
+  "bits": 4,
+  "u": 32,
+  "n": 8000,
+  "emp": 0.3535,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 109.143971672821,
+   "exact_code": 109.07746411503777,
+   "best_gap_at_same_point": 42195.69456449477,
+   "bound_risk": 0.43572439999760315,
+   "exact_risk": 0.43569953741167133
+  },
+  "pref": {
+   "bound_code": 109.84264884752939,
+   "exact_code": 109.77584188260268,
+   "best_gap_at_same_point": 99029.31812455307,
+   "bound_risk": 0.4359851537117492,
+   "exact_risk": 0.4359602547669714
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_1000_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 1000,
+  "emp": 0.391,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 99.3907763170883,
+   "exact_code": 95.95720130907519,
+   "best_gap_at_same_point": 75246.23872953035,
+   "bound_risk": 0.6152155344004342,
+   "exact_risk": 0.6115541212947312
+  },
+  "pref": {
+   "bound_code": 100.21043894009156,
+   "exact_code": 96.75049455251968,
+   "best_gap_at_same_point": 383638.61640405393,
+   "bound_risk": 0.61607890206575,
+   "exact_risk": 0.6124065754908241
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_1000_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 1000,
+  "emp": 0.338,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 139.3101209532574,
+   "exact_code": 138.19279242594206,
+   "best_gap_at_same_point": 47573.411966383974,
+   "bound_risk": 0.6025155912379596,
+   "exact_risk": 0.6015015889989919
+  },
+  "pref": {
+   "bound_code": 140.10157909172165,
+   "exact_code": 138.9768522358729,
+   "best_gap_at_same_point": 217122.30014371045,
+   "bound_risk": 0.6032309843878978,
+   "exact_risk": 0.6022136407936052
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_1000_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 1000,
+  "emp": 0.357,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 182.6239864101703,
+   "exact_code": 182.3251090529991,
+   "best_gap_at_same_point": 26869.87272507639,
+   "bound_risk": 0.6564741733581404,
+   "exact_risk": 0.6562489871457601
+  },
+  "pref": {
+   "bound_code": 183.4303290954321,
+   "exact_code": 183.1296994284287,
+   "best_gap_at_same_point": 133890.29729392694,
+   "bound_risk": 0.657080511391295,
+   "exact_risk": 0.6568546528092003
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_100_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 100,
+  "emp": 0.44,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 102.62123739649944,
+   "exact_code": 99.05035370020407,
+   "best_gap_at_same_point": 14656.773786808672,
+   "bound_risk": 0.9537495993837364,
+   "exact_risk": 0.950575041972479
+  },
+  "pref": {
+   "bound_code": 103.27803201098534,
+   "exact_code": 99.68694960592198,
+   "best_gap_at_same_point": 64296.98158801464,
+   "bound_risk": 0.9543099684955814,
+   "exact_risk": 0.951157214626146
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_100_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 100,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 164.61867979785626,
+   "exact_code": 164.23464498980854,
+   "best_gap_at_same_point": 8251.60385106388,
+   "bound_risk": 0.9873589685880868,
+   "exact_risk": 0.9872677461559215
+  },
+  "pref": {
+   "bound_code": 165.28188172780182,
+   "exact_code": 164.89628813356944,
+   "best_gap_at_same_point": 34929.07055418212,
+   "bound_risk": 0.9875149503139984,
+   "exact_risk": 0.9874244990231454
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_100_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 100,
+  "emp": 0.46,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 213.25708182904566,
+   "exact_code": 213.1763005876931,
+   "best_gap_at_same_point": 4007.0925347641896,
+   "bound_risk": 0.994897361652511,
+   "exact_risk": 0.9948896890816469
+  },
+  "pref": {
+   "bound_code": 213.93277694290026,
+   "exact_code": 213.8516212612103,
+   "best_gap_at_same_point": 17810.69502339755,
+   "bound_risk": 0.9949610874497377,
+   "exact_risk": 0.9949534759741072
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_2000_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 2000,
+  "emp": 0.369,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 91.73875102222888,
+   "exact_code": 87.4556196493978,
+   "best_gap_at_same_point": 111181.97798261183,
+   "bound_risk": 0.522223243904171,
+   "exact_risk": 0.5186942819774614
+  },
+  "pref": {
+   "bound_code": 92.45624810763543,
+   "exact_code": 88.14715303468553,
+   "best_gap_at_same_point": 290774.6368228538,
+   "bound_risk": 0.5228062840320898,
+   "exact_risk": 0.5192697980542926
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_2000_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 2000,
+  "emp": 0.363,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 141.48094552009303,
+   "exact_code": 140.6557251045453,
+   "best_gap_at_same_point": 71396.34976186599,
+   "bound_risk": 0.5522341456455933,
+   "exact_risk": 0.5516941576384713
+  },
+  "pref": {
+   "bound_code": 142.30014827763614,
+   "exact_code": 141.46728732495592,
+   "best_gap_at_same_point": 320272.1416783109,
+   "bound_risk": 0.5527685550684853,
+   "exact_risk": 0.55222522186068
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_2000_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 2000,
+  "emp": 0.349,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 175.1475972180457,
+   "exact_code": 174.8469880756519,
+   "best_gap_at_same_point": 46377.372386041214,
+   "bound_risk": 0.5589250515668227,
+   "exact_risk": 0.5587484579888897
+  },
+  "pref": {
+   "bound_code": 175.9603030394681,
+   "exact_code": 175.65699730364798,
+   "best_gap_at_same_point": 202154.1051131793,
+   "bound_risk": 0.559401661090048,
+   "exact_risk": 0.5592239272504543
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_200_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 200,
+  "emp": 0.43,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 101.15480698679265,
+   "exact_code": 98.15223988606854,
+   "best_gap_at_same_point": 35608.34544171207,
+   "bound_risk": 0.8650785330212873,
+   "exact_risk": 0.8609806371429749
+  },
+  "pref": {
+   "bound_code": 101.91498472238104,
+   "exact_code": 98.89183331120847,
+   "best_gap_at_same_point": 197791.62017141943,
+   "bound_risk": 0.8660937598552756,
+   "exact_risk": 0.8620032573234127
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_200_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 200,
+  "emp": 0.42,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 153.53777981875407,
+   "exact_code": 153.0318337675676,
+   "best_gap_at_same_point": 18668.484878035684,
+   "bound_risk": 0.9143515956954071,
+   "exact_risk": 0.9139498340972204
+  },
+  "pref": {
+   "bound_code": 154.31290024831628,
+   "exact_code": 153.80318475532562,
+   "best_gap_at_same_point": 110000.39327384514,
+   "bound_risk": 0.9149631810421124,
+   "exact_risk": 0.9145615382015606
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_200_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 200,
+  "emp": 0.415,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 200.30424387151743,
+   "exact_code": 200.18713731225705,
+   "best_gap_at_same_point": 9536.165042689492,
+   "bound_risk": 0.9424802673779229,
+   "exact_risk": 0.9424200568755806
+  },
+  "pref": {
+   "bound_code": 201.07318280280566,
+   "exact_code": 200.95520234181413,
+   "best_gap_at_same_point": 55360.073902449774,
+   "bound_risk": 0.9428739830778067,
+   "exact_risk": 0.9428137580290967
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_28984_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 28984,
+  "emp": 0.3232473088600607,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 93.20247334089636,
+   "exact_code": 89.26888043628703,
+   "best_gap_at_same_point": 374280.2146850568,
+   "bound_risk": 0.3620755095633209,
+   "exact_risk": 0.3612600060389919
+  },
+  "pref": {
+   "bound_code": 94.0215936852723,
+   "exact_code": 90.05092183044914,
+   "best_gap_at_same_point": 942718.0314731866,
+   "bound_risk": 0.36224328053558885,
+   "exact_risk": 0.36142346046726936
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_28984_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 28984,
+  "emp": 0.29850952249516977,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 145.3335508600751,
+   "exact_code": 144.572749747179,
+   "best_gap_at_same_point": 224280.28083962738,
+   "bound_risk": 0.34606759376705765,
+   "exact_risk": 0.3459425342266945
+  },
+  "pref": {
+   "bound_code": 146.1464237999927,
+   "exact_code": 145.3749278401662,
+   "best_gap_at_same_point": 581629.1845345236,
+   "bound_risk": 0.3462008738205515,
+   "exact_risk": 0.3460743864447572
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_28984_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 28984,
+  "emp": 0.2602125310516147,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 193.3697783757213,
+   "exact_code": 193.2035577085012,
+   "best_gap_at_same_point": 110782.31743708963,
+   "bound_risk": 0.31329220304291794,
+   "exact_risk": 0.3132689539298019
+  },
+  "pref": {
+   "bound_code": 194.17207521991236,
+   "exact_code": 194.00351940580754,
+   "best_gap_at_same_point": 309961.04413016525,
+   "bound_risk": 0.3134042897335213,
+   "exact_risk": 0.31338075906276164
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_4000_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 4000,
+  "emp": 0.3445,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 91.04380148005299,
+   "exact_code": 86.47180932781203,
+   "best_gap_at_same_point": 189193.81210155156,
+   "bound_risk": 0.4512065089713593,
+   "exact_risk": 0.44852175854790133
+  },
+  "pref": {
+   "bound_code": 91.89798343362013,
+   "exact_code": 87.29614878416467,
+   "best_gap_at_same_point": 730567.6544740868,
+   "bound_risk": 0.4517009573538872,
+   "exact_risk": 0.4490107017437299
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_4000_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 4000,
+  "emp": 0.29575,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 131.34613240701236,
+   "exact_code": 130.2189181151536,
+   "best_gap_at_same_point": 142941.2461287548,
+   "bound_risk": 0.42120668451994525,
+   "exact_risk": 0.4206579717345429
+  },
+  "pref": {
+   "bound_code": 132.13709261905822,
+   "exact_code": 130.99577644531956,
+   "best_gap_at_same_point": 463694.0350637501,
+   "bound_risk": 0.42159040037670237,
+   "exact_risk": 0.4210363724437752
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_4000_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 4000,
+  "emp": 0.29075,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 177.14408901414487,
+   "exact_code": 176.8571809874145,
+   "best_gap_at_same_point": 80354.92405036907,
+   "bound_risk": 0.4365294173468439,
+   "exact_risk": 0.4364083469223067
+  },
+  "pref": {
+   "bound_code": 177.9679698524585,
+   "exact_code": 177.67808996130208,
+   "best_gap_at_same_point": 303865.6584415238,
+   "bound_risk": 0.4368765656273081,
+   "exact_risk": 0.436754509642748
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_500_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 500,
+  "emp": 0.414,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 104.75644229598635,
+   "exact_code": 101.72170827095954,
+   "best_gap_at_same_point": 58164.42088115502,
+   "bound_risk": 0.7276307640906745,
+   "exact_risk": 0.7237545772345202
+  },
+  "pref": {
+   "bound_code": 105.54863290764133,
+   "exact_code": 102.49786719235262,
+   "best_gap_at_same_point": 301550.1619354737,
+   "bound_risk": 0.7286291993043595,
+   "exact_risk": 0.7247537999791076
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_500_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 500,
+  "emp": 0.408,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 143.62985992176965,
+   "exact_code": 142.90529919510794,
+   "best_gap_at_same_point": 35340.12693359992,
+   "bound_risk": 0.7663854343460696,
+   "exact_risk": 0.7656599815892553
+  },
+  "pref": {
+   "bound_code": 144.42151604744095,
+   "exact_code": 143.69271966521433,
+   "best_gap_at_same_point": 188494.56817789597,
+   "bound_risk": 0.7671746112069235,
+   "exact_risk": 0.7664482287264984
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_500_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 500,
+  "emp": 0.398,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 194.49318865855219,
+   "exact_code": 194.35549830343723,
+   "best_gap_at_same_point": 18274.69022666334,
+   "bound_risk": 0.803728262657287,
+   "exact_risk": 0.8036211570724026
+  },
+  "pref": {
+   "bound_code": 195.29853649840305,
+   "exact_code": 195.15983278440484,
+   "best_gap_at_same_point": 97999.7100122497,
+   "bound_risk": 0.8043532730195114,
+   "exact_risk": 0.8042458044639478
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_8000_s_1",
+  "bits": 2,
+  "u": 64,
+  "n": 8000,
+  "emp": 0.3095,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 90.58597956538257,
+   "exact_code": 85.48406500592776,
+   "best_gap_at_same_point": 259012.33218253127,
+   "bound_risk": 0.3827789592209961,
+   "exact_risk": 0.38069532457161354
+  },
+  "pref": {
+   "bound_code": 91.42599584393207,
+   "exact_code": 86.28545783726295,
+   "best_gap_at_same_point": 789460.3110354836,
+   "bound_risk": 0.38311677511040854,
+   "exact_risk": 0.38102634148244496
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_8000_s_1",
+  "bits": 3,
+  "u": 64,
+  "n": 8000,
+  "emp": 0.281875,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 137.28311464504213,
+   "exact_code": 135.9920085722473,
+   "best_gap_at_same_point": 166215.62545926927,
+   "bound_risk": 0.37051775057391867,
+   "exact_risk": 0.370092189091912
+  },
+  "pref": {
+   "bound_code": 138.0496260751859,
+   "exact_code": 136.75986729047054,
+   "best_gap_at_same_point": 427521.35343151283,
+   "bound_risk": 0.37076953117852895,
+   "exact_risk": 0.37034550544366085
+  }
+ },
+ {
+  "run": "tinylora_u4_svdr4_tied_n_8000_s_1",
+  "bits": 4,
+  "u": 64,
+  "n": 8000,
+  "emp": 0.274625,
+  "overhead": 11.086410351913756,
+  "iso": {
+   "bound_code": 183.78880529561008,
+   "exact_code": 183.4953267168505,
+   "best_gap_at_same_point": 88691.99590084271,
+   "bound_risk": 0.376999319218971,
+   "exact_risk": 0.37691512467397276
+  },
+  "pref": {
+   "bound_code": 184.55850470819826,
+   "exact_code": 184.26665371351754,
+   "best_gap_at_same_point": 240519.7305667604,
+   "bound_risk": 0.37721984119052765,
+   "exact_risk": 0.3771362745576632
+  }
+ }
+]
