@@ -73,6 +73,8 @@ for j, (key, title) in enumerate(ORDER):
         fl = full["train_risk"] if metric == "train_risk" else full["bounds"]["iso"]
         ax.axhline(ref, color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
         ax.axhline(fl, color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
+        if metric == "bound" and LARGE:  # held-out error of the unprojected adapter, same 2,000 examples
+            ax.axhline(full["heldout_risk"], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), zorder=2)
         if metric == "bound" and key in LAMB:
             ax.axhline(LAMB[key], color="#00b894", lw=1.6, ls=(0, (6, 2)), zorder=2)
         ax.set_xscale("log", base=2)
@@ -95,6 +97,7 @@ h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (zero-shot
       Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter")]
 if LARGE:
     h.append(Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"))
+    h.append(Line2D([], [], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), label="Unprojected adapter, held-out error"))
     h[len(C)] = Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref")
     h += [Line2D([], [], color=INK2, lw=2.2, marker="o", mec="white", label="Training error (top) / bound (bottom)"),
           Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2,
