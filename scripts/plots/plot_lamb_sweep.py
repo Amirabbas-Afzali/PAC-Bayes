@@ -99,19 +99,14 @@ for i, (key, name) in enumerate(JUDGES):
         if j == 0:
             ax.set_ylabel(f"{name}\n\n0–1 error / certified bound", color=INK, fontsize=11)
         if i == 1:
-            ax.set_xlabel("Training-set size n (log scale)")
-handles = [Line2D([], [], color=BITS_C[3], lw=2.2, marker="o", mec="white", label="Certificate (Lamb's code, Catoni bound), per bit width"),
-           Line2D([], [], color=BITS_C[3], lw=1, ls=(0, (1, 2)), marker="o", mfc="white", label="Training error of the certified (quantised) adapter"),
-           Line2D([], [], color=HELD, lw=2.2, marker="D", mec="white", label="Held-out error, unused pool examples (band: spread over bit widths)"),
-           Line2D([], [], color=ZS, lw=1.2, ls=(0, (5, 3)), label="Zero-shot judge π_ref, pool error")]
-fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.06, 0.955), ncol=2, frameon=False,
+            ax.set_xlabel("Training-set size n")
+handles = [Line2D([], [], color=BITS_C[3], lw=2.2, marker="o", mec="white", label="Certificate (Catoni bound)"),
+           Line2D([], [], color=BITS_C[3], lw=1, ls=(0, (1, 2)), marker="o", mfc="white", label="Training error"),
+           Line2D([], [], color=HELD, lw=2.2, marker="D", mec="white", label="Held-out error"),
+           Line2D([], [], color=ZS, lw=1.2, ls=(0, (5, 3)), label="Zero-shot judge π_ref")]
+fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.06, 0.995), ncol=4, frameon=False,
            fontsize=9.6, labelcolor=INK)
-fig.suptitle("Reproducing Lamb et al. on Aegis 2.0: LoRA-GT certificates tighten with n; at small n they sit near or above guessing",
-             x=0.06, ha="left", fontsize=13.5, color=INK, y=0.99)
-fig.text(0.06, 0.008, "Nested random subsets of Aegis's training pool (same seed), Lamb's pipeline unchanged; δ = 0.05. "
-         "Held-out: the pool examples outside S (none at the full pool; Qwen not run at n = 100, 200).",
-         fontsize=8.5, color=INK2)
-fig.tight_layout(rect=(0, 0.02, 1, 0.9))
+fig.tight_layout(rect=(0, 0, 1, 0.95))
 fig.savefig(OUT + "_curves.png", dpi=160, facecolor="white")
 
 # ---------------- Figure 2: the sweep as heatmaps ----------------
