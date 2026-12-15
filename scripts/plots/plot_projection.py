@@ -58,6 +58,8 @@ for j, (key, title) in enumerate(ORDER):
         for kind in C:
             if not any(r["kind"] == kind for r in rows):
                 continue
+            if LARGE and metric == "bound" and kind != "fisher_sqrt":  # bottom row: Fisher-scaled only
+                continue
             ys = []
             for k in ks:
                 rr = [r for r in rows if r["kind"] == kind and r["k"] == k]
