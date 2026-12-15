@@ -9,6 +9,8 @@ Kinds of B and g (all data-independent; the Fisher comes from unlabelled X_cal):
     fisher_scaled   B = top-k eigenvectors of F, g_i = (phi_i / phi_1)^(-1/2): steps shrink where the
                     verdicts are sensitive, so each direction costs about the same behavioural error
                     1/2 phi_i s_i^2 (reverse water-filling with the Fisher as the distortion).
+    fisher_sqrt     the same B, g_i = (phi_i / phi_1)^(-1/4): halfway (in log) between the two, so
+                    weaker directions get finer steps than fisher_scaled gives them.
     fisher_uniform  the same B, g = 1: isolates the choice of directions from the step shapes.
     random_uniform  B = a seeded random orthonormal k-frame, g = 1: the simplicity baseline (an
                     intrinsic-dimension / subspace code that ignores the Fisher).
@@ -25,7 +27,7 @@ from preference.code_length import PreferenceCode, config_code_nats, default_gri
 from preference.occam import occam_bound
 from preference.single_scale import EPS_GRID, quantise
 
-KINDS = ("fisher_scaled", "fisher_uniform", "random_uniform")
+KINDS = ("fisher_scaled", "fisher_sqrt", "fisher_uniform", "random_uniform")
 PHI_FLOOR = 1e-8  # relative to the top eigenvalue, so g stays finite in flat directions
 
 
@@ -42,11 +44,16 @@ def frame(kind: str, k: int, phi: np.ndarray, V: np.ndarray, seed: int = 0):
         raise ValueError(f"k must be in [1, {u}], got {k}")
     if kind.startswith("fisher"):
         B = V[:, :k].copy()
+        top = max(phi[0], 1e-300)
+        ratio = np.maximum(phi[:k] / top, PHI_FLOOR)
         if kind == "fisher_scaled":
-            top = max(phi[0], 1e-300)
-            g = 1.0 / np.sqrt(np.maximum(phi[:k] / top, PHI_FLOOR))
-        else:
+            g = ratio ** -0.5
+        elif kind == "fisher_sqrt":
+            g = ratio ** -0.25
+        elif kind == "fisher_uniform":
             g = np.ones(k)
+        else:
+            raise ValueError(f"unknown kind {kind}")
     elif kind == "random_uniform":
         G = np.random.default_rng(seed).standard_normal((u, k))
         B, R = np.linalg.qr(G)

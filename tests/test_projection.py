@@ -41,6 +41,8 @@ def test_fisher_frame_is_top_k_and_steps_follow_eigenvalues():
     assert np.allclose(phi[:4] * g ** 2, phi[0])
     _, g1 = frame("fisher_uniform", 4, phi, V)
     assert np.allclose(g1, 1)
+    _, gs = frame("fisher_sqrt", 4, phi, V)
+    assert np.allclose(gs ** 2, g) and (gs >= 1).all()
 
 
 def test_random_frames_depend_only_on_seed():
@@ -99,8 +101,8 @@ def test_zero_projection_is_cheap():
 
 def test_menu_counts_every_configuration():
     items = menu(64, [4, 16, 64, 128], list(KINDS), [3, 4], [0, 1])
-    # k = 128 > u dropped; per (bits, k): 2 Fisher kinds + 2 random seeds
-    assert len(items) == 2 * 3 * 4
+    # k = 128 > u dropped; per (bits, k): 3 Fisher kinds + 2 random seeds
+    assert len(items) == 2 * 3 * 5
     assert default_ks(64) == [4, 8, 16, 32, 64] and default_ks(10) == [4, 8, 10]
 
 
@@ -141,7 +143,7 @@ def test_project_certify_end_to_end(tmp_path, tok, monkeypatch, traj):
     p = json.loads((out / "projection.json").read_text())
     u = p["u"]
     ks = [k for k in (2, 4, 8) if k <= u]
-    assert p["menu_size"] == len(ks) * 4
+    assert p["menu_size"] == len(ks) * 5
     assert p["n"] == 20 and p["n_heldout"] == 30
     per_epoch = 1 + p["menu_size"]  # the unprojected 'full' row + every menu item
     assert len(p["rows"]) == per_epoch * len(p["epochs"])
