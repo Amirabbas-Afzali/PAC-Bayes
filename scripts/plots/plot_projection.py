@@ -16,13 +16,21 @@ from preference.occam import occam_bound
 from preference.projection import code_lengths, fisher_eig, frame
 
 TR, OUT = sys.argv[1], sys.argv[2]
+LARGE = len(sys.argv) > 3 and sys.argv[3] == "large"
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
-C = {"fisher_scaled": "#0f4a96", "fisher_uniform": "#84b9f3", "random_uniform": "#f47230"}
+C = {"fisher_scaled": "#0f4a96", "fisher_sqrt": "#257de0", "fisher_uniform": "#84b9f3", "random_uniform": "#f47230"}
 LAB = {"fisher_scaled": "Top-k Fisher directions, Fisher-scaled steps",
+       "fisher_sqrt": "Top-k Fisher directions, √-scaled steps",
        "fisher_uniform": "Top-k Fisher directions, equal steps",
-       "random_uniform": "Random k-dim subspace (mean of 2 seeds)"}
+       "random_uniform": "Random k-dim subspace"}
 ORDER = [("loraxs_r4_n_500", "LoRA-XS r = 4, n = 500"), ("loraxs_r4_n_1000", "LoRA-XS r = 4, n = 1,000"),
          ("loraxs_r2_n_1000", "LoRA-XS r = 2, n = 1,000"), ("tinylora_u4", "LoRA-GT u = 4, n = 500")]
+if LARGE:
+    ORDER = [("loraxs_r2_n_4000_e6", "LoRA-XS r = 2, n = 4,000"), ("loraxs_r2_n_8000_e6", "LoRA-XS r = 2, n = 8,000"),
+             ("loraxs_r4_n_4000_e6", "LoRA-XS r = 4, n = 4,000"), ("loraxs_r4_n_8000_e6", "LoRA-XS r = 4, n = 8,000")]
+# Lamb's certificate (his code, kl^-1, best bit width) for the same rank and n, from his pipeline
+LAMB = {"loraxs_r2_n_4000_e6": 0.702, "loraxs_r2_n_8000_e6": 0.535,
+        "loraxs_r4_n_4000_e6": 0.771, "loraxs_r4_n_8000_e6": 0.611}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
@@ -45,6 +53,8 @@ for j, (key, title) in enumerate(ORDER):
         if metric == "bound":
             ax.axhspan(0.5, 1.02, color=SHADE, zorder=0)
         for kind in C:
+            if not any(r["kind"] == kind for r in rows):
+                continue
             ys = []
             for k in ks:
                 rr = [r for r in rows if r["kind"] == kind and r["k"] == k]
@@ -54,6 +64,8 @@ for j, (key, title) in enumerate(ORDER):
         fl = full["train_risk"] if metric == "train_risk" else full["bounds"]["iso"]
         ax.axhline(ref, color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
         ax.axhline(fl, color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
+        if metric == "bound" and key in LAMB:
+            ax.axhline(LAMB[key], color="#00b894", lw=1.6, ls=(0, (6, 2)), zorder=2)
         ax.set_xscale("log", base=2)
         ax.set_xticks(ks); ax.set_xticklabels([str(k) for k in ks], fontsize=8.5)
         ax.minorticks_off()
@@ -62,14 +74,18 @@ for j, (key, title) in enumerate(ORDER):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
         if i == 0:
-            ax.set_title(f"{title}  (u = {p['u']}, epoch {ep:.0f})", loc="left", fontsize=11, color=INK)
+            ax.set_title(title if LARGE else f"{title}  (u = {p['u']}, epoch {ep:.0f})", loc="left", fontsize=11, color=INK)
         else:
             ax.set_xlabel("k: directions kept")
 axes[0, 0].set_ylabel("Training error of the projected adapter", color=INK)
 axes[1, 0].set_ylabel("Certified bound (kl⁻¹, isotropic code)", color=INK)
-h = [Line2D([], [], color=C[k], lw=2.2, marker="o", mec="white", label=LAB[k]) for k in C]
+h = [Line2D([], [], color=C[k], lw=2.2, marker="o", mec="white", label=LAB[k]) for k in C
+     if LARGE or k != "fisher_sqrt"]
 h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (zero-shot), same menu"),
       Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter")]
+if LARGE:
+    h.append(Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"))
+    h[4] = Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref")
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.92))
