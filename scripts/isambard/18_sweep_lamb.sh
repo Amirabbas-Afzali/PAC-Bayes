@@ -19,7 +19,7 @@ grid_task "$SLURM_ARRAY_TASK_ID"
 SUF=""; [[ $SS -gt 0 ]] && SUF="_ss$SS"
 RUN="$ROOT/loraxs_r${R}_n_${N}${SUF}_s_${SEED}"
 echo "Lamb LoRA-XS r = $R, n = $N, seed $SEED (subsample seed $SS) -> $RUN"
-if ls "$RUN"/quantized_b_4/final_results.json >/dev/null 2>&1; then echo "exists"; exit 0; fi
+if ls "$RUN"/quantized_b_4*/final_results.json >/dev/null 2>&1; then echo "exists"; exit 0; fi
 uv run python src/run_pipeline.py --base_model "$MODEL" --dataset_name "$AEGIS" \
     --adapter_type lora_xs --rank "$R" --quant_bits 2,3,4 \
     --n_train "$N" --subsample_seed "$SS" --seed "$SEED"
