@@ -71,10 +71,6 @@ for j, (key, title) in enumerate(RUNS):
                     zorder=4)
             ax.plot(x, ho, color=col, lw=1.5, ls=(0, (4, 2)), marker="o", ms=3.5, mfc="white", mec=col,
                     mew=1.1, zorder=4)
-            if i == 1:
-                b = min(bd)
-                k = bd.index(b)
-                ax.scatter([x[k]], [b], s=150, facecolor="none", edgecolor=col, lw=1.8, zorder=5)
         if i == 0:
             ax.axhline(pp["pi_ref"]["train_risk"], color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
             ax.axhline(full["train_risk"], color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
@@ -104,8 +100,7 @@ h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (top row)"
       Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"),
       Line2D([], [], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), label="Unprojected adapter, held-out error"),
       Line2D([], [], color=INK2, lw=2.2, marker="o", mec="white", label="Training error (top) / bound (bottom)"),
-      Line2D([], [], color=INK2, lw=1.5, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2, label="Held-out error"),
-      Line2D([], [], color=INK2, lw=0, marker="o", ms=11, mfc="none", mec=INK2, label="Best certificate")]
+      Line2D([], [], color=INK2, lw=1.5, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2, label="Held-out error")]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=4, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.9))
