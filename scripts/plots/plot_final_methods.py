@@ -75,10 +75,11 @@ for j, (key, title) in enumerate(RUNS):
     curves = {"proj": ([r["k"] for r in pr] if BY_K else [r["codes"]["iso"] for r in pr], [r["train_risk"] for r in pr],
                        [r["heldout_risk"] for r in pr], [r["bounds"]["iso"] for r in pr],
                        min(pr, key=lambda r: r["bounds"]["iso"]))}
-    kk = ks_all if BY_K else None
+    KS = [4, 8, 16, 32, 64, 128, 256, 512]  # same k axis in every column
+    kk = KS if BY_K else None
     curves["v2"] = v2_curve(base + "/whitened_v2.json", kk)
     if BY_K and os.path.exists(base + "/select.json"):
-        curves["est"] = est_curve(base, ks_all)
+        curves["est"] = est_curve(base, KS)
     full = [r for r in pp["rows"] if r["kind"] == "full"][0]
     summary.append((title, {m: (c[4]["bound"] if m != "proj" else c[4]["bounds"]["iso"]) for m, c in curves.items()}))
     for i in (0, 1):
@@ -105,7 +106,8 @@ for j, (key, title) in enumerate(RUNS):
             ax.axhline(full["heldout_risk"], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), zorder=2)
         if BY_K:
             ax.set_xscale("log", base=2)
-            ax.set_xticks(ks_all); ax.set_xticklabels([str(k) for k in ks_all], fontsize=8.5)
+            ax.set_xticks(KS); ax.set_xticklabels([str(k) for k in KS], fontsize=8.5)
+            ax.set_xlim(3.4, 600)
             ax.minorticks_off()
         else:
             ax.set_xscale("log")
