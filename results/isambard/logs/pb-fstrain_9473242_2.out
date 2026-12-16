@@ -95,3 +95,109 @@ Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Saf
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
 Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+[menu] u 448 | ks [448] | gammas [0.5, 0.375, 0.25] | 33 resolutions 0.0003162..3.162 | K = 99 (ln K = 4.60 nats) | v2 code
+[data] S 8000 | held-out 2000 | calibration 256
+[pi_ref] train 0.445 held-out 0.416  (41s per evaluation)
+[epoch  6.0 unquantised] train 0.290 held-out 0.299 KL 0.357
+[epoch  6.0 g 0.500 k  448 s 0.0003] nnz   63 train 0.293 held-out 0.299 KL 0.361 | code   647.8 (KL term 30.6) | bound 0.491
+[epoch  6.0 g 0.500 k  448 s 0.0004] nnz   63 train 0.291 held-out 0.293 KL 0.360 | code   629.7 (KL term 30.6) | bound 0.486
+[epoch  6.0 g 0.500 k  448 s 0.0006] nnz   63 train 0.288 held-out 0.299 KL 0.358 | code   611.5 (KL term 30.5) | bound 0.480
+[epoch  6.0 g 0.500 k  448 s 0.0007] nnz   63 train 0.290 held-out 0.296 KL 0.360 | code   593.3 (KL term 30.6) | bound 0.480
+[epoch  6.0 g 0.500 k  448 s 0.0010] nnz   62 train 0.291 held-out 0.299 KL 0.360 | code   567.5 (KL term 30.5) | bound 0.476
+[epoch  6.0 g 0.500 k  448 s 0.0013] nnz   62 train 0.291 held-out 0.298 KL 0.358 | code   549.6 (KL term 30.5) | bound 0.474
+[epoch  6.0 g 0.500 k  448 s 0.0018] nnz   62 train 0.292 held-out 0.304 KL 0.363 | code   531.6 (KL term 30.5) | bound 0.472
+[epoch  6.0 g 0.500 k  448 s 0.0024] nnz   61 train 0.289 held-out 0.301 KL 0.360 | code   507.1 (KL term 30.7) | bound 0.463
+[epoch  6.0 g 0.500 k  448 s 0.0032] nnz   61 train 0.292 held-out 0.297 KL 0.358 | code   454.6 (KL term 88.4) | bound 0.457
+[epoch  6.0 g 0.500 k  448 s 0.0042] nnz   58 train 0.292 held-out 0.302 KL 0.364 | code   387.2 (KL term 84.3) | bound 0.444
+[epoch  6.0 g 0.500 k  448 s 0.0056] nnz   57 train 0.290 held-out 0.298 KL 0.360 | code   338.5 (KL term 88.1) | bound 0.431
+[epoch  6.0 g 0.500 k  448 s 0.0075] nnz   56 train 0.293 held-out 0.301 KL 0.368 | code   298.9 (KL term 92.7) | bound 0.426
+[epoch  6.0 g 0.500 k  448 s 0.0100] nnz   53 train 0.288 held-out 0.291 KL 0.346 | code   252.6 (KL term 83.3) | bound 0.409
+[epoch  6.0 g 0.500 k  448 s 0.0133] nnz   52 train 0.291 held-out 0.295 KL 0.353 | code   220.9 (KL term 49.8) | bound 0.405
+[epoch  6.0 g 0.500 k  448 s 0.0178] nnz   51 train 0.288 held-out 0.287 KL 0.326 | code   188.6 (KL term 48.5) | bound 0.393
+[epoch  6.0 g 0.500 k  448 s 0.0237] nnz   46 train 0.287 held-out 0.290 KL 0.344 | code   166.9 (KL term 76.8) | bound 0.385
+[epoch  6.0 g 0.500 k  448 s 0.0316] nnz   42 train 0.297 held-out 0.306 KL 0.345 | code   129.0 (KL term 65.9) | bound 0.384
+[epoch  6.0 g 0.500 k  448 s 0.0422] nnz   34 train 0.320 held-out 0.320 KL 0.377 | code   114.4 (KL term 47.2) | bound 0.402
+[epoch  6.0 g 0.500 k  448 s 0.0562] nnz   23 train 0.313 held-out 0.300 KL 0.330 | code    85.9 (KL term 39.2) | bound 0.385
+[epoch  6.0 g 0.500 k  448 s 0.0750] nnz   20 train 0.331 held-out 0.317 KL 0.282 | code    73.8 (KL term 49.2) | bound 0.398
+[epoch  6.0 g 0.500 k  448 s 0.1000] nnz   12 train 0.363 held-out 0.347 KL 0.298 | code    53.9 (KL term 35.0) | bound 0.422
+[epoch  6.0 g 0.500 k  448 s 0.1334] nnz   10 train 0.397 held-out 0.389 KL 0.259 | code    42.7 (KL term 31.4) | bound 0.450
+[epoch  6.0 g 0.500 k  448 s 0.1778] nnz    4 train 0.419 held-out 0.417 KL 0.326 | code    24.2 (KL term 9.5) | bound 0.460
+[epoch  6.0 g 0.500 k  448 s 0.2371] nnz    4 train 0.435 held-out 0.425 KL 0.352 | code    21.5 (KL term 8.5) | bound 0.474
+[epoch  6.0 g 0.500 k  448 s 0.3162] nnz    2 train 0.420 held-out 0.396 KL 0.137 | code    15.3 (KL term 3.2) | bound 0.454
+[epoch  6.0 g 0.500 k  448 s 0.4217] nnz    2 train 0.405 held-out 0.378 KL 0.120 | code    14.2 (KL term 4.5) | bound 0.437
+[epoch  6.0 g 0.500 k  448 s 0.5623] nnz    2 train 0.394 held-out 0.373 KL 0.172 | code    14.2 (KL term 4.5) | bound 0.426
+[epoch  6.0 g 0.500 k  448 s 0.7499] nnz    1 train 0.445 held-out 0.426 KL 0.102 | code    10.3 (KL term 0.9) | bound 0.474
+[epoch  6.0 g 0.500 k  448 s 1.0000] nnz    1 train 0.460 held-out 0.443 KL 0.167 | code    10.3 (KL term 0.9) | bound 0.489
+[epoch  6.0 g 0.500 k  448 s 1.3335] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.469
+[epoch  6.0 g 0.500 k  448 s 1.7783] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.500 k  448 s 2.3714] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.500 k  448 s 3.1623] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.375 k  448 s 0.0003] nnz   64 train 0.292 held-out 0.298 KL 0.358 | code   655.3 (KL term 29.4) | bound 0.492
+[epoch  6.0 g 0.375 k  448 s 0.0004] nnz   63 train 0.291 held-out 0.301 KL 0.362 | code   628.5 (KL term 29.4) | bound 0.486
+[epoch  6.0 g 0.375 k  448 s 0.0006] nnz   63 train 0.291 held-out 0.295 KL 0.362 | code   610.3 (KL term 29.3) | bound 0.483
+[epoch  6.0 g 0.375 k  448 s 0.0007] nnz   63 train 0.293 held-out 0.296 KL 0.361 | code   592.2 (KL term 29.4) | bound 0.482
+[epoch  6.0 g 0.375 k  448 s 0.0010] nnz   63 train 0.291 held-out 0.294 KL 0.360 | code   573.9 (KL term 29.3) | bound 0.477
+[epoch  6.0 g 0.375 k  448 s 0.0013] nnz   62 train 0.288 held-out 0.294 KL 0.359 | code   548.4 (KL term 29.3) | bound 0.470
+[epoch  6.0 g 0.375 k  448 s 0.0018] nnz   62 train 0.293 held-out 0.299 KL 0.358 | code   530.4 (KL term 29.3) | bound 0.473
+[epoch  6.0 g 0.375 k  448 s 0.0024] nnz   62 train 0.291 held-out 0.297 KL 0.361 | code   512.6 (KL term 29.4) | bound 0.466
+[epoch  6.0 g 0.375 k  448 s 0.0032] nnz   62 train 0.293 held-out 0.301 KL 0.362 | code   494.6 (KL term 29.4) | bound 0.466
+[epoch  6.0 g 0.375 k  448 s 0.0042] nnz   61 train 0.291 held-out 0.302 KL 0.364 | code   470.5 (KL term 29.5) | bound 0.459
+[epoch  6.0 g 0.375 k  448 s 0.0056] nnz   58 train 0.292 held-out 0.298 KL 0.362 | code   418.6 (KL term 116.0) | bound 0.451
+[epoch  6.0 g 0.375 k  448 s 0.0075] nnz   57 train 0.290 held-out 0.297 KL 0.361 | code   367.0 (KL term 117.4) | bound 0.438
+[epoch  6.0 g 0.375 k  448 s 0.0100] nnz   55 train 0.289 held-out 0.300 KL 0.359 | code   317.0 (KL term 66.4) | bound 0.426
+[epoch  6.0 g 0.375 k  448 s 0.0133] nnz   54 train 0.290 held-out 0.299 KL 0.362 | code   271.2 (KL term 64.2) | bound 0.416
+[epoch  6.0 g 0.375 k  448 s 0.0178] nnz   53 train 0.283 held-out 0.294 KL 0.347 | code   239.2 (KL term 69.3) | bound 0.401
+[epoch  6.0 g 0.375 k  448 s 0.0237] nnz   51 train 0.291 held-out 0.297 KL 0.340 | code   204.1 (KL term 65.8) | bound 0.400
+[epoch  6.0 g 0.375 k  448 s 0.0316] nnz   49 train 0.300 held-out 0.311 KL 0.371 | code   171.1 (KL term 82.6) | bound 0.401
+[epoch  6.0 g 0.375 k  448 s 0.0422] nnz   42 train 0.295 held-out 0.289 KL 0.316 | code   145.1 (KL term 52.6) | bound 0.387
+[epoch  6.0 g 0.375 k  448 s 0.0562] nnz   36 train 0.298 held-out 0.302 KL 0.337 | code   119.8 (KL term 55.6) | bound 0.382
+[epoch  6.0 g 0.375 k  448 s 0.0750] nnz   24 train 0.331 held-out 0.322 KL 0.285 | code    85.3 (KL term 73.8) | bound 0.403
+[epoch  6.0 g 0.375 k  448 s 0.1000] nnz   19 train 0.339 held-out 0.330 KL 0.237 | code    74.5 (KL term 53.8) | bound 0.407
+[epoch  6.0 g 0.375 k  448 s 0.1334] nnz   16 train 0.334 held-out 0.310 KL 0.244 | code    64.2 (KL term 38.0) | bound 0.396
+[epoch  6.0 g 0.375 k  448 s 0.1778] nnz    8 train 0.399 held-out 0.409 KL 0.377 | code    41.8 (KL term 24.5) | bound 0.452
+[epoch  6.0 g 0.375 k  448 s 0.2371] nnz    4 train 0.433 held-out 0.427 KL 0.305 | code    20.8 (KL term 7.7) | bound 0.471
+[epoch  6.0 g 0.375 k  448 s 0.3162] nnz    3 train 0.408 held-out 0.407 KL 0.238 | code    19.9 (KL term 6.9) | bound 0.446
+[epoch  6.0 g 0.375 k  448 s 0.4217] nnz    2 train 0.402 held-out 0.380 KL 0.128 | code    14.2 (KL term 4.5) | bound 0.435
+[epoch  6.0 g 0.375 k  448 s 0.5623] nnz    2 train 0.395 held-out 0.374 KL 0.179 | code    14.2 (KL term 4.5) | bound 0.428
+[epoch  6.0 g 0.375 k  448 s 0.7499] nnz    1 train 0.452 held-out 0.433 KL 0.126 | code    10.3 (KL term 0.9) | bound 0.480
+[epoch  6.0 g 0.375 k  448 s 1.0000] nnz    1 train 0.464 held-out 0.458 KL 0.213 | code    10.3 (KL term 0.9) | bound 0.493
+[epoch  6.0 g 0.375 k  448 s 1.3335] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.469
+[epoch  6.0 g 0.375 k  448 s 1.7783] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.375 k  448 s 2.3714] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.375 k  448 s 3.1623] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.250 k  448 s 0.0003] nnz   64 train 0.290 held-out 0.298 KL 0.359 | code   658.3 (KL term 32.4) | bound 0.490
+[epoch  6.0 g 0.250 k  448 s 0.0004] nnz   64 train 0.293 held-out 0.297 KL 0.360 | code   639.9 (KL term 32.4) | bound 0.490
+[epoch  6.0 g 0.250 k  448 s 0.0006] nnz   63 train 0.290 held-out 0.295 KL 0.360 | code   613.3 (KL term 32.4) | bound 0.482
+[epoch  6.0 g 0.250 k  448 s 0.0007] nnz   63 train 0.291 held-out 0.298 KL 0.360 | code   595.2 (KL term 32.4) | bound 0.481
+[epoch  6.0 g 0.250 k  448 s 0.0010] nnz   63 train 0.291 held-out 0.298 KL 0.358 | code   576.9 (KL term 32.3) | bound 0.478
+[epoch  6.0 g 0.250 k  448 s 0.0013] nnz   63 train 0.293 held-out 0.299 KL 0.361 | code   558.8 (KL term 32.4) | bound 0.477
+[epoch  6.0 g 0.250 k  448 s 0.0018] nnz   62 train 0.290 held-out 0.302 KL 0.359 | code   533.5 (KL term 32.4) | bound 0.469
+[epoch  6.0 g 0.250 k  448 s 0.0024] nnz   62 train 0.290 held-out 0.298 KL 0.360 | code   515.5 (KL term 32.3) | bound 0.466
+[epoch  6.0 g 0.250 k  448 s 0.0032] nnz   62 train 0.292 held-out 0.299 KL 0.361 | code   497.5 (KL term 32.3) | bound 0.465
+[epoch  6.0 g 0.250 k  448 s 0.0042] nnz   62 train 0.291 held-out 0.301 KL 0.363 | code   479.5 (KL term 32.4) | bound 0.461
+[epoch  6.0 g 0.250 k  448 s 0.0056] nnz   61 train 0.290 held-out 0.297 KL 0.364 | code   455.3 (KL term 32.2) | bound 0.455
+[epoch  6.0 g 0.250 k  448 s 0.0075] nnz   59 train 0.292 held-out 0.297 KL 0.362 | code   426.3 (KL term 32.4) | bound 0.451
+[epoch  6.0 g 0.250 k  448 s 0.0100] nnz   57 train 0.289 held-out 0.298 KL 0.360 | code   394.3 (KL term 91.6) | bound 0.442
+[epoch  6.0 g 0.250 k  448 s 0.0133] nnz   55 train 0.292 held-out 0.302 KL 0.365 | code   340.4 (KL term 90.3) | bound 0.434
+[epoch  6.0 g 0.250 k  448 s 0.0178] nnz   55 train 0.292 held-out 0.296 KL 0.358 | code   295.0 (KL term 89.0) | bound 0.424
+[epoch  6.0 g 0.250 k  448 s 0.0237] nnz   53 train 0.285 held-out 0.292 KL 0.358 | code   260.3 (KL term 53.2) | bound 0.409
+[epoch  6.0 g 0.250 k  448 s 0.0316] nnz   52 train 0.287 held-out 0.290 KL 0.355 | code   221.3 (KL term 50.5) | bound 0.401
+[epoch  6.0 g 0.250 k  448 s 0.0422] nnz   49 train 0.301 held-out 0.311 KL 0.370 | code   192.0 (KL term 67.3) | bound 0.408
+[epoch  6.0 g 0.250 k  448 s 0.0562] nnz   44 train 0.294 held-out 0.301 KL 0.369 | code   157.5 (KL term 67.8) | bound 0.390
+[epoch  6.0 g 0.250 k  448 s 0.0750] nnz   36 train 0.301 held-out 0.296 KL 0.335 | code   122.6 (KL term 53.5) | bound 0.385
+[epoch  6.0 g 0.250 k  448 s 0.1000] nnz   25 train 0.321 held-out 0.317 KL 0.290 | code    94.5 (KL term 53.1) | bound 0.396
+[epoch  6.0 g 0.250 k  448 s 0.1334] nnz   19 train 0.319 held-out 0.308 KL 0.309 | code    75.3 (KL term 55.2) | bound 0.386
+[epoch  6.0 g 0.250 k  448 s 0.1778] nnz   18 train 0.308 held-out 0.294 KL 0.309 | code    69.5 (KL term 46.6) | bound 0.372
+[epoch  6.0 g 0.250 k  448 s 0.2371] nnz    8 train 0.396 held-out 0.406 KL 0.358 | code    40.4 (KL term 44.1) | bound 0.447
+[epoch  6.0 g 0.250 k  448 s 0.3162] nnz    3 train 0.411 held-out 0.407 KL 0.250 | code    19.9 (KL term 6.9) | bound 0.449
+[epoch  6.0 g 0.250 k  448 s 0.4217] nnz    2 train 0.403 held-out 0.383 KL 0.139 | code    14.2 (KL term 4.5) | bound 0.435
+[epoch  6.0 g 0.250 k  448 s 0.5623] nnz    2 train 0.397 held-out 0.382 KL 0.189 | code    14.2 (KL term 4.5) | bound 0.429
+[epoch  6.0 g 0.250 k  448 s 0.7499] nnz    1 train 0.458 held-out 0.441 KL 0.157 | code    10.3 (KL term 0.9) | bound 0.486
+[epoch  6.0 g 0.250 k  448 s 1.0000] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     6.0 (KL term 0.0) | bound 0.469
+[epoch  6.0 g 0.250 k  448 s 1.3335] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.469
+[epoch  6.0 g 0.250 k  448 s 1.7783] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.9 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.250 k  448 s 2.3714] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0 g 0.250 k  448 s 3.1623] nnz    0 train 0.445 held-out 0.416 KL 0.000 | code     5.8 (KL term 0.0) | bound 0.468
+[epoch  6.0] 87 evaluations, 0 configurations skipped (code > 3000 nats)
+[done] 100 rows in 3698s -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/trajectory/loraxs_r2_n_8000_e6_fs64_s_1/whitened_v2.json
+Job finished at Wed Dec 16 13:53:24 UTC 2026
