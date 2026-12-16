@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 TR, OUT = sys.argv[1], sys.argv[2]
+BY_K = len(sys.argv) > 3 and sys.argv[3] == "k"  # x = directions used (as in the earlier figures)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 C = {"proj": "#84b9f3", "v2": "#6a4ce2", "fs": "#ec4647"}
 LAB = {"proj": "Fisher projection (√-scaled steps)", "v2": "Behavioural code",
@@ -26,10 +27,14 @@ RUNS = [("r2_n_4000", "LoRA-XS r = 2, n = 4,000"), ("r2_n_8000", "LoRA-XS r = 2,
 LAMB = {"r2_n_4000": 0.702, "r2_n_8000": 0.535, "r4_n_4000": 0.771, "r4_n_8000": 0.611}
 
 
-def v2_curve(path):
+def v2_curve(path, ks=None):
     p = json.load(open(path))
     rows = [r for r in p["rows"] if r["kind"] == "whitened"]
     best = min(rows, key=lambda r: r["bound"])
+    if ks is not None:  # best certificate using at most k non-zero directions, for each k
+        rr = [min([r for r in rows if r["code"]["nonzero"] <= k], key=lambda r: r["bound"]) for k in ks]
+        return (list(ks), [r["train_risk"] for r in rr], [r["heldout_risk"] for r in rr],
+                [r["bound"] for r in rr], best)
     rr = sorted([r for r in rows if r["gamma"] == best["gamma"]], key=lambda r: r["code"]["total"])
     return ([r["code"]["total"] for r in rr], [r["train_risk"] for r in rr],
             [r["heldout_risk"] for r in rr], [r["bound"] for r in rr], best)
@@ -42,12 +47,17 @@ summary = []
 for j, (key, title) in enumerate(RUNS):
     base = f"{TR}/loraxs_{key}_e6_s_1"
     pp = json.load(open(base + "/projection.json"))
-    pr = sorted([r for r in pp["rows"] if r["kind"] == "fisher_sqrt"], key=lambda r: r["codes"]["iso"])
-    curves = {"proj": ([r["codes"]["iso"] for r in pr], [r["train_risk"] for r in pr],
+    ks_all = pp["ks"]
+    if BY_K:
+        pr = [[r for r in pp["rows"] if r["kind"] == "fisher_sqrt" and r["k"] == k][0] for k in ks_all]
+    else:
+        pr = sorted([r for r in pp["rows"] if r["kind"] == "fisher_sqrt"], key=lambda r: r["codes"]["iso"])
+    curves = {"proj": ([r["k"] for r in pr] if BY_K else [r["codes"]["iso"] for r in pr], [r["train_risk"] for r in pr],
                        [r["heldout_risk"] for r in pr], [r["bounds"]["iso"] for r in pr],
                        min(pr, key=lambda r: r["bounds"]["iso"]))}
-    curves["v2"] = v2_curve(base + "/whitened_v2.json")
-    fs = [v2_curve(d + "/whitened_v2.json") for d in sorted(glob.glob(f"{TR}/loraxs_{key}_e6_fs*_s_1"))]
+    kk = ks_all if BY_K else None
+    curves["v2"] = v2_curve(base + "/whitened_v2.json", kk)
+    fs = [v2_curve(d + "/whitened_v2.json", kk) for d in sorted(glob.glob(f"{TR}/loraxs_{key}_e6_fs*_s_1"))]
     curves["fs"] = min(fs, key=lambda c: c[4]["bound"])
     full = [r for r in pp["rows"] if r["kind"] == "full"][0]
     summary.append((title, {m: (c[4]["bound"] if m != "proj" else c[4]["bounds"]["iso"]) for m, c in curves.items()}))
@@ -71,8 +81,13 @@ for j, (key, title) in enumerate(RUNS):
         else:
             ax.axhline(LAMB[key], color="#00b894", lw=1.6, ls=(0, (6, 2)), zorder=2)
             ax.axhline(full["heldout_risk"], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), zorder=2)
-        ax.set_xscale("log")
-        ax.set_xlim(8, 4000)
+        if BY_K:
+            ax.set_xscale("log", base=2)
+            ax.set_xticks(ks_all); ax.set_xticklabels([str(k) for k in ks_all], fontsize=8.5)
+            ax.minorticks_off()
+        else:
+            ax.set_xscale("log")
+            ax.set_xlim(8, 4000)
         ax.set_ylim(0, 1.02)
         ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
         for sp in ("top", "right"):
@@ -80,7 +95,7 @@ for j, (key, title) in enumerate(RUNS):
         if i == 0:
             ax.set_title(title, loc="left", fontsize=11, color=INK)
         else:
-            ax.set_xlabel("Code length (nats)")
+            ax.set_xlabel("k: directions used" if BY_K else "Code length (nats)")
 axes[0, 0].set_ylabel("Error of the certified adapter", color=INK)
 axes[1, 0].set_ylabel("Certified bound (kl⁻¹)", color=INK)
 h = [Line2D([], [], color=C[m], lw=2.2, marker="o", mec="white", label=LAB[m]) for m in C]
