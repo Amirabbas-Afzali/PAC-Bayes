@@ -1,0 +1,99 @@
+"""All coding methods at n = 4,000 / 8,000 against their code length.
+
+    python scripts/plots/plot_final_methods.py <trajectory dir> <out.png>
+
+Top: training (solid) and held-out (dashed) error of each certified adapter. Bottom: certified bound
+(solid) and held-out error (dashed). x: code length in nats. Each method's curve is its menu at the
+metric power (or projection) that gives its best certificate, one point per resolution / k.
+"""
+import glob
+import json
+import sys
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+TR, OUT = sys.argv[1], sys.argv[2]
+INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
+C = {"proj": "#84b9f3", "v2": "#6a4ce2", "fs": "#ec4647"}
+LAB = {"proj": "Fisher projection (√-scaled steps)", "v2": "Behavioural code",
+       "fs": "Behavioural code + Fisher-subspace training"}
+RUNS = [("r2_n_4000", "LoRA-XS r = 2, n = 4,000"), ("r2_n_8000", "LoRA-XS r = 2, n = 8,000"),
+        ("r4_n_4000", "LoRA-XS r = 4, n = 4,000"), ("r4_n_8000", "LoRA-XS r = 4, n = 8,000")]
+LAMB = {"r2_n_4000": 0.702, "r2_n_8000": 0.535, "r4_n_4000": 0.771, "r4_n_8000": 0.611}
+
+
+def v2_curve(path):
+    p = json.load(open(path))
+    rows = [r for r in p["rows"] if r["kind"] == "whitened"]
+    best = min(rows, key=lambda r: r["bound"])
+    rr = sorted([r for r in rows if r["gamma"] == best["gamma"]], key=lambda r: r["code"]["total"])
+    return ([r["code"]["total"] for r in rr], [r["train_risk"] for r in rr],
+            [r["heldout_risk"] for r in rr], [r["bound"] for r in rr], best)
+
+
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
+                     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
+fig, axes = plt.subplots(2, 4, figsize=(17, 8.2), sharey="row")
+summary = []
+for j, (key, title) in enumerate(RUNS):
+    base = f"{TR}/loraxs_{key}_e6_s_1"
+    pp = json.load(open(base + "/projection.json"))
+    pr = sorted([r for r in pp["rows"] if r["kind"] == "fisher_sqrt"], key=lambda r: r["codes"]["iso"])
+    curves = {"proj": ([r["codes"]["iso"] for r in pr], [r["train_risk"] for r in pr],
+                       [r["heldout_risk"] for r in pr], [r["bounds"]["iso"] for r in pr],
+                       min(pr, key=lambda r: r["bounds"]["iso"]))}
+    curves["v2"] = v2_curve(base + "/whitened_v2.json")
+    fs = [v2_curve(d + "/whitened_v2.json") for d in sorted(glob.glob(f"{TR}/loraxs_{key}_e6_fs*_s_1"))]
+    curves["fs"] = min(fs, key=lambda c: c[4]["bound"])
+    full = [r for r in pp["rows"] if r["kind"] == "full"][0]
+    summary.append((title, {m: (c[4]["bound"] if m != "proj" else c[4]["bounds"]["iso"]) for m, c in curves.items()}))
+    for i in (0, 1):
+        ax = axes[i, j]
+        if i == 1:
+            ax.axhspan(0.5, 1.02, color=SHADE, zorder=0)
+        for m, col in C.items():
+            x, tr, ho, bd, _ = curves[m]
+            ax.plot(x, tr if i == 0 else bd, color=col, lw=2.2, marker="o", ms=4.5, mec="white", mew=1,
+                    zorder=4)
+            ax.plot(x, ho, color=col, lw=1.5, ls=(0, (4, 2)), marker="o", ms=3.5, mfc="white", mec=col,
+                    mew=1.1, zorder=4)
+            if i == 1:
+                b = min(bd)
+                k = bd.index(b)
+                ax.scatter([x[k]], [b], s=150, facecolor="none", edgecolor=col, lw=1.8, zorder=5)
+        if i == 0:
+            ax.axhline(pp["pi_ref"]["train_risk"], color=INK, lw=1.2, ls=(0, (5, 3)), zorder=2)
+            ax.axhline(full["train_risk"], color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
+        else:
+            ax.axhline(LAMB[key], color="#00b894", lw=1.6, ls=(0, (6, 2)), zorder=2)
+            ax.axhline(full["heldout_risk"], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), zorder=2)
+        ax.set_xscale("log")
+        ax.set_xlim(8, 4000)
+        ax.set_ylim(0, 1.02)
+        ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        if i == 0:
+            ax.set_title(title, loc="left", fontsize=11, color=INK)
+        else:
+            ax.set_xlabel("Code length (nats)")
+axes[0, 0].set_ylabel("Error of the certified adapter", color=INK)
+axes[1, 0].set_ylabel("Certified bound (kl⁻¹)", color=INK)
+h = [Line2D([], [], color=C[m], lw=2.2, marker="o", mec="white", label=LAB[m]) for m in C]
+h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (top row)"),
+      Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter (top row)"),
+      Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"),
+      Line2D([], [], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), label="Unprojected adapter, held-out error"),
+      Line2D([], [], color=INK2, lw=2.2, marker="o", mec="white", label="Training error (top) / bound (bottom)"),
+      Line2D([], [], color=INK2, lw=1.5, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2, label="Held-out error"),
+      Line2D([], [], color=INK2, lw=0, marker="o", ms=11, mfc="none", mec=INK2, label="Best certificate")]
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=4, frameon=False, fontsize=9.8,
+           labelcolor=INK)
+fig.tight_layout(rect=(0, 0, 1, 0.9))
+fig.savefig(OUT, dpi=160, facecolor="white")
+for t, s in summary:
+    print(t, {k: round(v, 3) for k, v in s.items()})
