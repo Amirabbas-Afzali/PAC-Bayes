@@ -1,0 +1,23 @@
+Job 9488819 (pb-preserve) started on nid010250 at Wed Dec 16 16:47:24 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+path loraxs_r4_n_4000_e6_s_1
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Tue Dec 15 13:12:40 2026).
+[data] fresh unlabelled prompts: 2000 (of 22984 available)
+[data] S 4000 | held-out 2000 | calibration 256
+[deployed w] train 0.1623 held-out 0.1755
+[tau None] g 0.375 s 0.0237 nnz 140 | train 0.2412 held-out 0.2445 (vs deployed +0.0690) | B 0.4648 | disagreement 0.1440 -> D 0.1662 (m 2000) | R(w) <= B + D = 0.6310 (deployed held-out 0.1755)
+[tau 0.01] g 0.25 s 0.0100 nnz 605 | train 0.1670 held-out 0.1830 (vs deployed +0.0075) | B 0.6242 | disagreement 0.0250 -> D 0.0357 (m 2000) | R(w) <= B + D = 0.6598 (deployed held-out 0.1755)
+[tau 0.02] g 0.25 s 0.0133 nnz 485 | train 0.1730 held-out 0.1845 (vs deployed +0.0090) | B 0.5824 | disagreement 0.0340 -> D 0.0462 (m 2000) | R(w) <= B + D = 0.6286 (deployed held-out 0.1755)
+[tau 0.05] g 0.25 s 0.0237 nnz 285 | train 0.1918 held-out 0.1920 (vs deployed +0.0165) | B 0.5037 | disagreement 0.0805 -> D 0.0981 (m 2000) | R(w) <= B + D = 0.6017 (deployed held-out 0.1755)
+[done] -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/trajectory/loraxs_r4_n_4000_e6_s_1/preserve.json
+Job finished at Wed Dec 16 16:51:04 UTC 2026
