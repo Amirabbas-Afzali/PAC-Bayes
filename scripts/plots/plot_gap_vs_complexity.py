@@ -25,8 +25,7 @@ TR, OUT = sys.argv[1], sys.argv[2]
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 PATHS = [("loraxs_r4_n_500_e30", "LoRA-XS r = 4, n = 500", "#257de0"),
          ("loraxs_r4_n_1000_e30", "LoRA-XS r = 4, n = 1,000", "#f47230"),
-         ("loraxs_r2_n_1000_e30", "LoRA-XS r = 2, n = 1,000", "#00b894"),
-         ("tinylora_u4_svdr4_tied_n_500_e30", "LoRA-GT u = 4, n = 500", "#6a4ce2")]
+         ("loraxs_r2_n_1000_e30", "LoRA-XS r = 2, n = 1,000", "#00b894")]
 MEASURES = [("kl", "True KL(π_ref ‖ π_w) (nats)"),
             ("brotli", "Description length, Brotli (nats)")]
 
