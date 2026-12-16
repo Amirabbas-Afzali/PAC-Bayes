@@ -5,7 +5,7 @@
 # Copied: logs/*.out, and under experiments/ every results JSON, the CSV summaries, fisher.npz, the
 # trajectories' w.npz and
 # the certificate files (hypothesis_combined.bin.br, a few bytes each: the quantised adapter itself).
-# Not copied: full adapters, tokenizers (all inside lora_adapter* or
+# Not copied: files over 90 MB (GitHub's limit is 100 MB), full adapters, tokenizers (all inside lora_adapter* or
 # quantized_adapter_* folders), so the repo stays small. experiments/ itself stays ignored.
 
 set -euo pipefail
@@ -19,12 +19,14 @@ find experiments -type f \( \
         \( \( -name '*.json' -o -name '*.csv' -o -name 'fisher.npz' -o -name 'w.npz' \) \
            -not -path '*/lora_adapter*' -not -path '*/quantized_adapter_*' -not -path '*/base_lora/*' \) \
         -o -path '*/quantized_adapter_*bit/hypothesis_combined.bin.br' \) \
-    -print0 2>/dev/null |
+    -size -90M -print0 2>/dev/null |
 while IFS= read -r -d '' f; do
     mkdir -p "$DEST/$(dirname "$f")"
     cp -u "$f" "$DEST/$f"
 done
 
+# GitHub refuses files over 100 MB (e.g. the r = 8 Fisher, 7,168 x 7,168): never stage them.
+find "$DEST" -type f -size +90M -print -delete | sed 's/^/skipped (over 90 MB): /'
 echo "results/isambard: $(find "$DEST" -type f | wc -l) files, $(du -sh "$DEST" | cut -f1)"
 git add -f "$DEST"
 if git diff --cached --quiet -- "$DEST"; then
