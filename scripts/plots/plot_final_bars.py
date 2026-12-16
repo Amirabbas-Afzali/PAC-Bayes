@@ -24,9 +24,21 @@ LAMB_XS = {"r2_n_4000": 0.702, "r2_n_8000": 0.535, "r4_n_4000": 0.771, "r4_n_800
 LAMB_GT = {"4000": 0.434, "8000": 0.378}  # Lamb's best LoRA-GT certificate (Catoni) at that n
 METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
            ("v2", "Behavioural code (full search)", "#6a4ce2"),
-           ("est", "Behavioural code (estimated pick)", "#eb6834"),
-           ("tau", "Behavioural code (estimated pick, τ = 0.05)", "#f2a541")]
-TAU = 0.05
+           ("tau05", "Behavioural code (estimated pick, τ = 0.05)", "#f7c873"),
+           ("tau10", "Behavioural code (estimated pick, τ = 0.10)", "#f29a3d"),
+           ("est", "Behavioural code (estimated pick, no cap)", "#e2552a")]
+
+
+def tau_pick(base, tau):
+    """Estimated pick under a training-error cap tau (select.json predictions), with its exact training
+    and held-out error and code (whitened_v2.json, same menu), bound at the full delta."""
+    sel = json.load(open(base + "/select.json"))
+    v2 = json.load(open(base + "/whitened_v2.json"))
+    exact = {(r["gamma"], round(r["s"], 10)): r for r in v2["rows"] if r["kind"] == "whitened"}
+    ok = [r for r in sel["rows"] if r["pred_train"] - sel["train_risk_at_w_linearisation"] <= tau + 1e-12
+          and (r["gamma"], round(r["s"], 10)) in exact]
+    e = exact[(lambda r: (r["gamma"], round(r["s"], 10)))(min(ok, key=lambda r: r["pred_bound"]))]
+    return occam_bound(e["train_risk"], v2["n"], e["code"]["total"], 0.05), e["heldout_risk"]
 
 
 def best_v2(path):
@@ -46,15 +58,17 @@ for key, _ in RUNS:
     c = json.load(open(base + "/select.json"))["certificate"]
     vals[key]["est"] = (c["bound"], c["heldout_risk"])
     pv = json.load(open(base + "/preserve.json"))
-    t = [r for r in pv["results"] if r["tau"] == TAU][0]  # bound at the full delta (one statement)
-    vals[key]["tau"] = (occam_bound(t["train_risk"], pv["n"], t["code"], 0.05), t["heldout_risk"])
+    t = [r for r in pv["results"] if r["tau"] == 0.05][0]  # re-evaluated pick (step 15)
+    vals[key]["tau05"] = (occam_bound(t["train_risk"], pv["n"], t["code"], 0.05), t["heldout_risk"])
+    assert abs(tau_pick(base, 0.05)[0] - vals[key]["tau05"][0]) < 2e-3, key  # offline pick agrees
+    vals[key]["tau10"] = tau_pick(base, 0.10)
     vals[key]["deployed"] = pv["deployed"]["heldout_risk"]
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
 fig, ax = plt.subplots(figsize=(12, 5.6))
 ax.axhspan(0.5, 0.85, color=SHADE, zorder=0)
-w = 0.16
+w = 0.15
 for g, (key, lab) in enumerate(RUNS):
     for m, (mk, _, col) in enumerate(METHODS):
         x = g + (m - (len(METHODS) - 1) / 2) * w
