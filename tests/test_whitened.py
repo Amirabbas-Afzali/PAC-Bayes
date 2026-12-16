@@ -166,7 +166,12 @@ def test_fisher_subspace_training_callback(traj):
     model = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
     units = adapter_units(model, False)
     u = dim(units)
-    B, _ = np.linalg.qr(np.random.default_rng(0).standard_normal((u, 3)))
+    # as in main(): the top eigenvectors, taken from eigh's output in reverse order (a view with
+    # negative strides, which torch.tensor cannot take without a copy)
+    G = np.random.default_rng(0).standard_normal((u, u))
+    _, V = np.linalg.eigh(G @ G.T)
+    B = V[:, ::-1][:, :3]
+    assert B.strides[1] < 0
     cb = tt.ProjectW(B, False)
     set_w(units, torch.tensor(np.random.default_rng(1).standard_normal(u) * 0.01))
     cb.on_train_begin(None, None, None, model=model)

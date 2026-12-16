@@ -100,7 +100,7 @@ class ProjectW(TrainerCallback):
     after every optimiser step. B is fixed before training (top-k Fisher eigenvectors from X_cal)."""
 
     def __init__(self, B: np.ndarray, weight_tying: bool):
-        self.B = torch.tensor(B, dtype=torch.float64)
+        self.B = torch.tensor(np.ascontiguousarray(B), dtype=torch.float64)
         self.weight_tying = weight_tying
 
     def _project(self, model):
