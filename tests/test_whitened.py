@@ -181,3 +181,63 @@ def test_fisher_subspace_training_callback(traj):
     cb.on_step_end(None, None, None, model=model)
     w = get_w(units).numpy()
     assert np.allclose(B @ (B.T @ w), w, atol=1e-6) and np.abs(w).max() > 0
+
+
+def test_select_certify_matches_full_menu(tmp_path, tok, monkeypatch, traj):
+    """Predicted selection: valid certificate, same menu (K) as white_certify --v2, and with every
+    entry evaluated exactly it finds the same best bound as the full search."""
+    import copy
+    import json
+
+    import torch
+    from conftest import build
+    from datasets import Dataset
+    from test_trajectory import test_trajectory_end_to_end
+
+    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
+    out = next((tmp_path / "exp").rglob("loraxs_r2_n_20_e4_s_1"))
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+
+    for m in ("project_certify", "white_certify", "select_certify"):
+        sys.modules.pop(m, None)
+    import project_certify as pc
+    import select_certify as sc
+    import white_certify as wc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    grid = ["--gammas", "0.5,0.25", "--s_grid", "0.001,0.01,0.1"]
+    monkeypatch.setattr(sys, "argv", ["white_certify.py", "--traj_dir", str(out), "--epochs", "final",
+                                      "--v2", "--max_heldout", "30", *grid])
+    wc.main()
+    full = json.loads((out / "whitened_v2.json").read_text())
+    full_rows = [r for r in full["rows"] if r["kind"] == "whitened"]
+
+    for top in (1, 6):
+        monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out),
+                                          "--max_heldout", "30", "--exact_top", str(top), *grid])
+        sc.main()
+        p = json.loads((out / "select.json").read_text())
+        assert p["menu_size"] == full["menu_size"] == 6
+        assert len(p["rows"]) == 6 and len(p["chosen"]) == top
+        assert (out / "grads_S.npz").exists()
+        c = p["certificate"]
+        assert 0 <= c["train_risk"] <= c["bound"] <= 1
+        assert c["code"]["total"] >= math.log(6)
+        # same codes as the full search, entry by entry
+        for r in p["rows"]:
+            f = [x for x in full_rows if x["gamma"] == r["gamma"] and x["s"] == r["s"]][0]
+            assert r["code"]["total"] == pytest.approx(f["code"]["total"])
+        if top == 6:  # every entry exact: the full search's best
+            assert c["bound"] == pytest.approx(min(r["bound"] for r in full_rows), abs=1e-9)
