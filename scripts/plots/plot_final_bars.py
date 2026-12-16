@@ -25,8 +25,7 @@ LAMB_GT = {"4000": 0.434, "8000": 0.378}  # Lamb's best LoRA-GT certificate (Cat
 METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
            ("v2", "Behavioural code (full search)", "#6a4ce2"),
            ("tau05", "Behavioural code (estimated pick, τ = 0.05)", "#f7c873"),
-           ("tau10", "Behavioural code (estimated pick, τ = 0.10)", "#f29a3d"),
-           ("est", "Behavioural code (estimated pick, no cap)", "#e2552a")]
+           ("tau10", "Behavioural code (estimated pick, τ = 0.10)", "#f29a3d")]
 
 
 def tau_pick(base, tau):
@@ -68,7 +67,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edge
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
 fig, ax = plt.subplots(figsize=(12, 5.6))
 ax.axhspan(0.5, 0.85, color=SHADE, zorder=0)
-w = 0.15
+w = 0.16
 for g, (key, lab) in enumerate(RUNS):
     for m, (mk, _, col) in enumerate(METHODS):
         x = g + (m - (len(METHODS) - 1) / 2) * w
