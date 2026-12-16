@@ -20,7 +20,6 @@ RUNS = [("r2_n_4000", "r = 2\nn = 4,000"), ("r2_n_8000", "r = 2\nn = 8,000"),
 LAMB_XS = {"r2_n_4000": 0.702, "r2_n_8000": 0.535, "r4_n_4000": 0.771, "r4_n_8000": 0.611}
 LAMB_GT = {"4000": 0.434, "8000": 0.378}  # Lamb's best LoRA-GT certificate (Catoni) at that n
 METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
-           ("lamb_gt", "Lamb et al., best LoRA-GT", "#8f8f8f"),
            ("proj", "Fisher projection", "#84b9f3"),
            ("v2", "Behavioural code", "#6a4ce2")]
 
@@ -62,7 +61,7 @@ for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
 h = [Patch(color=c, label=l) for _, l, c in METHODS]
 h.append(Line2D([], [], color=INK, lw=2.2, label="Held-out error of the certified adapter"))
-ax.legend(handles=h, loc="upper left", bbox_to_anchor=(0, 1.16), ncol=3, frameon=False, fontsize=9.5,
+ax.legend(handles=h, loc="upper left", bbox_to_anchor=(0, 1.11), ncol=4, frameon=False, fontsize=9.5,
           labelcolor=INK)
 fig.tight_layout()
 fig.savefig(OUT, dpi=160, facecolor="white")
