@@ -39,7 +39,7 @@ from preference.coords import adapter_units, get_w, set_w
 from preference.diagnostics import log_odds_of
 from preference.fisher import mean_bernoulli_kl
 from preference.single_scale import certificates, quantise
-from preference.subsample import heldout_indices, subsample_indices
+from preference.subsample import heldout_indices, reserve_split, subsample_indices
 from training import max_token_length, train_model
 from utils.data import MAX_MODEL_LEN, load_splits
 from utils.inference import merge_and_save, zero_one_losses
@@ -72,6 +72,11 @@ def parse_args():
     p.add_argument("--fisher_subspace", type=int, default=0,
                    help="Train inside the top-k eigenvectors of the calibration Fisher: after every "
                         "optimiser step, w <- V_k V_k^T w (projected gradient descent). 0 = off.")
+    p.add_argument("--reserve", type=int, default=0,
+                   help="Hold back this many pool examples at the tail of the subsample permutation "
+                        "(preference.subsample.reserve_split): half labelled held-out for reporting, "
+                        "half unlabelled prompts for the disagreement bound. 0 = off.")
+    p.add_argument("--group", default="trajectory", help="Output folder under the model folder.")
     p.add_argument("--output_root", default="./experiments")
     return p.parse_args()
 
@@ -137,7 +142,7 @@ def main():
     tag = (f"loraxs_r{args.rank}" if args.adapter_type == "lora_xs"
            else f"tinylora_u{args.rank}_svdr{args.svd_rank}{'_tied' if args.weight_tying else ''}")
     out_dir = os.path.join(args.output_root, args.dataset_name.split("/")[-1],
-                           args.base_model.split("/")[-1], "trajectory",
+                           args.base_model.split("/")[-1], args.group,
                            f"{tag}_n_{args.n_train}_e{args.train_epochs}"
                            f"{f'_fs{args.fisher_subspace}' if args.fisher_subspace else ''}_s_{args.seed}")
     os.makedirs(out_dir, exist_ok=True)
@@ -145,7 +150,12 @@ def main():
     # data: S, the held-out rest of the pool, the test split, the calibration prompts
     pool, test = load_splits(args.dataset_name)
     s_idx = subsample_indices(len(pool), args.n_train, args.subsample_seed)
-    h_idx = heldout_indices(len(pool), args.n_train, args.subsample_seed)
+    if args.reserve:
+        if args.n_train > len(pool) - args.reserve:
+            raise SystemExit(f"n_train {args.n_train} > pool {len(pool)} - reserve {args.reserve}")
+        h_idx = reserve_split(len(pool), args.reserve, args.subsample_seed)[0]
+    else:
+        h_idx = heldout_indices(len(pool), args.n_train, args.subsample_seed)
     if args.max_heldout and args.max_heldout < len(h_idx):
         rng = np.random.default_rng(12345)
         h_idx = sorted(rng.choice(h_idx, size=args.max_heldout, replace=False).tolist())

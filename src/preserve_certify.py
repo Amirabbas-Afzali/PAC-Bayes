@@ -73,9 +73,12 @@ def main():
 
     # fresh unlabelled prompts: pool examples outside S and outside the reporting held-out set
     pool, _ = pc.load_splits(cfg["dataset_name"])
-    out_s = pc.heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    report = set(pc.reporting_heldout(cfg, len(pool), args.max_heldout))
-    cand = [i for i in out_s if i not in report]
+    if cfg.get("reserve"):  # n-sweep: the reserve's second half, shared by every n
+        cand = pc.reserve_split(len(pool), cfg["reserve"], cfg["subsample_seed"])[1]
+    else:
+        out_s = pc.heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
+        report = set(pc.reporting_heldout(cfg, len(pool), args.max_heldout))
+        cand = [i for i in out_s if i not in report]
     m = min(args.m, len(cand))
     rng = np.random.default_rng(args.fresh_seed)
     fresh = rng.permutation(cand)[:m].tolist()   # random order: prefixes are random subsets too

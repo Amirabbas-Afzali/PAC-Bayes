@@ -39,3 +39,25 @@ def test_heldout_is_the_exact_complement():
     h = heldout_indices(1000, 300, 4)
     assert len(h) == 700 and not (s & set(h)) and s | set(h) == set(range(1000))
     assert h == sorted(h)
+
+
+def test_reserve_is_disjoint_from_every_s_and_split_in_two():
+    from preference.subsample import reserve_split, subsample_indices
+
+    pool, reserve, seed = 1000, 100, 3
+    rep, fresh = reserve_split(pool, reserve, seed)
+    assert len(rep) == 50 and len(fresh) == 50 and not set(rep) & set(fresh)
+    for n in (10, 300, pool - reserve):
+        s = set(subsample_indices(pool, n, seed))
+        assert not s & set(rep) and not s & set(fresh)
+    assert reserve_split(pool, reserve, seed) == (rep, fresh)  # fixed
+    assert reserve_split(pool, reserve, seed + 1) != (rep, fresh)  # depends on the seed
+
+
+def test_reporting_heldout_uses_the_reserve():
+    import project_certify as pc
+    from preference.subsample import reserve_split
+
+    cfg = {"n_train": 200, "subsample_seed": 1, "reserve": 100}
+    assert pc.reporting_heldout(cfg, 1000, None) == reserve_split(1000, 100, 1)[0]
+    assert len(pc.reporting_heldout(cfg, 1000, 20)) == 20

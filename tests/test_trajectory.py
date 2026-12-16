@@ -33,6 +33,19 @@ def traj(monkeypatch):
 
 
 def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
+    run_trajectory(tmp_path, tok, monkeypatch, traj)
+
+
+def test_trajectory_with_reserve(tmp_path, tok, monkeypatch, traj):
+    """n-sweep mode: held-out = the reserve's labelled half, output under --group."""
+    from preference.subsample import reserve_split
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj,
+                          extra=["--reserve", "20", "--group", "sweep"], group="sweep")
+    assert seen["n_heldout"] == len(reserve_split(60, 20, 0)[0]) == 10
+
+
+def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory"):
     from preference.coords import adapter_units, dim, set_w
 
     aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
@@ -98,12 +111,13 @@ def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
     monkeypatch.setattr(sys, "argv", [
         "train_trajectory.py", "--base_model", "tiny", "--dataset_name", aegis,
         "--adapter_type", "lora_xs", "--rank", "2", "--n_train", "20", "--train_epochs", "4",
-        "--bits", "3,8", "--fisher_dir", str(fdir), "--output_root", str(tmp_path / "exp")])
+        "--bits", "3,8", "--fisher_dir", str(fdir), "--output_root", str(tmp_path / "exp"), *extra])
     traj.main()
 
-    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny" / "trajectory" / "loraxs_r2_n_20_e4_s_1"
+    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny" / group / "loraxs_r2_n_20_e4_s_1"
     res = json.loads((out / "trajectory.json").read_text())
     rows = res["rows"]
+    seen["n_heldout"] = rows[0]["n_heldout"]
     assert seen["train_n"] == 20
     assert len(rows) == 6 * 2 and seen["calls"] == 12  # pi_ref, initial, 4 epochs x 2 bit widths
     assert [r["epoch"] for r in rows if r["bits"] == 8] == [-1.0, 0.0, 1.0, 2.0, 3.0, 4.0]
@@ -120,11 +134,12 @@ def test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj):
     # 8 bits, small steps, the model's own Fisher on the same prompts: Lemma 1, KL ~ 1/2 w^T F w
     assert 0.7 < r8[0]["kl_true"] / r8[0]["half_wFw"] < 1.4
     for r in rows:
-        assert r["n"] == 20 and r["n_heldout"] == 40 and r["n_test"] == 10
+        assert r["n"] == 20 and r["n_heldout"] == (10 if extra else 40) and r["n_test"] == 10
         for v in r["codes"].values():
             assert r["train_risk"] <= v["bound"] <= 1
     w = np.load(out / "w.npz")["w"]
     assert w.shape == (6, u) and not w[0].any()
+    return seen
 
 
 def test_recertify_reproduces_and_updates(tmp_path, tok, monkeypatch, traj):

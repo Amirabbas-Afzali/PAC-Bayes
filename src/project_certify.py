@@ -34,7 +34,7 @@ from preference.fisher import mean_bernoulli_kl
 from preference.projection import (KINDS, certify, code_lengths, default_ks, fisher_eig, frame,
                                    menu, project_quantise)
 from preference.single_scale import certificates, quantise
-from preference.subsample import heldout_indices, subsample_indices
+from preference.subsample import heldout_indices, reserve_split, subsample_indices
 from utils.data import MAX_MODEL_LEN, load_splits
 from utils.models import load_tokenizer
 from utils.prompts import judge_prompts
@@ -87,8 +87,14 @@ def by_length(prompts):
 
 
 def reporting_heldout(cfg: dict, pool_size: int, max_heldout: int | None) -> list[int]:
-    """The labelled held-out pool examples used for reporting: a seeded random subset of the pool
-    examples not in S (not a prefix)."""
+    """The labelled held-out pool examples used for reporting: the reserve's first half when the
+    trajectory has a reserve (n-sweep), else a seeded random subset of the pool examples not in S."""
+    if cfg.get("reserve"):
+        h_idx = reserve_split(pool_size, cfg["reserve"], cfg["subsample_seed"])[0]
+        if max_heldout and max_heldout < len(h_idx):
+            h_idx = sorted(np.random.default_rng(54321).choice(h_idx, size=max_heldout,
+                                                               replace=False).tolist())
+        return h_idx
     h_idx = heldout_indices(pool_size, cfg["n_train"], cfg["subsample_seed"])
     if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
         rng = np.random.default_rng(12345)

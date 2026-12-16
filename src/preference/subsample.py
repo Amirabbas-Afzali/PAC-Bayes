@@ -28,3 +28,16 @@ def heldout_indices(pool_size: int, n: int, seed: int = 0) -> list[int]:
     the same distribution as S, of size pool_size - n, for checking a certificate."""
     chosen = set(subsample_indices(pool_size, n, seed))
     return [i for i in range(pool_size) if i not in chosen]
+
+
+def reserve_split(pool_size: int, reserve: int, seed: int = 0) -> tuple[list[int], list[int]]:
+    """A fixed reserve at the tail of the same seeded permutation that subsample_indices takes S from
+    (its first n). Returns (reporting, fresh): the first half is labelled held-out data for reporting,
+    the second half unlabelled prompts for the disagreement bound. Disjoint from S for every
+    n <= pool_size - reserve, and the same for every n, so an n-sweep shares them."""
+    if not 0 < reserve < pool_size:
+        raise ValueError(f"reserve must be in [1, {pool_size - 1}], got {reserve}")
+    perm = np.random.default_rng(seed).permutation(pool_size)
+    tail = perm[pool_size - reserve:]
+    half = reserve // 2
+    return sorted(tail[:half].tolist()), sorted(tail[half:].tolist())
