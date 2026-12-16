@@ -97,7 +97,7 @@ for ax, (m, xlab) in zip(axes, MEASURES):
             xs = np.linspace(x.min(), x.max(), 200)
             ax.plot(xs, monotone_smooth(x, y, xs), color=col, lw=2, zorder=4)
     ax.set_xlabel(xlab)
-    ax.set_title(f"Spearman {rho:.2f}  (√(·/n): {rho_n:.2f})", loc="left", fontsize=11, color=INK)
+    ax.set_title(f"Spearman (√(x/n)): {rho_n:.2f}", loc="left", fontsize=11, color=INK)
     ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax.margins(x=0.06)
     for sp in ("top", "right"):
