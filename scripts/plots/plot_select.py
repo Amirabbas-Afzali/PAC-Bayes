@@ -19,6 +19,22 @@ from matplotlib.lines import Line2D
 TR, OUT = sys.argv[1], sys.argv[2]
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 SEARCH, EST = "#6a4ce2", "#eb6834"
+
+
+def lowess(x, y, xs, frac=0.45):
+    """Local-linear fit with tricube weights over the nearest frac of the points (as in
+    plot_directions_used.py)."""
+    m = max(4, int(np.ceil(frac * len(x))))
+    out = []
+    for x0 in xs:
+        d = np.abs(x - x0)
+        h = np.sort(d)[m - 1] + 1e-12
+        w = np.clip(1 - (d / h) ** 3, 0, None) ** 3
+        A = np.stack([np.ones_like(x), x - x0], 1) * np.sqrt(w)[:, None]
+        out.append(np.linalg.lstsq(A, y * np.sqrt(w), rcond=None)[0][0])
+    return np.array(out)
+
+
 RUNS = [("r2_n_4000", "LoRA-XS r = 2, n = 4,000"), ("r2_n_8000", "LoRA-XS r = 2, n = 8,000"),
         ("r4_n_4000", "LoRA-XS r = 4, n = 4,000"), ("r4_n_8000", "LoRA-XS r = 4, n = 8,000")]
 
@@ -40,6 +56,10 @@ for j, (key, title) in enumerate(RUNS):
         ax.vlines(x, np.minimum(yp, ye), np.maximum(yp, ye), color=INK2, lw=0.8, alpha=0.5, zorder=2)
         ax.scatter(x, ye, s=22, color=SEARCH, lw=0, zorder=3)
         ax.scatter(x, yp, s=22, facecolor="white", edgecolor=EST, lw=1.2, zorder=4)
+        lx = np.log(x)
+        xs = np.exp(np.linspace(lx.min(), lx.max(), 200))
+        ax.plot(xs, lowess(lx, ye, np.log(xs)), color=SEARCH, lw=2.4, zorder=5)
+        ax.plot(xs, lowess(lx, yp, np.log(xs)), color=EST, lw=2.2, ls=(0, (4, 2)), zorder=5)
         if i == 1:
             best = min(e["bound"] for _, e in pairs)
             ax.axhline(best, color=SEARCH, lw=1.3, zorder=1)
@@ -56,8 +76,9 @@ for j, (key, title) in enumerate(RUNS):
             ax.spines[sp].set_visible(False)
 axes[0, 0].set_ylabel("Training error", color=INK)
 axes[1, 0].set_ylabel("Certified bound (kl⁻¹)", color=INK)
-h = [Line2D([], [], color=SEARCH, lw=0, marker="o", ms=6, label="Searched (exact)"),
-     Line2D([], [], color=EST, lw=0, marker="o", ms=6, mfc="white", mew=1.2, label="Estimated (one gradient pass)"),
+h = [Line2D([], [], color=SEARCH, lw=2.4, marker="o", ms=6, label="Searched (exact)"),
+     Line2D([], [], color=EST, lw=2.2, ls=(0, (4, 2)), marker="o", ms=6, mfc="white", mew=1.2,
+            label="Estimated (one gradient pass)"),
      Line2D([], [], color=SEARCH, lw=1.3, label="Best bound, full search"),
      Line2D([], [], color=EST, lw=1.5, ls=(0, (5, 3)), label="Bound of the estimate's pick")]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=4, frameon=False, fontsize=9.8,
