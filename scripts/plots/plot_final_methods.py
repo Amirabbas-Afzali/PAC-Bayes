@@ -21,7 +21,7 @@ TR, OUT = sys.argv[1], sys.argv[2]
 BY_K = len(sys.argv) > 3 and sys.argv[3] == "k"  # x = directions used (as in the earlier figures)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 EST = "#eb6834"  # behavioural code, estimated pick (select_certify.py)
-C = {"proj": "#84b9f3", "v2": "#6a4ce2"}  # post-hoc methods only
+C = {"v2": "#6a4ce2"}  # behavioural code only (projection dropped from the figure)
 if BY_K:
     C["est"] = EST
 LAB = {"proj": "Fisher projection (√-scaled steps)", "v2": "Behavioural code (full search)",
