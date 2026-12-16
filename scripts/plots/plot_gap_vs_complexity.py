@@ -28,9 +28,7 @@ PATHS = [("loraxs_r4_n_500_e30", "LoRA-XS r = 4, n = 500", "#257de0"),
          ("loraxs_r2_n_1000_e30", "LoRA-XS r = 2, n = 1,000", "#00b894"),
          ("tinylora_u4_svdr4_tied_n_500_e30", "LoRA-GT u = 4, n = 500", "#6a4ce2")]
 MEASURES = [("kl", "True KL(π_ref ‖ π_w) (nats)"),
-            ("iso", "Description length, Gaussian code (nats)"),
-            ("brotli", "Description length, Brotli (nats)"),
-            ("norm", "‖w‖")]
+            ("brotli", "Description length, Brotli (nats)")]
 
 
 def brotli_nats(q):
@@ -85,7 +83,7 @@ for key, lab, col in PATHS:
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
-fig, axes = plt.subplots(1, 4, figsize=(18, 4.9), sharey=True)
+fig, axes = plt.subplots(1, len(MEASURES), figsize=(4.5 * len(MEASURES) + 1, 4.9), sharey=True)
 gap_all = np.concatenate([v["gap"] for _, _, v in data])
 n_all = np.concatenate([v["n"] for _, _, v in data])
 for ax, (m, xlab) in zip(axes, MEASURES):
