@@ -1,0 +1,127 @@
+"""Whitened coding: geometry, exact code, and white_certify.py end to end on the tiny judge."""
+
+import math
+import sys
+
+import numpy as np
+import pytest
+from scipy.stats import norm
+
+from test_trajectory import traj  # noqa: F401  (fixture)
+from preference.whitened import (EPS_GRID, PI0_GRID, code_length, log_cell_mass, q_code,
+                                 white_quantise, whiten_frame)
+
+
+def spd(u, seed=0, decay=0.5):
+    rng = np.random.default_rng(seed)
+    Q, _ = np.linalg.qr(rng.standard_normal((u, u)))
+    return (Q * np.exp(-decay * np.arange(u))) @ Q.T
+
+
+def test_whitened_length_is_the_fisher_quadratic():
+    F = spd(12)
+    w = np.random.default_rng(1).standard_normal(12)
+    Vk, root = whiten_frame(F, 12)
+    q, y, _ = white_quantise(w, Vk, root, 1e-9)
+    assert 0.5 * np.sum(y ** 2) == pytest.approx(0.5 * w @ F @ w, rel=1e-9)
+    # fine resolution reproduces w; the quadratic of w_hat matches the kept whitened length
+    q, y, w_hat = white_quantise(w, Vk, root, 1e-6)
+    assert np.allclose(w_hat, w, atol=1e-3)
+    s = 0.05
+    q, y, w_hat = white_quantise(w, Vk, root, s)
+    assert 0.5 * w_hat @ F @ w_hat == pytest.approx(0.5 * np.sum((s * q) ** 2), rel=1e-9)
+
+
+def test_coarse_resolution_zeroes_weak_directions():
+    F = spd(20, decay=1.0)
+    w = np.random.default_rng(2).standard_normal(20)
+    Vk, root = whiten_frame(F, 20)
+    q, y, _ = white_quantise(w, Vk, root, 0.5)
+    assert (q[np.abs(y) < 0.25] == 0).all() and (q[np.abs(y) > 0.75] != 0).all()
+
+
+def test_cell_masses_are_exact_and_sum_to_one():
+    s, eps = 0.3, 2.0
+    q = np.arange(-60, 61)
+    m = np.exp(log_cell_mass(q, s, eps))
+    sd = 1 / math.sqrt(eps)
+    lo, hi = s * (q - 0.5), s * (q + 0.5)
+    ref = np.where(lo > 0, norm.sf(lo, scale=sd) - norm.sf(hi, scale=sd),
+                   norm.cdf(hi, scale=sd) - norm.cdf(lo, scale=sd))
+    assert np.allclose(m, ref, rtol=1e-8, atol=1e-300)
+    assert np.allclose(m, m[::-1], rtol=1e-12)  # symmetric about 0
+    assert m.sum() == pytest.approx(1.0, abs=1e-12)
+    # far tails stay finite (no log of 0)
+    assert np.isfinite(log_cell_mass(np.array([10 ** 6, -10 ** 6]), s, eps)).all()
+
+
+def test_spike_and_slab_prior_is_a_valid_code():
+    # sum over a 1-D coordinate of exp(-code) <= 1 at a fixed grid point: check via the mixture
+    s = 0.2
+    for eps in (EPS_GRID[0], 1.0, EPS_GRID[-1]):
+        lg = log_cell_mass(np.arange(-3000, 3001), s, eps)
+        for pi0 in PI0_GRID:
+            p = (1 - pi0) * np.exp(lg)
+            p[3000] += pi0
+            assert p.sum() <= 1 + 1e-9
+
+
+def test_code_prefers_sparse_and_coarse():
+    q_sparse = np.zeros(200, int); q_sparse[:5] = [3, -2, 1, 1, -1]
+    q_dense = np.random.default_rng(0).integers(-3, 4, 200)
+    assert q_code(q_sparse, 0.1)["nats"] < q_code(q_dense, 0.1)["nats"]
+    assert q_code(np.zeros(500, int), 0.1)["nats"] < 15  # pi_ref is nearly free
+    c = code_length(q_sparse, 0.1, 50, seed=1)
+    assert c["total"] == pytest.approx(c["nats"] + c["overhead"]) and c["overhead"] >= math.log(50)
+    assert c["nonzero"] == 5
+
+
+def test_white_certify_end_to_end(tmp_path, tok, monkeypatch, traj):
+    import copy
+    import json
+
+    import torch
+    from conftest import build
+    from datasets import Dataset
+    from test_trajectory import test_trajectory_end_to_end
+
+    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
+    out = next((tmp_path / "exp").rglob("loraxs_r2_n_20_e4_s_1"))
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+
+    for m in ("project_certify", "white_certify"):
+        sys.modules.pop(m, None)
+    import project_certify as pc
+    import white_certify as wc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(sys, "argv", ["white_certify.py", "--traj_dir", str(out), "--epochs", "final",
+                                      "--ks", "2,4,8", "--s_grid", "0.001,0.01,0.1",
+                                      "--max_heldout", "30"])
+    wc.main()
+
+    p = json.loads((out / "whitened.json").read_text())
+    ks = [k for k in (2, 4, 8) if k <= p["u"]]
+    assert p["menu_size"] == len(ks) * 3
+    rows = [r for r in p["rows"] if r["kind"] == "whitened"]
+    assert len(rows) == p["menu_size"] * len(p["epochs"])
+    for r in rows:
+        assert 0 <= r["train_risk"] <= r["bound"] <= 1
+        assert r["code"]["total"] >= math.log(p["menu_size"])
+        assert r["half_y2_kept"] == pytest.approx(r["half_wFw"], rel=1e-6, abs=1e-12)
+    # coarser resolution: never more non-zero coordinates at the same k
+    for k in ks:
+        nz = [r["code"]["nonzero"] for r in rows if r["k"] == k]
+        assert nz == sorted(nz, reverse=True)

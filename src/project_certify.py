@@ -86,6 +86,47 @@ def by_length(prompts):
     return [prompts[i] for i in order], inv
 
 
+def setup_evaluation(cfg: dict, u: int, max_heldout: int, n_kl: int, batch_size: int):
+    """The judge and an evaluate(w) -> (train error on S, held-out error, KL to pi_ref) function.
+
+    S is the trajectory's training subset; held-out is a seeded random subset of the trajectory's
+    held-out pool examples; KL is measured on n_kl calibration prompts.
+    """
+    # the same S as the trajectory; held-out: a seeded random subset of the trajectory's held-out set
+    pool, _ = load_splits(cfg["dataset_name"])
+    s_idx = subsample_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
+    h_idx = heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
+    if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
+        rng = np.random.default_rng(12345)
+        h_idx = sorted(rng.choice(h_idx, size=cfg["max_heldout"], replace=False).tolist())
+    if max_heldout and max_heldout < len(h_idx):  # a random subset, not a prefix
+        rng = np.random.default_rng(54321)
+        h_idx = sorted(rng.choice(h_idx, size=max_heldout, replace=False).tolist())
+    p_s, y_s = judge_prompts(pool.select(s_idx), cfg["base_model"], cfg["dataset_name"])
+    p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
+    cal = load_calibration(cfg["dataset_name"], n_kl, 0)
+    p_c, _ = judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
+    prompts = p_s + p_h
+    safe = np.array(list(y_s) + list(y_h), dtype=bool)
+    cut = len(p_s)
+    sorted_p, inv = by_length(prompts)
+    sorted_c, inv_c = by_length(p_c)
+    print(f"[data] S {len(p_s)} | held-out {len(p_h)} | calibration {len(p_c)}")
+
+    judge = Judge(cfg, batch_size)
+    if judge.u != u:
+        raise SystemExit(f"adapter has {judge.u} coordinates, the Fisher {u}")
+    l_ref = judge.log_odds(np.zeros(u), sorted_c)[inv_c]
+
+    def evaluate(w_hat):
+        l = judge.log_odds(w_hat, sorted_p)[inv]
+        loss = ((l <= 0) != safe).astype(np.float64)  # predict safe iff z_unsafe <= z_safe
+        l_c = judge.log_odds(w_hat, sorted_c)[inv_c]
+        return float(loss[:cut].mean()), float(loss[cut:].mean()), mean_bernoulli_kl(l_ref, l_c)
+
+    return evaluate, len(p_s), len(p_h)
+
+
 def main():
     args = parse_args()
     with open(os.path.join(args.traj_dir, "trajectory.json")) as f:
@@ -118,41 +159,11 @@ def main():
     print(f"[menu] u {u} | ks {ks} | kinds {kinds} | bits {bits_list} | random seeds {rseeds} "
           f"| K = {K} configurations (ln K = {math.log(K):.2f} nats)")
 
-    # the same S as the trajectory; held-out: a seeded random subset of the trajectory's held-out set
-    pool, _ = load_splits(cfg["dataset_name"])
-    s_idx = subsample_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    h_idx = heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
-        rng = np.random.default_rng(12345)
-        h_idx = sorted(rng.choice(h_idx, size=cfg["max_heldout"], replace=False).tolist())
-    if args.max_heldout and args.max_heldout < len(h_idx):  # a random subset, not a prefix
-        rng = np.random.default_rng(54321)
-        h_idx = sorted(rng.choice(h_idx, size=args.max_heldout, replace=False).tolist())
-    p_s, y_s = judge_prompts(pool.select(s_idx), cfg["base_model"], cfg["dataset_name"])
-    p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
-    cal = load_calibration(cfg["dataset_name"], args.n_kl, 0)
-    p_c, _ = judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
-    prompts = p_s + p_h
-    safe = np.array(list(y_s) + list(y_h), dtype=bool)
-    cut = len(p_s)
-    sorted_p, inv = by_length(prompts)
-    sorted_c, inv_c = by_length(p_c)
-    print(f"[data] S {len(p_s)} | held-out {len(p_h)} | calibration {len(p_c)}")
-
-    judge = Judge(cfg, args.batch_size)
-    if judge.u != u:
-        raise SystemExit(f"adapter has {judge.u} coordinates, the Fisher {u}")
-    l_ref = judge.log_odds(np.zeros(u), sorted_c)[inv_c]
-
-    def evaluate(w_hat):
-        l = judge.log_odds(w_hat, sorted_p)[inv]
-        loss = ((l <= 0) != safe).astype(np.float64)  # predict safe iff z_unsafe <= z_safe
-        l_c = judge.log_odds(w_hat, sorted_c)[inv_c]
-        return float(loss[:cut].mean()), float(loss[cut:].mean()), mean_bernoulli_kl(l_ref, l_c)
+    evaluate, n_s, n_h = setup_evaluation(cfg, u, args.max_heldout, args.n_kl, args.batch_size)
 
     out_path = os.path.join(args.traj_dir, "projection.json")
     result = {"config": vars(args), "traj_config": cfg, "u": u, "menu_size": K, "ks": ks,
-              "epochs": epochs, "n": len(p_s), "n_heldout": len(p_h), "rows": []}
+              "epochs": epochs, "n": n_s, "n_heldout": n_h, "rows": []}
     t0 = time.time()
     emp0, held0, _ = evaluate(np.zeros(u))
     result["pi_ref"] = {"train_risk": emp0, "heldout_risk": held0}
@@ -166,7 +177,7 @@ def main():
             q, c = quantise(w, bits)
             wq = c * q.astype(np.float64)
             emp, held, kl = evaluate(wq)
-            cert = certificates(q, c, bits, F, emp, len(p_s), args.delta, cfg["seed"])
+            cert = certificates(q, c, bits, F, emp, n_s, args.delta, cfg["seed"])
             row = {"epoch": ep, "kind": "full", "k": u, "bits": bits, "frame_seed": 0,
                    "train_risk": emp, "heldout_risk": held, "kl_true": kl,
                    "half_wFw": 0.5 * float(wq @ F @ wq), "norm2_kept": 1.0,
@@ -186,7 +197,7 @@ def main():
             q, c, s, w_hat = project_quantise(w, B, g, it["bits"])
             emp, held, kl = evaluate(w_hat)
             codes = code_lengths(q, s, B.T @ F @ B, it["bits"], K, cfg["seed"])
-            bounds = certify(emp, len(p_s), codes, args.delta)
+            bounds = certify(emp, n_s, codes, args.delta)
             row = {"epoch": ep, **it, "train_risk": emp, "heldout_risk": held, "kl_true": kl,
                    "half_wFw": 0.5 * float(w_hat @ F @ w_hat),
                    "norm2_kept": float(np.sum((B.T @ w) ** 2) / max(float(w @ w), 1e-300)),
