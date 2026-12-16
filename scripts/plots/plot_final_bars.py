@@ -21,7 +21,8 @@ LAMB_XS = {"r2_n_4000": 0.702, "r2_n_8000": 0.535, "r4_n_4000": 0.771, "r4_n_800
 LAMB_GT = {"4000": 0.434, "8000": 0.378}  # Lamb's best LoRA-GT certificate (Catoni) at that n
 METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
            ("proj", "Fisher projection", "#84b9f3"),
-           ("v2", "Behavioural code", "#6a4ce2")]
+           ("v2", "Behavioural code (full search)", "#6a4ce2"),
+           ("est", "Behavioural code (estimated pick)", "#eb6834")]
 
 
 def best_v2(path):
@@ -38,6 +39,8 @@ for key, _ in RUNS:
     vals[key] = {"lamb_xs": (LAMB_XS[key], None), "lamb_gt": (LAMB_GT[key.split("_n_")[1]], None),
                  "proj": (pb["bounds"]["iso"], pb["heldout_risk"]),
                  "v2": best_v2(base + "/whitened_v2.json")}
+    c = json.load(open(base + "/select.json"))["certificate"]
+    vals[key]["est"] = (c["bound"], c["heldout_risk"])
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
@@ -61,7 +64,7 @@ for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
 h = [Patch(color=c, label=l) for _, l, c in METHODS]
 h.append(Line2D([], [], color=INK, lw=2.2, label="Held-out error of the certified adapter"))
-ax.legend(handles=h, loc="upper left", bbox_to_anchor=(0, 1.11), ncol=4, frameon=False, fontsize=9.5,
+ax.legend(handles=h, loc="upper left", bbox_to_anchor=(0, 1.16), ncol=3, frameon=False, fontsize=9.5,
           labelcolor=INK)
 fig.tight_layout()
 fig.savefig(OUT, dpi=160, facecolor="white")

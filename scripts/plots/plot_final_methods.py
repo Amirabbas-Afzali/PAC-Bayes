@@ -7,6 +7,7 @@ Top: training (solid) and held-out (dashed) error of each certified adapter. Bot
 metric power (or projection) that gives its best certificate, one point per resolution / k.
 """
 import glob
+import os
 import json
 import sys
 
@@ -20,6 +21,7 @@ TR, OUT = sys.argv[1], sys.argv[2]
 BY_K = len(sys.argv) > 3 and sys.argv[3] == "k"  # x = directions used (as in the earlier figures)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 C = {"proj": "#84b9f3", "v2": "#6a4ce2"}  # post-hoc methods only
+EST = "#eb6834"  # behavioural code, estimated pick (select_certify.py)
 LAB = {"proj": "Fisher projection (√-scaled steps)", "v2": "Behavioural code",
        "fs": "Behavioural code + Fisher-subspace training"}
 RUNS = [("r2_n_4000", "LoRA-XS r = 2, n = 4,000"), ("r2_n_8000", "LoRA-XS r = 2, n = 8,000"),
@@ -74,6 +76,10 @@ for j, (key, title) in enumerate(RUNS):
             ax.axhline(full["train_risk"], color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
         else:
             ax.axhline(LAMB[key], color="#00b894", lw=1.6, ls=(0, (6, 2)), zorder=2)
+            sel = base + "/select.json"
+            if os.path.exists(sel):
+                ax.axhline(json.load(open(sel))["certificate"]["bound"], color=EST, lw=1.6,
+                           ls=(0, (6, 2)), zorder=3)
             ax.axhline(full["heldout_risk"], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), zorder=2)
         if BY_K:
             ax.set_xscale("log", base=2)
@@ -96,6 +102,7 @@ h = [Line2D([], [], color=C[m], lw=2.2, marker="o", mec="white", label=LAB[m]) f
 h += [Line2D([], [], color=INK, lw=1.2, ls=(0, (5, 3)), label="π_ref (top row)"),
       Line2D([], [], color=INK2, lw=1.2, ls=(0, (1, 2)), label="Unprojected adapter (top row)"),
       Line2D([], [], color="#00b894", lw=1.6, ls=(0, (6, 2)), label="Lamb et al. (their code)"),
+      Line2D([], [], color=EST, lw=1.6, ls=(0, (6, 2)), label="Behavioural code, estimated pick"),
       Line2D([], [], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), label="Unprojected adapter, held-out error"),
       Line2D([], [], color=INK2, lw=2.2, marker="o", mec="white", label="Training error (top) / bound (bottom)"),
       Line2D([], [], color=INK2, lw=1.5, ls=(0, (4, 2)), marker="o", mfc="white", mec=INK2, label="Held-out error")]
