@@ -33,13 +33,17 @@ PI0_GRID = (0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995)
 PHI_FLOOR = 1e-10  # relative to phi_1: below it a direction is treated as flat (y = 0)
 
 
-def whiten_frame(F: np.ndarray, k: int):
-    """(V_k, sqrt(phi_k)) for the top-k Fisher directions; flat directions get sqrt(phi) = 0."""
+def whiten_frame(F: np.ndarray, k: int, gamma: float = 0.5):
+    """(V_k, phi_k^gamma) for the top-k Fisher directions; flat directions get 0.
+
+    gamma = 1/2 is the local-KL metric (1/2 ||y||^2 = 1/2 w^T F w); smaller gamma gives weaker
+    directions finer steps relative to the local metric (gamma = 1/4: the projection's step shape).
+    """
     phi, V = np.linalg.eigh((F + F.T) / 2)
     phi, V = np.clip(phi[::-1], 0, None), V[:, ::-1]
     if not 1 <= k <= len(phi):
         raise ValueError(f"k must be in [1, {len(phi)}], got {k}")
-    root = np.sqrt(phi[:k])
+    root = phi[:k] ** gamma
     root[phi[:k] < PHI_FLOOR * max(phi[0], 1e-300)] = 0.0
     return V[:, :k].copy(), root
 
@@ -55,9 +59,10 @@ def white_quantise(w: np.ndarray, Vk: np.ndarray, root: np.ndarray, s: float):
     return q, y, Vk @ z_hat
 
 
-def log_cell_mass(q: np.ndarray, s: float, eps: float) -> np.ndarray:
-    """ln G_eps(q): exact log-mass of N(0, 1/eps) on each cell [s(q - 1/2), s(q + 1/2)]."""
-    se = math.sqrt(eps)
+def log_cell_mass(q: np.ndarray, s: float, eps) -> np.ndarray:
+    """ln G_eps(q): exact log-mass of N(0, 1/eps) on each cell [s(q - 1/2), s(q + 1/2)].
+    eps may be a scalar or one precision per coordinate."""
+    se = np.sqrt(eps)
     a, b = se * s * (q - 0.5), se * s * (q + 0.5)
     flip = a > 0  # use the upper tail for positive cells, for accuracy
     a2, b2 = np.where(flip, -b, a), np.where(flip, -a, b)
@@ -99,3 +104,52 @@ def code_length(q: np.ndarray, s: float, menu_size: int, seed: int) -> dict:
 
 
 S_GRID = tuple(float(x) for x in np.logspace(-2.5, -0.5, 9))  # resolution: KL per step ~ s^2/2
+
+# ---- v2: finer resolution grid, a family of metrics, and a rank-ordered prior ------------------
+S_GRID_FINE = tuple(float(x) for x in np.logspace(-3.5, 0.5, 33))
+GAMMAS = (0.5, 0.375, 0.25)
+BETA_GRID = (0.5, 1.0, 1.5, 2.0, 3.0)  # rank prior: Var(y_i) = i^(-beta) / eps, i = 1, 2, ...
+
+
+def q_code_v2(q: np.ndarray, s: float) -> dict:
+    """Exact code length of q under a uniform mixture of two prior families, both product priors
+    over coordinates (so each sums to 1):
+      spike-and-slab:  P(q_i) = pi0 [q_i = 0] + (1 - pi0) G_eps(q_i)        over EPS_GRID x PI0_GRID
+      rank-ordered:    P(q_i) = G_{eps i^beta}(q_i), i = rank of direction i  over EPS_GRID x BETA_GRID
+    The rank-ordered prior expects behavioural change to shrink down the Fisher spectrum, so zeros
+    in the tail are nearly free and no hard cut k is needed."""
+    q = np.asarray(q, np.int64)
+    nz = q != 0
+    ranks = np.arange(1, len(q) + 1, dtype=np.float64)
+    lens, best = [], None
+    for eps in EPS_GRID:
+        lg = log_cell_mass(q, s, eps)
+        for pi0 in PI0_GRID:
+            if pi0 == 0.0:
+                c = -float(lg.sum())
+            else:
+                c = -float((math.log1p(-pi0) + lg[nz]).sum()
+                           + np.logaddexp(math.log(pi0), math.log1p(-pi0) + lg[~nz]).sum())
+            lens.append(c)
+            if best is None or c < best[0]:
+                best = (c, "spike", eps, pi0)
+        for beta in BETA_GRID:
+            c = -float(log_cell_mass(q, s, eps * ranks ** beta).sum())
+            lens.append(c)
+            if c < best[0]:
+                best = (c, "rank", eps, beta)
+    lens = np.array(lens)
+    total = math.log(len(lens)) - float(logsumexp(-lens))
+    c, fam, eps, par = best
+    if fam == "rank":
+        kl_term = 0.5 * eps * float(np.sum(ranks ** par * (s * q) ** 2))
+    else:
+        kl_term = 0.5 * eps * float(np.sum((s * q) ** 2))
+    return {"nats": total, "grid": total - c, "family": fam, "eps": eps, "param": par,
+            "kl_term": kl_term, "rest": c - kl_term, "nonzero": int(nz.sum())}
+
+
+def code_length_v2(q: np.ndarray, s: float, menu_size: int, seed: int) -> dict:
+    qc = q_code_v2(q, s)
+    overhead = config_code_nats(menu_size, seed)
+    return {**qc, "overhead": overhead, "total": overhead + qc["nats"]}

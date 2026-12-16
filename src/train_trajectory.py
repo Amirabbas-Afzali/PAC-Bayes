@@ -69,6 +69,9 @@ def parse_args():
     p.add_argument("--n_kl", type=int, default=None, help="Calibration prompts for the KL.")
     p.add_argument("--delta", type=float, default=0.05)
     p.add_argument("--fisher_dir", required=True)
+    p.add_argument("--fisher_subspace", type=int, default=0,
+                   help="Train inside the top-k eigenvectors of the calibration Fisher: after every "
+                        "optimiser step, w <- V_k V_k^T w (projected gradient descent). 0 = off.")
     p.add_argument("--output_root", default="./experiments")
     return p.parse_args()
 
@@ -90,6 +93,26 @@ class RecordW(TrainerCallback):
 
     def on_epoch_end(self, args, state, control, model=None, **kw):
         self._record(model, float(round(state.epoch)))
+
+
+class ProjectW(TrainerCallback):
+    """Keeps the adapter in span(B) (orthonormal columns): w <- B B^T w at the start of training and
+    after every optimiser step. B is fixed before training (top-k Fisher eigenvectors from X_cal)."""
+
+    def __init__(self, B: np.ndarray, weight_tying: bool):
+        self.B = torch.tensor(B, dtype=torch.float64)
+        self.weight_tying = weight_tying
+
+    def _project(self, model):
+        units = adapter_units(model, self.weight_tying)
+        w = get_w(units).to(torch.float64)
+        set_w(units, self.B @ (self.B.T @ w))
+
+    def on_train_begin(self, args, state, control, model=None, **kw):
+        self._project(model)
+
+    def on_step_end(self, args, state, control, model=None, **kw):
+        self._project(model)
 
 
 def frame_matches(meta: dict, args) -> None:
@@ -115,7 +138,8 @@ def main():
            else f"tinylora_u{args.rank}_svdr{args.svd_rank}{'_tied' if args.weight_tying else ''}")
     out_dir = os.path.join(args.output_root, args.dataset_name.split("/")[-1],
                            args.base_model.split("/")[-1], "trajectory",
-                           f"{tag}_n_{args.n_train}_e{args.train_epochs}_s_{args.seed}")
+                           f"{tag}_n_{args.n_train}_e{args.train_epochs}"
+                           f"{f'_fs{args.fisher_subspace}' if args.fisher_subspace else ''}_s_{args.seed}")
     os.makedirs(out_dir, exist_ok=True)
 
     # data: S, the held-out rest of the pool, the test split, the calibration prompts
@@ -135,12 +159,18 @@ def main():
 
     # train, recording w after every epoch
     rec = RecordW(args.weight_tying)
+    callbacks = [rec]
+    if args.fisher_subspace:
+        phi, V = np.linalg.eigh((F + F.T) / 2)
+        B = V[:, ::-1][:, : args.fisher_subspace]
+        callbacks = [ProjectW(B, args.weight_tying), rec]  # project first, then record
+        print(f"[train] inside the top {args.fisher_subspace} Fisher directions of {len(F)}")
     t0 = time.time()
     model, _ = train_model(
         args.base_model, args.dataset_name, S.shuffle(seed=args.seed),
         os.path.join(out_dir, "train"), args.adapter_type, args.rank, args.svd_rank,
         args.weight_tying, args.train_epochs, args.learning_rate, 0.0, args.batch_size,
-        max_token_length(S, args.base_model, args.dataset_name), args.seed, callbacks=[rec])
+        max_token_length(S, args.base_model, args.dataset_name), args.seed, callbacks=callbacks)
     print(f"[train] {args.train_epochs} epochs in {time.time() - t0:.0f}s, "
           f"{len(rec.ws)} recorded points")
     # epoch 0 = pi_ref: w = 0 exactly (the initial latent need not be zero)

@@ -21,7 +21,8 @@ import numpy as np
 from transformers import set_seed
 
 from preference.occam import occam_bound
-from preference.whitened import S_GRID, code_length, white_quantise, whiten_frame
+from preference.whitened import (GAMMAS, S_GRID, S_GRID_FINE, code_length, code_length_v2,
+                                 white_quantise, whiten_frame)
 from project_certify import setup_evaluation
 
 
@@ -32,6 +33,12 @@ def parse_args():
     p.add_argument("--epochs", default="final", help="Comma list of epochs, 'best' or 'final'.")
     p.add_argument("--ks", default=None, help="Comma list; default 16, 32, ..., u.")
     p.add_argument("--s_grid", default=None, help="Comma list of resolutions; default S_GRID.")
+    p.add_argument("--v2", action="store_true",
+                   help="Metric family (gammas), fine resolution grid, rank-ordered prior, no k cut.")
+    p.add_argument("--gammas", default=None, help="Comma list; v2 default 0.5,0.375,0.25.")
+    p.add_argument("--max_code", type=float, default=3000.0,
+                   help="Skip evaluating configurations whose code exceeds this (nats): their "
+                        "bound cannot be competitive. They stay in the menu (paid in ln K).")
     p.add_argument("--max_heldout", type=int, default=2000)
     p.add_argument("--n_kl", type=int, default=256)
     p.add_argument("--batch_size", type=int, default=16)
@@ -64,50 +71,63 @@ def main():
     epochs = list(dict.fromkeys(epochs))
 
     u = len(F)
-    ks = [int(k) for k in args.ks.split(",")] if args.ks else default_ks(u)
+    ks = [int(k) for k in args.ks.split(",")] if args.ks else ([u] if args.v2 else default_ks(u))
     ks = [k for k in ks if k <= u]
-    s_grid = [float(s) for s in args.s_grid.split(",")] if args.s_grid else list(S_GRID)
-    K = len(ks) * len(s_grid)
-    print(f"[menu] u {u} | ks {ks} | s {[round(s, 4) for s in s_grid]} | K = {K} "
-          f"(ln K = {math.log(K):.2f} nats)")
+    s_grid = ([float(s) for s in args.s_grid.split(",")] if args.s_grid
+              else list(S_GRID_FINE if args.v2 else S_GRID))
+    gammas = ([float(g) for g in args.gammas.split(",")] if args.gammas
+              else (list(GAMMAS) if args.v2 else [0.5]))
+    coder = code_length_v2 if args.v2 else code_length
+    K = len(ks) * len(s_grid) * len(gammas)
+    print(f"[menu] u {u} | ks {ks} | gammas {gammas} | {len(s_grid)} resolutions "
+          f"{s_grid[0]:.4g}..{s_grid[-1]:.4g} | K = {K} (ln K = {math.log(K):.2f} nats)"
+          f"{' | v2 code' if args.v2 else ''}")
 
     evaluate, n_s, n_h = setup_evaluation(cfg, u, args.max_heldout, args.n_kl, args.batch_size)
-    out_path = os.path.join(args.traj_dir, "whitened.json")
+    out_path = os.path.join(args.traj_dir, "whitened_v2.json" if args.v2 else "whitened.json")
     result = {"config": vars(args), "traj_config": cfg, "u": u, "menu_size": K, "ks": ks,
-              "s_grid": s_grid, "epochs": epochs, "n": n_s, "n_heldout": n_h, "rows": []}
+              "s_grid": s_grid, "gammas": gammas, "v2": args.v2, "epochs": epochs, "n": n_s, "n_heldout": n_h, "rows": []}
     t0 = time.time()
     emp0, held0, _ = evaluate(np.zeros(u))
     result["pi_ref"] = {"train_risk": emp0, "heldout_risk": held0}
     print(f"[pi_ref] train {emp0:.3f} held-out {held0:.3f}  ({time.time() - t0:.0f}s per evaluation)")
 
-    frames = {k: whiten_frame(F, k) for k in ks}
+    frames = {(k, g): whiten_frame(F, k, g) for k in ks for g in gammas}
     for ep in epochs:
         w = ws[float(ep)]
         emp, held, kl = evaluate(w)
         result["rows"].append({"epoch": ep, "kind": "unquantised", "train_risk": emp,
                                "heldout_risk": held, "kl_true": kl, "half_wFw": 0.5 * float(w @ F @ w)})
         print(f"[epoch {ep:>4} unquantised] train {emp:.3f} held-out {held:.3f} KL {kl:.3f}")
-        cache = {}
-        for k in ks:
-            Vk, root = frames[k]
-            for s in s_grid:
-                q, y, w_hat = white_quantise(w, Vk, root, s)
-                key = w_hat.round(12).tobytes()
-                if key not in cache:
-                    cache[key] = evaluate(w_hat)
-                emp, held, kl = cache[key]
-                code = code_length(q, s, K, cfg["seed"])
-                bound = occam_bound(emp, n_s, code["total"], args.delta)
-                row = {"epoch": ep, "kind": "whitened", "k": k, "s": s, "train_risk": emp,
-                       "heldout_risk": held, "kl_true": kl, "half_wFw": 0.5 * float(w_hat @ F @ w_hat),
-                       "half_y2_kept": 0.5 * float(np.sum((s * q) ** 2)),
-                       "half_y2_full": 0.5 * float(np.sum(y ** 2)), "code": code, "bound": bound}
-                result["rows"].append(row)
-                print(f"[epoch {ep:>4} k {k:>4} s {s:.4f}] nnz {code['nonzero']:4d} train {emp:.3f} "
-                      f"held-out {held:.3f} KL {kl:.3f} | code {code['total']:7.1f} "
-                      f"(KL term {code['kl_term']:.1f}) | bound {bound:.3f}")
-                with open(out_path, "w") as f:
-                    json.dump(result, f, indent=1)
+        cache, skipped = {}, 0
+        for g in gammas:
+            for k in ks:
+                Vk, root = frames[(k, g)]
+                for s in s_grid:
+                    q, y, w_hat = white_quantise(w, Vk, root, s)
+                    code = coder(q, s, K, cfg["seed"])
+                    if code["total"] > args.max_code:
+                        skipped += 1
+                        continue
+                    key = w_hat.round(12).tobytes()
+                    if key not in cache:
+                        cache[key] = evaluate(w_hat)
+                    emp, held, kl = cache[key]
+                    bound = occam_bound(emp, n_s, code["total"], args.delta)
+                    row = {"epoch": ep, "kind": "whitened", "gamma": g, "k": k, "s": s,
+                           "train_risk": emp, "heldout_risk": held, "kl_true": kl,
+                           "half_wFw": 0.5 * float(w_hat @ F @ w_hat),
+                           "half_y2_kept": 0.5 * float(np.sum((s * q) ** 2)),
+                           "half_y2_full": 0.5 * float(np.sum(y ** 2)), "code": code, "bound": bound}
+                    result["rows"].append(row)
+                    print(f"[epoch {ep:>4} g {g:.3f} k {k:>4} s {s:.4f}] nnz {code['nonzero']:4d} "
+                          f"train {emp:.3f} held-out {held:.3f} KL {kl:.3f} | code {code['total']:7.1f} "
+                          f"(KL term {code['kl_term']:.1f}) | bound {bound:.3f}")
+                    with open(out_path, "w") as f:
+                        json.dump(result, f, indent=1)
+        result.setdefault("skipped", {})[str(ep)] = skipped
+        print(f"[epoch {ep:>4}] {len(cache)} evaluations, {skipped} configurations skipped "
+              f"(code > {args.max_code:.0f} nats)")
     with open(out_path, "w") as f:
         json.dump(result, f, indent=1)
     print(f"[done] {len(result['rows'])} rows in {time.time() - t0:.0f}s -> {out_path}")

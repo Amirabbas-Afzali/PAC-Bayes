@@ -125,3 +125,54 @@ def test_white_certify_end_to_end(tmp_path, tok, monkeypatch, traj):
     for k in ks:
         nz = [r["code"]["nonzero"] for r in rows if r["k"] == k]
         assert nz == sorted(nz, reverse=True)
+
+
+def test_v2_code_rank_prior_and_family():
+    from preference.whitened import code_length_v2, q_code_v2
+    # change concentrated in the top-ranked directions: the rank-ordered prior wins and is cheaper
+    q = np.zeros(400, int); q[:20] = np.random.default_rng(0).integers(-6, 7, 20); q[q == 0] = 1
+    v1, v2 = q_code(q, 0.05), q_code_v2(q, 0.05)
+    assert v2["family"] == "rank" and v2["nats"] < v1["nats"]
+    # the v2 mixture contains the v1 spike-and-slab family: never more than ln(grid ratio) worse
+    q_tail = np.zeros(400, int); q_tail[-20:] = 1
+    n1 = len(EPS_GRID) * len(PI0_GRID)
+    from preference.whitened import BETA_GRID
+    n2 = n1 + len(EPS_GRID) * len(BETA_GRID)
+    assert q_code_v2(q_tail, 0.05)["nats"] <= q_code(q_tail, 0.05)["nats"] + math.log(n2 / n1) + 1e-9
+    c = code_length_v2(q, 0.05, 99, seed=1)
+    assert c["total"] == pytest.approx(c["nats"] + c["overhead"])
+
+
+def test_rank_prior_is_a_valid_code():
+    s, eps, beta = 0.2, 3.0, 2.0
+    for i in (1, 5, 50):
+        lg = log_cell_mass(np.arange(-20000, 20001), s, eps * i ** beta)
+        assert np.exp(lg).sum() == pytest.approx(1.0, abs=1e-9)
+
+
+def test_gamma_frames():
+    F = spd(10, decay=1.0)
+    V2, r2 = whiten_frame(F, 10, 0.5)
+    V4, r4 = whiten_frame(F, 10, 0.25)
+    assert np.allclose(V2, V4) and np.allclose(r4 ** 2, r2)
+
+
+def test_fisher_subspace_training_callback(traj):
+    import torch
+    from conftest import build
+    from preference.coords import adapter_units, dim, get_w, set_w
+    tt = traj
+
+    model = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    units = adapter_units(model, False)
+    u = dim(units)
+    B, _ = np.linalg.qr(np.random.default_rng(0).standard_normal((u, 3)))
+    cb = tt.ProjectW(B, False)
+    set_w(units, torch.tensor(np.random.default_rng(1).standard_normal(u) * 0.01))
+    cb.on_train_begin(None, None, None, model=model)
+    w = get_w(units).numpy()
+    assert np.allclose(B @ (B.T @ w), w, atol=1e-6)
+    set_w(units, torch.tensor(w + 0.01 * np.random.default_rng(2).standard_normal(u)))
+    cb.on_step_end(None, None, None, model=model)
+    w = get_w(units).numpy()
+    assert np.allclose(B @ (B.T @ w), w, atol=1e-6) and np.abs(w).max() > 0
