@@ -22,8 +22,7 @@ LAMB_GT = {"4000": 0.434, "8000": 0.378}  # Lamb's best LoRA-GT certificate (Cat
 METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
            ("lamb_gt", "Lamb et al., best LoRA-GT", "#8f8f8f"),
            ("proj", "Fisher projection", "#84b9f3"),
-           ("v2", "Behavioural code", "#6a4ce2"),
-           ("fs", "Behavioural code + Fisher-subspace training", "#ec4647")]
+           ("v2", "Behavioural code", "#6a4ce2")]
 
 
 def best_v2(path):
@@ -37,10 +36,9 @@ for key, _ in RUNS:
     base = f"{TR}/loraxs_{key}_e6_s_1"
     pr = [r for r in json.load(open(base + "/projection.json"))["rows"] if r["kind"] == "fisher_sqrt"]
     pb = min(pr, key=lambda r: r["bounds"]["iso"])
-    fs = [best_v2(d + "/whitened_v2.json") for d in glob.glob(f"{TR}/loraxs_{key}_e6_fs*_s_1")]
     vals[key] = {"lamb_xs": (LAMB_XS[key], None), "lamb_gt": (LAMB_GT[key.split("_n_")[1]], None),
                  "proj": (pb["bounds"]["iso"], pb["heldout_risk"]),
-                 "v2": best_v2(base + "/whitened_v2.json"), "fs": min(fs)}
+                 "v2": best_v2(base + "/whitened_v2.json")}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
@@ -49,7 +47,7 @@ ax.axhspan(0.5, 0.85, color=SHADE, zorder=0)
 w = 0.16
 for g, (key, lab) in enumerate(RUNS):
     for m, (mk, _, col) in enumerate(METHODS):
-        x = g + (m - 2) * w
+        x = g + (m - (len(METHODS) - 1) / 2) * w
         b, h = vals[key][mk]
         ax.bar(x, b, w * 0.9, color=col, zorder=3)
         ax.text(x, b + 0.008, f"{b:.2f}", ha="center", va="bottom", fontsize=8.5, color=INK)

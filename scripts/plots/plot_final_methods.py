@@ -19,7 +19,7 @@ from matplotlib.lines import Line2D
 TR, OUT = sys.argv[1], sys.argv[2]
 BY_K = len(sys.argv) > 3 and sys.argv[3] == "k"  # x = directions used (as in the earlier figures)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
-C = {"proj": "#84b9f3", "v2": "#6a4ce2", "fs": "#ec4647"}
+C = {"proj": "#84b9f3", "v2": "#6a4ce2"}  # post-hoc methods only
 LAB = {"proj": "Fisher projection (√-scaled steps)", "v2": "Behavioural code",
        "fs": "Behavioural code + Fisher-subspace training"}
 RUNS = [("r2_n_4000", "LoRA-XS r = 2, n = 4,000"), ("r2_n_8000", "LoRA-XS r = 2, n = 8,000"),
@@ -57,8 +57,6 @@ for j, (key, title) in enumerate(RUNS):
                        min(pr, key=lambda r: r["bounds"]["iso"]))}
     kk = ks_all if BY_K else None
     curves["v2"] = v2_curve(base + "/whitened_v2.json", kk)
-    fs = [v2_curve(d + "/whitened_v2.json", kk) for d in sorted(glob.glob(f"{TR}/loraxs_{key}_e6_fs*_s_1"))]
-    curves["fs"] = min(fs, key=lambda c: c[4]["bound"])
     full = [r for r in pp["rows"] if r["kind"] == "full"][0]
     summary.append((title, {m: (c[4]["bound"] if m != "proj" else c[4]["bounds"]["iso"]) for m, c in curves.items()}))
     for i in (0, 1):
