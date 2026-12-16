@@ -26,6 +26,7 @@ INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 PATHS = [("loraxs_r4_n_500_e30", "LoRA-XS r = 4, n = 500", "#257de0"),
          ("loraxs_r4_n_1000_e30", "LoRA-XS r = 4, n = 1,000", "#f47230"),
          ("loraxs_r2_n_1000_e30", "LoRA-XS r = 2, n = 1,000", "#00b894")]
+NO_FIT = {"#00b894"}  # paths drawn as points only (no fitted curve)
 MEASURES = [("kl", "True KL(π_ref ‖ π_w) (nats)"),
             ("brotli", "Description length, Brotli (nats)")]
 
@@ -93,7 +94,7 @@ for ax, (m, xlab) in zip(axes, MEASURES):
     for lab, col, v in data:
         x, y = v[m], v["gap"]
         ax.scatter(x, y, s=26, color=col, alpha=0.55, edgecolor="white", lw=0.8, zorder=3, label=lab)
-        if np.ptp(x) > 0:
+        if np.ptp(x) > 0 and col not in NO_FIT:
             xs = np.linspace(x.min(), x.max(), 200)
             ax.plot(xs, monotone_smooth(x, y, xs), color=col, lw=2, zorder=4)
     ax.set_xlabel(xlab)
