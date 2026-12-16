@@ -241,3 +241,69 @@ def test_select_certify_matches_full_menu(tmp_path, tok, monkeypatch, traj):
             assert r["code"]["total"] == pytest.approx(f["code"]["total"])
         if top == 6:  # every entry exact: the full search's best
             assert c["bound"] == pytest.approx(min(r["bound"] for r in full_rows), abs=1e-9)
+
+
+def test_preserve_certify_joint_bound(tmp_path, tok, monkeypatch, traj):
+    """Joint certificate: B (PAC-Bayes, delta/2) and D (disagreement on fresh prompts, delta/2);
+    fresh prompts are outside S and outside the reporting held-out set."""
+    import copy
+    import json
+
+    import torch
+    from conftest import build
+    from datasets import Dataset
+    from test_trajectory import test_trajectory_end_to_end
+
+    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
+    out = next((tmp_path / "exp").rglob("loraxs_r2_n_20_e4_s_1"))
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+
+    for m in ("project_certify", "select_certify", "preserve_certify"):
+        sys.modules.pop(m, None)
+    import preserve_certify as pv
+    import project_certify as pc
+    import select_certify as sc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    seen = []
+
+    def prompts(ds, m, d):
+        seen.append(list(ds["i"]))
+        return [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]
+
+    monkeypatch.setattr(pc, "judge_prompts", prompts)
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    grid = ["--gammas", "0.5,0.25", "--s_grid", "0.001,0.01,0.1"]
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out),
+                                      "--max_heldout", "30", *grid])
+    sc.main()
+    seen.clear()
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus",
+                                      "none,0.05", "--m", "100", "--ms_report", "5",
+                                      "--max_heldout", "30"])
+    pv.main()
+
+    p = json.loads((out / "preserve.json").read_text())
+    s_idx = set(pc.subsample_indices(60, 20, res["config"]["subsample_seed"]))
+    report = set(pc.reporting_heldout(res["config"], 60, 30))
+    fresh = set(seen[0])
+    assert p["m"] == len(fresh) == 10 and not fresh & s_idx and not fresh & report
+    assert len(p["results"]) == 2
+    for r in p["results"]:
+        assert 0 <= r["train_risk"] <= r["B"] <= 1
+        for v in r["D"].values():
+            assert v["disagreement"] <= v["D"] <= 1
+        assert r["B_plus_D"] == pytest.approx(r["B"] + r["D"]["10"]["D"])
+    # delta is split: B uses delta/2, so it is at least the delta-bound
+    from preference.occam import occam_bound
+    r = p["results"][0]
+    assert r["B"] >= occam_bound(r["train_risk"], p["n"], r["code"], 0.05) - 1e-12

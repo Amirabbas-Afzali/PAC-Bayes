@@ -86,6 +86,19 @@ def by_length(prompts):
     return [prompts[i] for i in order], inv
 
 
+def reporting_heldout(cfg: dict, pool_size: int, max_heldout: int | None) -> list[int]:
+    """The labelled held-out pool examples used for reporting: a seeded random subset of the pool
+    examples not in S (not a prefix)."""
+    h_idx = heldout_indices(pool_size, cfg["n_train"], cfg["subsample_seed"])
+    if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
+        rng = np.random.default_rng(12345)
+        h_idx = sorted(rng.choice(h_idx, size=cfg["max_heldout"], replace=False).tolist())
+    if max_heldout and max_heldout < len(h_idx):
+        rng = np.random.default_rng(54321)
+        h_idx = sorted(rng.choice(h_idx, size=max_heldout, replace=False).tolist())
+    return h_idx
+
+
 def setup_evaluation(cfg: dict, u: int, max_heldout: int, n_kl: int, batch_size: int):
     """The judge and an evaluate(w) -> (train error on S, held-out error, KL to pi_ref) function.
 
@@ -95,13 +108,7 @@ def setup_evaluation(cfg: dict, u: int, max_heldout: int, n_kl: int, batch_size:
     # the same S as the trajectory; held-out: a seeded random subset of the trajectory's held-out set
     pool, _ = load_splits(cfg["dataset_name"])
     s_idx = subsample_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    h_idx = heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    if cfg.get("max_heldout") and cfg["max_heldout"] < len(h_idx):
-        rng = np.random.default_rng(12345)
-        h_idx = sorted(rng.choice(h_idx, size=cfg["max_heldout"], replace=False).tolist())
-    if max_heldout and max_heldout < len(h_idx):  # a random subset, not a prefix
-        rng = np.random.default_rng(54321)
-        h_idx = sorted(rng.choice(h_idx, size=max_heldout, replace=False).tolist())
+    h_idx = reporting_heldout(cfg, len(pool), max_heldout)
     p_s, y_s = judge_prompts(pool.select(s_idx), cfg["base_model"], cfg["dataset_name"])
     p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
     cal = load_calibration(cfg["dataset_name"], n_kl, 0)
