@@ -1,0 +1,4 @@
+Job 9493765 (pb-sw-fisher) started on nid010015 at Wed Dec 16 18:30:28 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+exists: experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r2_s_1
