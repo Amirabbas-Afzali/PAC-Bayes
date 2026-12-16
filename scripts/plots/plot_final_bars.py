@@ -28,7 +28,9 @@ METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
            ("tau10", "Behavioural code (estimated pick, τ = 0.10)", "#f29a3d")]
 
 if len(sys.argv) > 3 and sys.argv[3] == "nosearch":  # single-shot methods only
-    METHODS = [m for m in METHODS if m[0] != "v2"]
+    METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
+               ("est", "Behavioural code (estimated pick)", "#eb6834"),
+               ("tau05", "Behavioural code (estimated pick, τ = 0.05)", "#f2a541")]
 
 
 def tau_pick(base, tau):
