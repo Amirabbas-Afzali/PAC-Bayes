@@ -30,7 +30,9 @@ METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
 if len(sys.argv) > 3 and sys.argv[3] == "nosearch":  # single-shot methods only
     METHODS = [("lamb_xs", "Lamb et al., LoRA-XS", "#c2c2c2"),
                ("est", "Behavioural code", "#eb6834"),
-               ("tau05", "Behavioural code (τ = 0.05)", "#f2a541")]
+               ("tau05", "Behavioural code (τ = 0.05)", "#f2a541"),
+               ("joint", "Trained adapter, joint guarantee (τ = 0.05, 1,000 unlabelled prompts)", "#b8732a")]
+JOINT_M = "1000"
 
 
 def tau_pick(base, tau):
@@ -67,6 +69,9 @@ for key, _ in RUNS:
     assert abs(tau_pick(base, 0.05)[0] - vals[key]["tau05"][0]) < 2e-3, key  # offline pick agrees
     vals[key]["tau10"] = tau_pick(base, 0.10)
     vals[key]["deployed"] = pv["deployed"]["heldout_risk"]
+    if any(m[0] == "joint" for m in METHODS):  # B at delta/2 + D on 1,000 fresh prompts at delta/2
+        vals[key]["joint"] = (t["B"] + t["D"][JOINT_M]["D"], pv["deployed"]["heldout_risk"])
+        vals[key]["joint_B"] = t["B"]
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
@@ -77,7 +82,13 @@ for g, (key, lab) in enumerate(RUNS):
     for m, (mk, _, col) in enumerate(METHODS):
         x = g + (m - (len(METHODS) - 1) / 2) * w
         b, h = vals[key][mk]
-        ax.bar(x, b, w * 0.9, color=col, zorder=3)
+        if mk == "joint":  # stacked: B (solid) + D (hatched)
+            b0 = vals[key]["joint_B"]
+            ax.bar(x, b0, w * 0.9, color=col, zorder=3)
+            ax.bar(x, b - b0, w * 0.9, bottom=b0, color="white", edgecolor=col, hatch="////", lw=1.2,
+                   zorder=3)
+        else:
+            ax.bar(x, b, w * 0.9, color=col, zorder=3)
         ax.text(x, b + 0.008, f"{b:.2f}", ha="center", va="bottom", fontsize=8.5, color=INK)
         if h is not None:
             ax.plot([x - w * 0.4, x + w * 0.4], [h, h], color=INK, lw=2.2, zorder=5)
@@ -91,6 +102,9 @@ ax.grid(True, axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
 h = [Patch(color=c, label=l) for _, l, c in METHODS]
+if any(m[0] == "joint" for m in METHODS):
+    h.append(Patch(facecolor="white", edgecolor="#b8732a", hatch="////",
+                   label="D: certified loss vs the trained adapter"))
 h.append(Line2D([], [], color=INK, lw=2.2, label="Held-out error of the certified adapter"))
 h.append(Line2D([], [], color=INK2, lw=1.4, ls=(0, (6, 2, 1, 2)), label="Held-out error of the trained adapter"))
 ax.legend(handles=h, loc="upper left", bbox_to_anchor=(0, 1.16), ncol=3, frameon=False, fontsize=9.5,
