@@ -25,6 +25,7 @@ from preference.occam import occam_bound  # noqa: E402
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
 RS = (2, 4, 8)
+PLOT_METHODS = None  # set below: METHODS without the joint guarantee
 PLOT_RS = (2, 4)  # r = 8 left out of the figure for now (Fisher rank < u; see notes)
 NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
 SEEDS = (1, 2, 3)
@@ -34,6 +35,8 @@ METHODS = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
            ("tau", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
            ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled prompts)", "#8c4a17",
             (0, (5, 2)))]
+
+PLOT_METHODS = [m for m in METHODS if m[0] != "joint"]  # the joint guarantee stays in the table only
 
 
 def lamb_bound(r, n, seed):
@@ -108,7 +111,7 @@ x = np.array(NS)
 for j, r in enumerate(PLOT_RS):
     ax = axes[0, j]
     ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
-    for m, _, col, ls in METHODS:
+    for m, _, col, ls in PLOT_METHODS:
         st = stat(r, m)
         ok = st[:, 3] > 0
         ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.18, lw=0, zorder=2)
@@ -138,10 +141,10 @@ for j, r in enumerate(PLOT_RS):
             ax.spines[sp].set_visible(False)
 axes[0, 0].set_ylabel("Certified bound", color=INK)
 axes[1, 0].set_ylabel("Held-out error", color=INK)
-h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in METHODS]
+h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in PLOT_METHODS]
 h += [Line2D([], [], color=INK2, lw=1.5, ls=(0, (6, 2, 1, 2)), label="Trained adapter (bottom)"),
       Line2D([], [], color=INK, lw=1.5, ls=(0, (5, 3)), label="π_ref (bottom)")]
-fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, frameon=False, fontsize=9.8,
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=3, frameon=False, fontsize=9.8,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.9))
+fig.tight_layout(rect=(0, 0, 1, 0.92))
 fig.savefig(OUT, dpi=160, facecolor="white")
