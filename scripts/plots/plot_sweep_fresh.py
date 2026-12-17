@@ -98,11 +98,11 @@ for i, lines in enumerate((TOP, BOTTOM)):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
 axes[0, 0].set_ylabel("Certified bound", color=INK)
-axes[1, 0].set_ylabel("Held-out error", color=INK)
+axes[1, 0].set_ylabel("Held-out error / upper bound", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
      for _, l, c, ls in TOP + BOTTOM if not _.startswith("D")]
 h.insert(3, Line2D([], [], color=CMAP(MNORM(1000)), lw=2.2, marker="o", ms=4, mec="white",
-                   label="Trained adapter's held-out error + certified loss D (colour: unlabelled prompts)"))
+                   label="Behavioural code (τ = 0.05), upper bound: trained adapter's held-out error + D"))
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.6,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 0.88, 0.87))
