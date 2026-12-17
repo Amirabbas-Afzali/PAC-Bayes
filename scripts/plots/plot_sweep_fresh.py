@@ -29,15 +29,20 @@ RS = (2, 4)
 NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
 SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
+TEAL = "#1f9e89"  # tau = 0.01
 TOP = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
        ("plain", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
-       ("cert", "Behavioural code (τ = 0.05), with certified loss", "#5b3ab0", (0, (5, 2)))]
+       ("cert", "Behavioural code (τ = 0.05), with certified loss", "#5b3ab0", (0, (5, 2))),
+       ("plain|0.01", "Behavioural code (τ = 0.01)", TEAL, "-")]
 MS = (500, 1000, 2000)  # fresh unlabelled prompts; colour = m (colour bar)
 CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("m", ["#c4b5ec", "#6a4bc4", "#2a124f"])
 MNORM = matplotlib.colors.LogNorm(vmin=400, vmax=2500)
 BOTTOM = [(f"D{m}", f"Trained adapter's held-out error + certified loss D, {m:,} prompts", CMAP(MNORM(m)), "-")
           for m in MS] + \
-         [("held", "Behavioural code (τ = 0.05), held-out error", "#f2a541", "-"),
+         [("D2000|0.01", "τ = 0.01: trained adapter's held-out error + D (2,000 prompts)", TEAL,
+           (0, (5, 2))),
+          ("held", "Behavioural code (τ = 0.05), held-out error", "#f2a541", "-"),
+          ("held|0.01", "Behavioural code (τ = 0.01), held-out error", TEAL, "-"),
           ("trained", "Trained adapter, held-out error", INK2, (0, (6, 2, 1, 2)))]
 
 
@@ -50,7 +55,8 @@ def value(r, n, s, kind):
         p = json.load(open(f"{ROOT}/sweep/loraxs_r{r}_n_{n}_e6_s_{s}/preserve.json"))
     except FileNotFoundError:
         return None
-    t = [x for x in p["results"] if x["tau"] == 0.05]
+    kind, tau = (kind.split("|")[0], float(kind.split("|")[1])) if "|" in kind else (kind, 0.05)
+    t = [x for x in p["results"] if x["tau"] == tau]
     if not t:
         return None
     t = t[0]
@@ -100,12 +106,12 @@ for i, lines in enumerate((TOP, BOTTOM)):
 axes[0, 0].set_ylabel("Certified bound", color=INK)
 axes[1, 0].set_ylabel("Held-out error", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
-     for _, l, c, ls in TOP + BOTTOM if not _.startswith("D")]
+     for _, l, c, ls in TOP + BOTTOM if not (_.startswith("D") and "|" not in _)]
 h.insert(3, Line2D([], [], color=CMAP(MNORM(1000)), lw=2.2, marker="o", ms=4, mec="white",
-                   label="Trained adapter's held-out error + certified loss D (colour: unlabelled prompts)"))
-fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.6,
+                   label="τ = 0.05: trained adapter's held-out error + D (colour: prompts)"))
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.2,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 0.88, 0.87))
+fig.tight_layout(rect=(0, 0, 0.88, 0.84))
 pos = axes[1, -1].get_position()
 cax = fig.add_axes([0.9, pos.y0, 0.013, pos.height])
 cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=MNORM, cmap=CMAP), cax=cax)
