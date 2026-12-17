@@ -28,7 +28,7 @@ RS = (2, 4, 8)
 NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
 SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
-METHODS = [("lamb", "Lamb et al., LoRA-XS", "#9a9a9a", "-"),
+METHODS = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
            ("est", "Behavioural code", "#eb6834", "-"),
            ("tau", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
            ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled prompts)", "#8c4a17",
