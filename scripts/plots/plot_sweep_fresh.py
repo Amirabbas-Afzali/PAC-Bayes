@@ -36,7 +36,8 @@ MS = (500, 1000, 2000)  # fresh unlabelled prompts; colour = m (colour bar)
 CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("m", ["#c4b5ec", "#6a4bc4", "#2a124f"])
 MNORM = matplotlib.colors.LogNorm(vmin=400, vmax=2500)
 BOTTOM = [(f"D{m}", f"Certified loss D, {m:,} unlabelled prompts", CMAP(MNORM(m)), "-") for m in MS] + \
-         [("actual", "Actual held-out loss vs the trained adapter", INK2, (0, (5, 3)))]
+         [("actual", "Behavioural code (τ = 0.05): actual held-out loss vs the trained adapter", "#f2a541",
+           (0, (5, 3)))]
 
 
 def value(r, n, s, kind):
