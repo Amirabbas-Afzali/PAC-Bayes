@@ -1,0 +1,268 @@
+{
+  "config": {
+    "base_model": "meta-llama/Llama-Guard-3-1B",
+    "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+    "adapter_type": "tiny_lora",
+    "rank": 4,
+    "svd_rank": 4,
+    "weight_tying": true,
+    "n_train": 8000,
+    "subsample_seed": 2,
+    "train_epochs": 6,
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "seed": 3,
+    "bits": "4",
+    "every": 100,
+    "max_heldout": null,
+    "n_kl": 512,
+    "delta": 0.05,
+    "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/tinylora_u4_svdr4_tied_s_3",
+    "fisher_subspace": 0,
+    "reserve": 4000,
+    "group": "sweep",
+    "output_root": "./experiments",
+    "origin_fp": null
+  },
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/tinylora_u4_svdr4_tied_s_3",
+  "mean_eig": 0.39836287125291325,
+  "rows": [
+    {
+      "epoch": -1.0,
+      "bits": 4,
+      "kl_true": 0.0,
+      "train_risk": 0.4275,
+      "heldout_risk": 0.4425,
+      "test_risk": 0.3184415584415584,
+      "n": 8000,
+      "n_heldout": 2000,
+      "n_test": 1925,
+      "w_norm_unquantised": 0.0,
+      "codes": {
+        "uniform": {
+          "code_nats": 190.61153011693958,
+          "bound": 0.5373538106790148
+        },
+        "gauss_k0": {
+          "code_nats": 17.057672191704217,
+          "eps": 1000000.0,
+          "lam": 0.0,
+          "scale": 0.10009765625,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -442.09633785485676,
+            "constant": 206.11504257444238,
+            "cell_spread": 26718.775431315105
+          },
+          "bound": 0.46272687384711386
+        },
+        "gauss_k1": {
+          "code_nats": 17.057672191704217,
+          "eps": 562341.3251903491,
+          "lam": 1411630.8666560666,
+          "scale": 0.10009765625,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -439.297057377369,
+            "constant": 206.11504257444238,
+            "cell_spread": 30050.143167018152
+          },
+          "bound": 0.46272687384711386
+        },
+        "gauss_k10": {
+          "code_nats": 17.057672191704217,
+          "eps": 562341.3251903491,
+          "lam": 14116308.666560665,
+          "scale": 0.10009765625,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -474.5688798364361,
+            "constant": 206.11504257444238,
+            "cell_spread": 165275.78741859982
+          },
+          "bound": 0.46272687384711386
+        },
+        "gauss_k100": {
+          "code_nats": 17.057672191704217,
+          "eps": 562341.3251903491,
+          "lam": 141163086.66560665,
+          "scale": 0.10009765625,
+          "terms": {
+            "weight_norm": 0.0,
+            "preference": 0.0,
+            "prior_volume": -530.5549324955196,
+            "constant": 206.11504257444238,
+            "cell_spread": 1517532.2299344165
+          },
+          "bound": 0.46272687384711386
+        }
+      },
+      "half_wFw": 0.0,
+      "norm_w": 0.0,
+      "u": 64,
+      "scale": 1.0,
+      "q_nonzero": 0
+    },
+    {
+      "epoch": 0.0,
+      "bits": 4,
+      "kl_true": 1.4498854302336212e-09,
+      "train_risk": 0.429,
+      "heldout_risk": 0.44,
+      "test_risk": 0.3168831168831169,
+      "n": 8000,
+      "n_heldout": 2000,
+      "n_test": 1925,
+      "w_norm_unquantised": 8.583213629907256e-05,
+      "codes": {
+        "uniform": {
+          "code_nats": 190.61153011693958,
+          "bound": 0.5388528739541862
+        },
+        "gauss_k0": {
+          "code_nats": 435.8820222014631,
+          "eps": 1000000.0,
+          "lam": 0.0,
+          "scale": 3.606081008911133e-06,
+          "terms": {
+            "weight_norm": 0.0036930849489635875,
+            "preference": 0.0,
+            "prior_volume": -442.09633785485676,
+            "constant": 860.9169601028201,
+            "cell_spread": 3.4676853980878754e-05
+          },
+          "bound": 0.5936112011339174
+        },
+        "gauss_k1": {
+          "code_nats": 420.2639628167333,
+          "eps": 1000000.0,
+          "lam": 2510274.104749883,
+          "scale": 3.606081008911133e-06,
+          "terms": {
+            "weight_norm": 0.0036930849489635875,
+            "preference": 0.0033062048734038454,
+            "prior_volume": -457.71773812132136,
+            "constant": 860.9169601028201,
+            "cell_spread": 6.935370796175751e-05
+          },
+          "bound": 0.5907216512494733
+        },
+        "gauss_k10": {
+          "code_nats": 385.02220829321266,
+          "eps": 1000000.0,
+          "lam": 25102741.04749883,
+          "scale": 3.606081008911133e-06,
+          "terms": {
+            "weight_norm": 0.0036930849489635875,
+            "preference": 0.03306204873403845,
+            "prior_volume": -492.98956058038846,
+            "constant": 860.9169601028201,
+            "cell_spread": 0.00038144539378966624
+          },
+          "bound": 0.5839792947497326
+        },
+        "gauss_k100": {
+          "code_nats": 329.3368349895939,
+          "eps": 1000000.0,
+          "lam": 251027410.4749883,
+          "scale": 3.606081008911133e-06,
+          "terms": {
+            "weight_norm": 0.0036930849489635875,
+            "preference": 0.3306204873403845,
+            "prior_volume": -548.9756132394718,
+            "constant": 860.9169601028201,
+            "cell_spread": 0.0035023622520687545
+          },
+          "bound": 0.5726102612124404
+        }
+      },
+      "half_wFw": 1.3170692663195307e-09,
+      "norm_w": 8.594282924088069e-05,
+      "u": 64,
+      "scale": 3.606081008911133e-06,
+      "q_nonzero": 55
+    },
+    {
+      "epoch": 6.0,
+      "bits": 4,
+      "kl_true": 0.3797863359594871,
+      "train_risk": 0.24175,
+      "heldout_risk": 0.2615,
+      "test_risk": 0.2374025974025974,
+      "n": 8000,
+      "n_heldout": 2000,
+      "n_test": 1925,
+      "w_norm_unquantised": 0.9494811756948671,
+      "codes": {
+        "uniform": {
+          "code_nats": 190.61153011693958,
+          "bound": 0.3432048248382141
+        },
+        "gauss_k0": {
+          "code_nats": 199.22136781786125,
+          "eps": 56.23413251903491,
+          "lam": 0.0,
+          "scale": 0.028564453125,
+          "terms": {
+            "weight_norm": 24.61623072555491,
+            "preference": 0.0,
+            "prior_volume": -128.94476520766656,
+            "constant": 286.3699689680806,
+            "cell_spread": 0.12235467275827229
+          },
+          "bound": 0.3455723305926512
+        },
+        "gauss_k1": {
+          "code_nats": 207.6965971243473,
+          "eps": 31.622776601683793,
+          "lam": 79.38183722349733,
+          "scale": 0.028564453125,
+          "terms": {
+            "weight_norm": 13.842723807399937,
+            "preference": 16.434106709697105,
+            "prior_volume": -126.14548473017882,
+            "constant": 286.3699689680806,
+            "cell_spread": 0.1376101776442367
+          },
+          "bound": 0.3478584147411485
+        },
+        "gauss_k10": {
+          "code_nats": 229.09302299922257,
+          "eps": 5.623413251903491,
+          "lam": 141.16308666560664,
+          "scale": 0.028564453125,
+          "terms": {
+            "weight_norm": 2.4616230725554913,
+            "preference": 29.224433584236873,
+            "prior_volume": -106.15526495738877,
+            "constant": 286.3699689680806,
+            "cell_spread": 0.1345901400340995
+          },
+          "bound": 0.35345042124618636
+        },
+        "gauss_k100": {
+          "code_nats": 244.56322063010043,
+          "eps": 0.5623413251903491,
+          "lam": 141.16308666560664,
+          "scale": 0.028564453125,
+          "terms": {
+            "weight_norm": 0.2461623072555491,
+            "preference": 29.224433584236873,
+            "prior_volume": -88.45859464066271,
+            "constant": 286.3699689680806,
+            "cell_spread": 0.12357821948585501
+          },
+          "bound": 0.35734848361283444
+        }
+      },
+      "half_wFw": 0.20702603119939567,
+      "norm_w": 0.9356766134944465,
+      "u": 64,
+      "scale": 0.028564453125,
+      "q_nonzero": 60
+    }
+  ]
+}

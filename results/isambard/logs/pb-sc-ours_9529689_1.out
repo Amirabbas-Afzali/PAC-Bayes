@@ -96,3 +96,24 @@ Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Saf
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
 Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+[gradients] n 1000, u 784, 190s | training error at w (float32) 0.1310
+[menu] best predicted: g 0.375 c 0 s 0.2371 -> 0.284, g 0.375 c 0.0001 s 0.2371 -> 0.284, g 0.375 c 0.001 s 0.2371 -> 0.284
+[data] S 1000 | held-out 2000 | calibration 256
+[exact] g 0.375 c 0 s 0.2371 nnz 5 | train 0.2560 (predicted 0.1790) held-out 0.2575 | code 26.7 | bound 0.3705 (predicted 0.2839)
+[certificate] bound 0.3705 (train 0.2560, held-out 0.2575) | gradients 190s, exact 65s -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/sweep/loraxs_r2_n_1000_e6_s_2/select_damped.json
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Thu Dec 17 16:21:29 2026).
+[data] fresh unlabelled prompts: 2000 (of 2000 available)
+[data] S 1000 | held-out 2000 | calibration 256
+[deployed w] train 0.1320 held-out 0.1370
+[tau 0.05] g 0.375 c 0 s 0.2371 nnz 5 | train 0.2560 held-out 0.2575 (vs deployed +0.1205) | B 0.3719 | disagreement 0.2015 -> D 0.2266 (m 2000) | R(w) <= B + D = 0.5985 (deployed held-out 0.1370)
+[done] -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/sweep/loraxs_r2_n_1000_e6_s_2/preserve_damped.json
+Job finished at Thu Dec 17 16:37:41 UTC 2026

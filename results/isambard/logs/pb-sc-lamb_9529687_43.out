@@ -2257,3 +2257,1246 @@ The argument `trust_remote_code` is to be used with Auto classes. It has no effe
 2026-12-17T16:34:33.644511+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
 2026-12-17T16:34:33.644599+0000 | compress | METRIC - Compressed module size: 0.002069 MB
 2026-12-17T16:34:33.644776+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:34:35.083073+0000 | compress | METRIC - time 1.44s
+2026-12-17T16:34:35.084068+0000 | compress | METRIC - error 3.95
+2026-12-17T16:34:35.084221+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:35.084322+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:35.084504+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:34:35.086689+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:34:35.086778+0000 | compress | METRIC - error 1.40
+2026-12-17T16:34:35.086906+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:35.086995+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:34:35.087172+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:34:36.530321+0000 | compress | METRIC - time 1.44s
+2026-12-17T16:34:36.530438+0000 | compress | METRIC - error 0.31
+2026-12-17T16:34:36.530565+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:36.530656+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:36.530850+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:34:36.533099+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:34:36.533191+0000 | compress | METRIC - error 1.46
+2026-12-17T16:34:36.533297+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:36.533383+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:36.533558+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:34:37.979923+0000 | compress | METRIC - time 1.45s
+2026-12-17T16:34:37.980040+0000 | compress | METRIC - error 3.70
+2026-12-17T16:34:37.980175+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:37.980267+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:37.980445+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:34:37.982730+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:34:37.982831+0000 | compress | METRIC - error 84.42
+2026-12-17T16:34:37.982940+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:37.983031+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:34:37.983212+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:34:39.438977+0000 | compress | METRIC - time 1.46s
+2026-12-17T16:34:39.439100+0000 | compress | METRIC - error 3.65
+2026-12-17T16:34:39.439235+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:39.439329+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:39.439510+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:34:39.441750+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:34:39.441843+0000 | compress | METRIC - error 19.92
+2026-12-17T16:34:39.441948+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:39.442034+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:34:39.442208+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:34:45.422820+0000 | compress | METRIC - time 5.98s
+2026-12-17T16:34:45.422945+0000 | compress | METRIC - error 7.85
+2026-12-17T16:34:45.423081+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:45.423177+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:34:45.423363+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:34:45.425670+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:34:45.425762+0000 | compress | METRIC - error 0.26
+2026-12-17T16:34:45.425869+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:34:45.425960+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:34:45.739758+0000 | finalize | INFO - Compression lifecycle finalized for 2 modifiers
+2026-12-17T16:34:45.902601+0000 | post_process | WARNING - Optimized model is not saved. To save, please provide`output_dir` as input arg.Ex. `oneshot(..., output_dir=...)`
+2026-12-17T16:34:45.929682+0000 | reset | INFO - Compression lifecycle reset
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-Guard-3-1B - will assume that the vocabulary was not modified.
+  warnings.warn(
+[quantise] 3-bit: 704,512 params -> 1,610,032 bits after Brotli
+2026-12-17T16:34:47.201429+0000 | reset | INFO - Compression lifecycle reset
+2026-12-17T16:34:50.676316+0000 | get_model_compressor | INFO - skip_sparsity_compression_stats set to True. Skipping sparsity compression statistic calculations. No sparsity compressor will be applied.
+Compressing model: 0it [00:00, ?it/s]Compressing model: 0it [00:00, ?it/s]
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/utils/inference.py:47: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  if isinstance(obj, torch.Tensor) and obj.is_cuda:
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(EngineCore_DP0 pid=150103)[0;0m /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:192: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(EngineCore_DP0 pid=150103)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(EngineCore_DP0 pid=150103)[0;0m   warnings.warn(
+[0;36m(EngineCore_DP0 pid=150103)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=150103)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.69it/s]
+[0;36m(EngineCore_DP0 pid=150103)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.69it/s]
+[0;36m(EngineCore_DP0 pid=150103)[0;0m 
+[0;36m(EngineCore_DP0 pid=150103)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 25.59it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:01, 29.64it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▏       | 11/51 [00:00<00:01, 31.98it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 33.40it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:00, 33.49it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:00<00:00, 34.24it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:00<00:00, 34.34it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:00<00:00, 34.38it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 35/51 [00:01<00:00, 33.99it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 33.70it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:01<00:00, 33.69it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▏| 47/51 [00:01<00:00, 33.76it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 35.11it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 33.73it/s]
+[0;36m(EngineCore_DP0 pid=150103)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  10%|▉         | 5/51 [00:00<00:01, 42.57it/s]Capturing CUDA graphs (decode, FULL):  20%|█▉        | 10/51 [00:00<00:00, 44.12it/s]Capturing CUDA graphs (decode, FULL):  29%|██▉       | 15/51 [00:00<00:00, 45.14it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 45.40it/s]Capturing CUDA graphs (decode, FULL):  49%|████▉     | 25/51 [00:00<00:00, 45.32it/s]Capturing CUDA graphs (decode, FULL):  59%|█████▉    | 30/51 [00:00<00:00, 45.47it/s]Capturing CUDA graphs (decode, FULL):  69%|██████▊   | 35/51 [00:00<00:00, 45.87it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:00<00:00, 46.16it/s]Capturing CUDA graphs (decode, FULL):  88%|████████▊ | 45/51 [00:00<00:00, 46.30it/s]Capturing CUDA graphs (decode, FULL):  98%|█████████▊| 50/51 [00:01<00:00, 46.87it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 45.95it/s]
+Adding requests:   0%|          | 0/4925 [00:00<?, ?it/s]Adding requests:   2%|▏         | 122/4925 [00:00<00:03, 1214.31it/s]Adding requests:   5%|▌         | 262/4925 [00:00<00:03, 1322.22it/s]Adding requests:   8%|▊         | 398/4925 [00:00<00:03, 1335.97it/s]Adding requests:  11%|█         | 535/4925 [00:00<00:03, 1348.18it/s]Adding requests:  14%|█▎        | 670/4925 [00:00<00:03, 1320.14it/s]Adding requests:  16%|█▋        | 807/4925 [00:00<00:03, 1335.71it/s]Adding requests:  19%|█▉        | 947/4925 [00:00<00:02, 1355.77it/s]Adding requests:  22%|██▏       | 1084/4925 [00:00<00:02, 1354.01it/s]Adding requests:  25%|██▍       | 1228/4925 [00:00<00:02, 1378.82it/s]Adding requests:  28%|██▊       | 1369/4925 [00:01<00:02, 1385.28it/s]Adding requests:  31%|███       | 1508/4925 [00:01<00:02, 1385.65it/s]Adding requests:  34%|███▎      | 1657/4925 [00:01<00:02, 1416.99it/s]Adding requests:  37%|███▋      | 1808/4925 [00:01<00:02, 1444.42it/s]Adding requests:  40%|███▉      | 1962/4925 [00:01<00:02, 1471.61it/s]Adding requests:  43%|████▎     | 2110/4925 [00:01<00:01, 1462.24it/s]Adding requests:  46%|████▌     | 2258/4925 [00:01<00:01, 1466.24it/s]Adding requests:  49%|████▉     | 2407/4925 [00:01<00:01, 1471.29it/s]Adding requests:  52%|█████▏    | 2570/4925 [00:01<00:01, 1517.85it/s]Adding requests:  56%|█████▌    | 2762/4925 [00:01<00:01, 1635.70it/s]Adding requests:  60%|█████▉    | 2953/4925 [00:02<00:01, 1716.82it/s]Adding requests:  63%|██████▎   | 3125/4925 [00:02<00:01, 1678.22it/s]Adding requests:  67%|██████▋   | 3294/4925 [00:02<00:01, 1630.82it/s]Adding requests:  70%|███████   | 3458/4925 [00:02<00:00, 1622.28it/s]Adding requests:  74%|███████▎  | 3627/4925 [00:02<00:00, 1641.87it/s]Adding requests:  77%|███████▋  | 3792/4925 [00:02<00:00, 1617.10it/s]Adding requests:  80%|████████  | 3954/4925 [00:02<00:00, 1595.03it/s]Adding requests:  84%|████████▎ | 4114/4925 [00:02<00:00, 1521.53it/s]Adding requests:  87%|████████▋ | 4267/4925 [00:02<00:00, 1523.35it/s]Adding requests:  90%|████████▉ | 4420/4925 [00:02<00:00, 1506.25it/s]Adding requests:  93%|█████████▎| 4576/4925 [00:03<00:00, 1520.71it/s]Adding requests:  96%|█████████▌| 4729/4925 [00:03<00:00, 1496.83it/s]Adding requests:  99%|█████████▉| 4883/4925 [00:03<00:00, 1509.31it/s]Adding requests: 100%|██████████| 4925/4925 [00:03<00:00, 1490.96it/s]
+Processed prompts:   0%|          | 0/4925 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:  83%|████████▎ | 4069/4925 [00:00<00:00, 35927.01it/s, est. speed input: 12068561.46 toks/s, output: 71856.44 toks/s]Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 35927.01it/s, est. speed input: 2315074.04 toks/s, output: 13654.15 toks/s] Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 6825.54it/s, est. speed input: 2315074.04 toks/s, output: 13654.15 toks/s] 
+[rank0]:[W1217 16:35:25.518146126 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[2026-12-17 16:35:25] INFO modeling.py:987: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[3-bit] |h| = 1610037 bits | train risk 0.0007 | test risk 0.1392 | Catoni bound (beta=0.05) 1.0000
+2026-12-17T16:35:28.776773+0000 | reset | INFO - Compression lifecycle reset
+2026-12-17T16:35:28.779676+0000 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-17T16:35:29.733695+0000 | initialize | INFO - Compression lifecycle initialized for 2 modifiers
+2026-12-17T16:35:29.733828+0000 | from_modifiers | WARNING - Calibration pipeline is set to `basic`, but it is recommended to use `sequential`
+[2026-12-17 16:35:29] INFO modeling.py:987: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Applying v transforms:   0%|          | 0/448 [00:00<?, ?it/s]Applying v transforms: 100%|██████████| 448/448 [00:00<00:00, 6050.42it/s]
+Applying u transforms:   0%|          | 0/448 [00:00<?, ?it/s]Applying u transforms: 100%|██████████| 448/448 [00:00<00:00, 6090.82it/s]
+Calibrating:   0%|          | 0/375 [00:00<?, ?it/s]Calibrating:   0%|          | 1/375 [00:00<05:34,  1.12it/s]Calibrating:   1%|          | 2/375 [00:01<05:29,  1.13it/s]Calibrating:   1%|          | 3/375 [00:02<05:26,  1.14it/s]Calibrating:   1%|          | 4/375 [00:03<05:24,  1.14it/s]Calibrating:   1%|▏         | 5/375 [00:04<05:23,  1.14it/s]Calibrating:   2%|▏         | 6/375 [00:05<05:22,  1.14it/s]Calibrating:   2%|▏         | 7/375 [00:06<05:21,  1.14it/s]Calibrating:   2%|▏         | 8/375 [00:07<05:20,  1.14it/s]Calibrating:   2%|▏         | 9/375 [00:07<05:19,  1.14it/s]Calibrating:   3%|▎         | 10/375 [00:08<05:18,  1.14it/s]Calibrating:   3%|▎         | 11/375 [00:09<05:18,  1.14it/s]Calibrating:   3%|▎         | 12/375 [00:10<05:17,  1.14it/s]Calibrating:   3%|▎         | 13/375 [00:11<05:16,  1.14it/s]Calibrating:   4%|▎         | 14/375 [00:12<05:16,  1.14it/s]Calibrating:   4%|▍         | 15/375 [00:13<05:15,  1.14it/s]Calibrating:   4%|▍         | 16/375 [00:14<05:13,  1.15it/s]Calibrating:   5%|▍         | 17/375 [00:14<05:12,  1.14it/s]Calibrating:   5%|▍         | 18/375 [00:15<05:12,  1.14it/s]Calibrating:   5%|▌         | 19/375 [00:16<05:11,  1.14it/s]Calibrating:   5%|▌         | 20/375 [00:17<05:10,  1.14it/s]Calibrating:   6%|▌         | 21/375 [00:18<05:10,  1.14it/s]Calibrating:   6%|▌         | 22/375 [00:19<05:09,  1.14it/s]Calibrating:   6%|▌         | 23/375 [00:20<05:08,  1.14it/s]Calibrating:   6%|▋         | 24/375 [00:21<05:07,  1.14it/s]Calibrating:   7%|▋         | 25/375 [00:21<05:06,  1.14it/s]Calibrating:   7%|▋         | 26/375 [00:22<05:05,  1.14it/s]Calibrating:   7%|▋         | 27/375 [00:23<05:04,  1.14it/s]Calibrating:   7%|▋         | 28/375 [00:24<05:04,  1.14it/s]Calibrating:   8%|▊         | 29/375 [00:25<05:03,  1.14it/s]Calibrating:   8%|▊         | 30/375 [00:26<05:02,  1.14it/s]Calibrating:   8%|▊         | 31/375 [00:27<05:01,  1.14it/s]Calibrating:   9%|▊         | 32/375 [00:28<05:00,  1.14it/s]Calibrating:   9%|▉         | 33/375 [00:28<05:00,  1.14it/s]Calibrating:   9%|▉         | 34/375 [00:29<04:59,  1.14it/s]Calibrating:   9%|▉         | 35/375 [00:30<04:58,  1.14it/s]Calibrating:  10%|▉         | 36/375 [00:31<04:56,  1.14it/s]Calibrating:  10%|▉         | 37/375 [00:32<04:56,  1.14it/s]Calibrating:  10%|█         | 38/375 [00:33<04:55,  1.14it/s]Calibrating:  10%|█         | 39/375 [00:34<04:54,  1.14it/s]Calibrating:  11%|█         | 40/375 [00:35<04:53,  1.14it/s]Calibrating:  11%|█         | 41/375 [00:35<04:53,  1.14it/s]Calibrating:  11%|█         | 42/375 [00:36<04:52,  1.14it/s]Calibrating:  11%|█▏        | 43/375 [00:37<04:51,  1.14it/s]Calibrating:  12%|█▏        | 44/375 [00:38<04:50,  1.14it/s]Calibrating:  12%|█▏        | 45/375 [00:39<04:49,  1.14it/s]Calibrating:  12%|█▏        | 46/375 [00:40<04:48,  1.14it/s]Calibrating:  13%|█▎        | 47/375 [00:41<04:47,  1.14it/s]Calibrating:  13%|█▎        | 48/375 [00:42<04:47,  1.14it/s]Calibrating:  13%|█▎        | 49/375 [00:42<04:46,  1.14it/s]Calibrating:  13%|█▎        | 50/375 [00:43<04:44,  1.14it/s]Calibrating:  14%|█▎        | 51/375 [00:44<04:44,  1.14it/s]Calibrating:  14%|█▍        | 52/375 [00:45<04:43,  1.14it/s]Calibrating:  14%|█▍        | 53/375 [00:46<04:42,  1.14it/s]Calibrating:  14%|█▍        | 54/375 [00:47<04:41,  1.14it/s]Calibrating:  15%|█▍        | 55/375 [00:48<04:40,  1.14it/s]Calibrating:  15%|█▍        | 56/375 [00:49<04:40,  1.14it/s]Calibrating:  15%|█▌        | 57/375 [00:49<04:39,  1.14it/s]Calibrating:  15%|█▌        | 58/375 [00:50<04:38,  1.14it/s]Calibrating:  16%|█▌        | 59/375 [00:51<04:37,  1.14it/s]Calibrating:  16%|█▌        | 60/375 [00:52<04:36,  1.14it/s]Calibrating:  16%|█▋        | 61/375 [00:53<04:35,  1.14it/s]Calibrating:  17%|█▋        | 62/375 [00:54<04:34,  1.14it/s]Calibrating:  17%|█▋        | 63/375 [00:55<04:33,  1.14it/s]Calibrating:  17%|█▋        | 64/375 [00:56<04:32,  1.14it/s]Calibrating:  17%|█▋        | 65/375 [00:56<04:31,  1.14it/s]Calibrating:  18%|█▊        | 66/375 [00:57<04:30,  1.14it/s]Calibrating:  18%|█▊        | 67/375 [00:58<04:30,  1.14it/s]Calibrating:  18%|█▊        | 68/375 [00:59<04:29,  1.14it/s]Calibrating:  18%|█▊        | 69/375 [01:00<04:28,  1.14it/s]Calibrating:  19%|█▊        | 70/375 [01:01<04:28,  1.14it/s]Calibrating:  19%|█▉        | 71/375 [01:02<04:27,  1.14it/s]Calibrating:  19%|█▉        | 72/375 [01:03<04:26,  1.14it/s]Calibrating:  19%|█▉        | 73/375 [01:04<04:25,  1.14it/s]Calibrating:  20%|█▉        | 74/375 [01:04<04:24,  1.14it/s]Calibrating:  20%|██        | 75/375 [01:05<04:23,  1.14it/s]Calibrating:  20%|██        | 76/375 [01:06<04:22,  1.14it/s]Calibrating:  21%|██        | 77/375 [01:07<04:21,  1.14it/s]Calibrating:  21%|██        | 78/375 [01:08<04:20,  1.14it/s]Calibrating:  21%|██        | 79/375 [01:09<04:20,  1.14it/s]Calibrating:  21%|██▏       | 80/375 [01:10<04:19,  1.14it/s]Calibrating:  22%|██▏       | 81/375 [01:11<04:18,  1.14it/s]Calibrating:  22%|██▏       | 82/375 [01:11<04:17,  1.14it/s]Calibrating:  22%|██▏       | 83/375 [01:12<04:16,  1.14it/s]Calibrating:  22%|██▏       | 84/375 [01:13<04:16,  1.14it/s]Calibrating:  23%|██▎       | 85/375 [01:14<04:15,  1.14it/s]Calibrating:  23%|██▎       | 86/375 [01:15<04:14,  1.14it/s]Calibrating:  23%|██▎       | 87/375 [01:16<04:13,  1.14it/s]Calibrating:  23%|██▎       | 88/375 [01:17<04:12,  1.14it/s]Calibrating:  24%|██▎       | 89/375 [01:18<04:11,  1.14it/s]Calibrating:  24%|██▍       | 90/375 [01:18<04:10,  1.14it/s]Calibrating:  24%|██▍       | 91/375 [01:19<04:09,  1.14it/s]Calibrating:  25%|██▍       | 92/375 [01:20<04:08,  1.14it/s]Calibrating:  25%|██▍       | 93/375 [01:21<04:08,  1.14it/s]Calibrating:  25%|██▌       | 94/375 [01:22<04:07,  1.14it/s]Calibrating:  25%|██▌       | 95/375 [01:23<04:06,  1.14it/s]Calibrating:  26%|██▌       | 96/375 [01:24<04:05,  1.14it/s]Calibrating:  26%|██▌       | 97/375 [01:25<04:04,  1.14it/s]Calibrating:  26%|██▌       | 98/375 [01:26<04:03,  1.14it/s]Calibrating:  26%|██▋       | 99/375 [01:26<04:02,  1.14it/s]Calibrating:  27%|██▋       | 100/375 [01:27<04:01,  1.14it/s]Calibrating:  27%|██▋       | 101/375 [01:28<04:00,  1.14it/s]Calibrating:  27%|██▋       | 102/375 [01:29<04:00,  1.14it/s]Calibrating:  27%|██▋       | 103/375 [01:30<03:59,  1.14it/s]Calibrating:  28%|██▊       | 104/375 [01:31<03:58,  1.14it/s]Calibrating:  28%|██▊       | 105/375 [01:32<03:57,  1.14it/s]Calibrating:  28%|██▊       | 106/375 [01:33<03:56,  1.14it/s]Calibrating:  29%|██▊       | 107/375 [01:33<03:55,  1.14it/s]Calibrating:  29%|██▉       | 108/375 [01:34<03:54,  1.14it/s]Calibrating:  29%|██▉       | 109/375 [01:35<03:53,  1.14it/s]Calibrating:  29%|██▉       | 110/375 [01:36<03:53,  1.14it/s]Calibrating:  30%|██▉       | 111/375 [01:37<03:52,  1.14it/s]Calibrating:  30%|██▉       | 112/375 [01:38<03:51,  1.14it/s]Calibrating:  30%|███       | 113/375 [01:39<03:50,  1.14it/s]Calibrating:  30%|███       | 114/375 [01:40<03:49,  1.14it/s]Calibrating:  31%|███       | 115/375 [01:40<03:48,  1.14it/s]Calibrating:  31%|███       | 116/375 [01:41<03:47,  1.14it/s]Calibrating:  31%|███       | 117/375 [01:42<03:46,  1.14it/s]Calibrating:  31%|███▏      | 118/375 [01:43<03:46,  1.14it/s]Calibrating:  32%|███▏      | 119/375 [01:44<03:45,  1.14it/s]Calibrating:  32%|███▏      | 120/375 [01:45<03:44,  1.14it/s]Calibrating:  32%|███▏      | 121/375 [01:46<03:43,  1.14it/s]Calibrating:  33%|███▎      | 122/375 [01:47<03:42,  1.14it/s]Calibrating:  33%|███▎      | 123/375 [01:47<03:41,  1.14it/s]Calibrating:  33%|███▎      | 124/375 [01:48<03:40,  1.14it/s]Calibrating:  33%|███▎      | 125/375 [01:49<03:39,  1.14it/s]Calibrating:  34%|███▎      | 126/375 [01:50<03:39,  1.14it/s]Calibrating:  34%|███▍      | 127/375 [01:51<03:38,  1.14it/s]Calibrating:  34%|███▍      | 128/375 [01:52<03:37,  1.14it/s]Calibrating:  34%|███▍      | 129/375 [01:53<03:36,  1.14it/s]Calibrating:  35%|███▍      | 130/375 [01:54<03:35,  1.14it/s]Calibrating:  35%|███▍      | 131/375 [01:55<03:34,  1.14it/s]Calibrating:  35%|███▌      | 132/375 [01:55<03:33,  1.14it/s]Calibrating:  35%|███▌      | 133/375 [01:56<03:32,  1.14it/s]Calibrating:  36%|███▌      | 134/375 [01:57<03:32,  1.14it/s]Calibrating:  36%|███▌      | 135/375 [01:58<03:31,  1.14it/s]Calibrating:  36%|███▋      | 136/375 [01:59<03:30,  1.14it/s]Calibrating:  37%|███▋      | 137/375 [02:00<03:29,  1.14it/s]Calibrating:  37%|███▋      | 138/375 [02:01<03:28,  1.14it/s]Calibrating:  37%|███▋      | 139/375 [02:02<03:27,  1.14it/s]Calibrating:  37%|███▋      | 140/375 [02:02<03:26,  1.14it/s]Calibrating:  38%|███▊      | 141/375 [02:03<03:25,  1.14it/s]Calibrating:  38%|███▊      | 142/375 [02:04<03:25,  1.14it/s]Calibrating:  38%|███▊      | 143/375 [02:05<03:24,  1.14it/s]Calibrating:  38%|███▊      | 144/375 [02:06<03:22,  1.14it/s]Calibrating:  39%|███▊      | 145/375 [02:07<03:22,  1.14it/s]Calibrating:  39%|███▉      | 146/375 [02:08<03:21,  1.14it/s]Calibrating:  39%|███▉      | 147/375 [02:09<03:20,  1.14it/s]Calibrating:  39%|███▉      | 148/375 [02:09<03:19,  1.14it/s]Calibrating:  40%|███▉      | 149/375 [02:10<03:18,  1.14it/s]Calibrating:  40%|████      | 150/375 [02:11<03:18,  1.14it/s]Calibrating:  40%|████      | 151/375 [02:12<03:17,  1.14it/s]Calibrating:  41%|████      | 152/375 [02:13<03:16,  1.14it/s]Calibrating:  41%|████      | 153/375 [02:14<03:15,  1.14it/s]Calibrating:  41%|████      | 154/375 [02:15<03:14,  1.14it/s]Calibrating:  41%|████▏     | 155/375 [02:16<03:13,  1.14it/s]Calibrating:  42%|████▏     | 156/375 [02:17<03:12,  1.14it/s]Calibrating:  42%|████▏     | 157/375 [02:17<03:11,  1.14it/s]Calibrating:  42%|████▏     | 158/375 [02:18<03:10,  1.14it/s]Calibrating:  42%|████▏     | 159/375 [02:19<03:09,  1.14it/s]Calibrating:  43%|████▎     | 160/375 [02:20<03:09,  1.14it/s]Calibrating:  43%|████▎     | 161/375 [02:21<03:08,  1.14it/s]Calibrating:  43%|████▎     | 162/375 [02:22<03:07,  1.14it/s]Calibrating:  43%|████▎     | 163/375 [02:23<03:06,  1.14it/s]Calibrating:  44%|████▎     | 164/375 [02:24<03:05,  1.14it/s]Calibrating:  44%|████▍     | 165/375 [02:24<03:04,  1.14it/s]Calibrating:  44%|████▍     | 166/375 [02:25<03:03,  1.14it/s]Calibrating:  45%|████▍     | 167/375 [02:26<03:02,  1.14it/s]Calibrating:  45%|████▍     | 168/375 [02:27<03:02,  1.14it/s]Calibrating:  45%|████▌     | 169/375 [02:28<03:01,  1.14it/s]Calibrating:  45%|████▌     | 170/375 [02:29<03:00,  1.14it/s]Calibrating:  46%|████▌     | 171/375 [02:30<02:59,  1.14it/s]Calibrating:  46%|████▌     | 172/375 [02:31<02:58,  1.14it/s]Calibrating:  46%|████▌     | 173/375 [02:31<02:57,  1.14it/s]Calibrating:  46%|████▋     | 174/375 [02:32<02:56,  1.14it/s]Calibrating:  47%|████▋     | 175/375 [02:33<02:56,  1.14it/s]Calibrating:  47%|████▋     | 176/375 [02:34<02:55,  1.14it/s]Calibrating:  47%|████▋     | 177/375 [02:35<02:54,  1.14it/s]Calibrating:  47%|████▋     | 178/375 [02:36<02:53,  1.14it/s]Calibrating:  48%|████▊     | 179/375 [02:37<02:52,  1.14it/s]Calibrating:  48%|████▊     | 180/375 [02:38<02:51,  1.14it/s]Calibrating:  48%|████▊     | 181/375 [02:39<02:50,  1.14it/s]Calibrating:  49%|████▊     | 182/375 [02:39<02:49,  1.14it/s]Calibrating:  49%|████▉     | 183/375 [02:40<02:48,  1.14it/s]Calibrating:  49%|████▉     | 184/375 [02:41<02:48,  1.14it/s]Calibrating:  49%|████▉     | 185/375 [02:42<02:47,  1.14it/s]Calibrating:  50%|████▉     | 186/375 [02:43<02:46,  1.14it/s]Calibrating:  50%|████▉     | 187/375 [02:44<02:45,  1.14it/s]Calibrating:  50%|█████     | 188/375 [02:45<02:44,  1.14it/s]Calibrating:  50%|█████     | 189/375 [02:46<02:43,  1.14it/s]Calibrating:  51%|█████     | 190/375 [02:46<02:42,  1.14it/s]Calibrating:  51%|█████     | 191/375 [02:47<02:41,  1.14it/s]Calibrating:  51%|█████     | 192/375 [02:48<02:41,  1.14it/s]Calibrating:  51%|█████▏    | 193/375 [02:49<02:40,  1.14it/s]Calibrating:  52%|█████▏    | 194/375 [02:50<02:39,  1.14it/s]Calibrating:  52%|█████▏    | 195/375 [02:51<02:38,  1.14it/s]Calibrating:  52%|█████▏    | 196/375 [02:52<02:37,  1.14it/s]Calibrating:  53%|█████▎    | 197/375 [02:53<02:36,  1.14it/s]Calibrating:  53%|█████▎    | 198/375 [02:53<02:35,  1.14it/s]Calibrating:  53%|█████▎    | 199/375 [02:54<02:34,  1.14it/s]Calibrating:  53%|█████▎    | 200/375 [02:55<02:33,  1.14it/s]Calibrating:  54%|█████▎    | 201/375 [02:56<02:33,  1.14it/s]Calibrating:  54%|█████▍    | 202/375 [02:57<02:32,  1.14it/s]Calibrating:  54%|█████▍    | 203/375 [02:58<02:31,  1.14it/s]Calibrating:  54%|█████▍    | 204/375 [02:59<02:30,  1.14it/s]Calibrating:  55%|█████▍    | 205/375 [03:00<02:29,  1.14it/s]Calibrating:  55%|█████▍    | 206/375 [03:01<02:28,  1.14it/s]Calibrating:  55%|█████▌    | 207/375 [03:01<02:27,  1.14it/s]Calibrating:  55%|█████▌    | 208/375 [03:02<02:26,  1.14it/s]Calibrating:  56%|█████▌    | 209/375 [03:03<02:26,  1.14it/s]Calibrating:  56%|█████▌    | 210/375 [03:04<02:25,  1.14it/s]Calibrating:  56%|█████▋    | 211/375 [03:05<02:24,  1.14it/s]Calibrating:  57%|█████▋    | 212/375 [03:06<02:23,  1.14it/s]Calibrating:  57%|█████▋    | 213/375 [03:07<02:22,  1.14it/s]Calibrating:  57%|█████▋    | 214/375 [03:08<02:21,  1.14it/s]Calibrating:  57%|█████▋    | 215/375 [03:08<02:20,  1.14it/s]Calibrating:  58%|█████▊    | 216/375 [03:09<02:20,  1.14it/s]Calibrating:  58%|█████▊    | 217/375 [03:10<02:19,  1.14it/s]Calibrating:  58%|█████▊    | 218/375 [03:11<02:18,  1.14it/s]Calibrating:  58%|█████▊    | 219/375 [03:12<02:17,  1.14it/s]Calibrating:  59%|█████▊    | 220/375 [03:13<02:16,  1.14it/s]Calibrating:  59%|█████▉    | 221/375 [03:14<02:15,  1.13it/s]Calibrating:  59%|█████▉    | 222/375 [03:15<02:14,  1.13it/s]Calibrating:  59%|█████▉    | 223/375 [03:15<02:14,  1.13it/s]Calibrating:  60%|█████▉    | 224/375 [03:16<02:13,  1.13it/s]Calibrating:  60%|██████    | 225/375 [03:17<02:12,  1.13it/s]Calibrating:  60%|██████    | 226/375 [03:18<02:11,  1.13it/s]Calibrating:  61%|██████    | 227/375 [03:19<02:10,  1.13it/s]Calibrating:  61%|██████    | 228/375 [03:20<02:09,  1.13it/s]Calibrating:  61%|██████    | 229/375 [03:21<02:08,  1.13it/s]Calibrating:  61%|██████▏   | 230/375 [03:22<02:08,  1.13it/s]Calibrating:  62%|██████▏   | 231/375 [03:23<02:07,  1.13it/s]Calibrating:  62%|██████▏   | 232/375 [03:23<02:06,  1.13it/s]Calibrating:  62%|██████▏   | 233/375 [03:24<02:05,  1.13it/s]Calibrating:  62%|██████▏   | 234/375 [03:25<02:04,  1.13it/s]Calibrating:  63%|██████▎   | 235/375 [03:26<02:03,  1.13it/s]Calibrating:  63%|██████▎   | 236/375 [03:27<02:02,  1.13it/s]Calibrating:  63%|██████▎   | 237/375 [03:28<02:01,  1.13it/s]Calibrating:  63%|██████▎   | 238/375 [03:29<02:01,  1.13it/s]Calibrating:  64%|██████▎   | 239/375 [03:30<02:00,  1.13it/s]Calibrating:  64%|██████▍   | 240/375 [03:31<01:59,  1.13it/s]Calibrating:  64%|██████▍   | 241/375 [03:31<01:58,  1.13it/s]Calibrating:  65%|██████▍   | 242/375 [03:32<01:57,  1.13it/s]Calibrating:  65%|██████▍   | 243/375 [03:33<01:56,  1.13it/s]Calibrating:  65%|██████▌   | 244/375 [03:34<01:55,  1.13it/s]Calibrating:  65%|██████▌   | 245/375 [03:35<01:54,  1.13it/s]Calibrating:  66%|██████▌   | 246/375 [03:36<01:53,  1.13it/s]Calibrating:  66%|██████▌   | 247/375 [03:37<01:53,  1.13it/s]Calibrating:  66%|██████▌   | 248/375 [03:38<01:52,  1.13it/s]Calibrating:  66%|██████▋   | 249/375 [03:38<01:51,  1.13it/s]Calibrating:  67%|██████▋   | 250/375 [03:39<01:50,  1.13it/s]Calibrating:  67%|██████▋   | 251/375 [03:40<01:49,  1.13it/s]Calibrating:  67%|██████▋   | 252/375 [03:41<01:48,  1.13it/s]Calibrating:  67%|██████▋   | 253/375 [03:42<01:47,  1.13it/s]Calibrating:  68%|██████▊   | 254/375 [03:43<01:46,  1.13it/s]Calibrating:  68%|██████▊   | 255/375 [03:44<01:45,  1.13it/s]Calibrating:  68%|██████▊   | 256/375 [03:45<01:44,  1.14it/s]Calibrating:  69%|██████▊   | 257/375 [03:45<01:43,  1.14it/s]Calibrating:  69%|██████▉   | 258/375 [03:46<01:42,  1.14it/s]Calibrating:  69%|██████▉   | 259/375 [03:47<01:42,  1.14it/s]Calibrating:  69%|██████▉   | 260/375 [03:48<01:41,  1.14it/s]Calibrating:  70%|██████▉   | 261/375 [03:49<01:40,  1.13it/s]Calibrating:  70%|██████▉   | 262/375 [03:50<01:39,  1.13it/s]Calibrating:  70%|███████   | 263/375 [03:51<01:38,  1.13it/s]Calibrating:  70%|███████   | 264/375 [03:52<01:37,  1.13it/s]Calibrating:  71%|███████   | 265/375 [03:53<01:37,  1.13it/s]Calibrating:  71%|███████   | 266/375 [03:53<01:36,  1.13it/s]Calibrating:  71%|███████   | 267/375 [03:54<01:35,  1.13it/s]Calibrating:  71%|███████▏  | 268/375 [03:55<01:34,  1.13it/s]Calibrating:  72%|███████▏  | 269/375 [03:56<01:33,  1.13it/s]Calibrating:  72%|███████▏  | 270/375 [03:57<01:32,  1.13it/s]Calibrating:  72%|███████▏  | 271/375 [03:58<01:31,  1.13it/s]Calibrating:  73%|███████▎  | 272/375 [03:59<01:30,  1.13it/s]Calibrating:  73%|███████▎  | 273/375 [04:00<01:29,  1.13it/s]Calibrating:  73%|███████▎  | 274/375 [04:00<01:29,  1.13it/s]Calibrating:  73%|███████▎  | 275/375 [04:01<01:28,  1.13it/s]Calibrating:  74%|███████▎  | 276/375 [04:02<01:27,  1.13it/s]Calibrating:  74%|███████▍  | 277/375 [04:03<01:26,  1.13it/s]Calibrating:  74%|███████▍  | 278/375 [04:04<01:25,  1.13it/s]Calibrating:  74%|███████▍  | 279/375 [04:05<01:24,  1.13it/s]Calibrating:  75%|███████▍  | 280/375 [04:06<01:23,  1.13it/s]Calibrating:  75%|███████▍  | 281/375 [04:07<01:22,  1.13it/s]Calibrating:  75%|███████▌  | 282/375 [04:08<01:22,  1.13it/s]Calibrating:  75%|███████▌  | 283/375 [04:08<01:21,  1.13it/s]Calibrating:  76%|███████▌  | 284/375 [04:09<01:20,  1.13it/s]Calibrating:  76%|███████▌  | 285/375 [04:10<01:19,  1.13it/s]Calibrating:  76%|███████▋  | 286/375 [04:11<01:18,  1.13it/s]Calibrating:  77%|███████▋  | 287/375 [04:12<01:17,  1.13it/s]Calibrating:  77%|███████▋  | 288/375 [04:13<01:16,  1.13it/s]Calibrating:  77%|███████▋  | 289/375 [04:14<01:15,  1.13it/s]Calibrating:  77%|███████▋  | 290/375 [04:15<01:14,  1.13it/s]Calibrating:  78%|███████▊  | 291/375 [04:15<01:13,  1.14it/s]Calibrating:  78%|███████▊  | 292/375 [04:16<01:13,  1.14it/s]Calibrating:  78%|███████▊  | 293/375 [04:17<01:12,  1.13it/s]Calibrating:  78%|███████▊  | 294/375 [04:18<01:11,  1.13it/s]Calibrating:  79%|███████▊  | 295/375 [04:19<01:10,  1.13it/s]Calibrating:  79%|███████▉  | 296/375 [04:20<01:09,  1.13it/s]Calibrating:  79%|███████▉  | 297/375 [04:21<01:08,  1.13it/s]Calibrating:  79%|███████▉  | 298/375 [04:22<01:07,  1.13it/s]Calibrating:  80%|███████▉  | 299/375 [04:23<01:06,  1.13it/s]Calibrating:  80%|████████  | 300/375 [04:23<01:06,  1.13it/s]Calibrating:  80%|████████  | 301/375 [04:24<01:05,  1.13it/s]Calibrating:  81%|████████  | 302/375 [04:25<01:04,  1.13it/s]Calibrating:  81%|████████  | 303/375 [04:26<01:03,  1.13it/s]Calibrating:  81%|████████  | 304/375 [04:27<01:02,  1.13it/s]Calibrating:  81%|████████▏ | 305/375 [04:28<01:01,  1.13it/s]Calibrating:  82%|████████▏ | 306/375 [04:29<01:00,  1.13it/s]Calibrating:  82%|████████▏ | 307/375 [04:30<00:59,  1.13it/s]Calibrating:  82%|████████▏ | 308/375 [04:30<00:59,  1.13it/s]Calibrating:  82%|████████▏ | 309/375 [04:31<00:58,  1.13it/s]Calibrating:  83%|████████▎ | 310/375 [04:32<00:57,  1.14it/s]Calibrating:  83%|████████▎ | 311/375 [04:33<00:56,  1.14it/s]Calibrating:  83%|████████▎ | 312/375 [04:34<00:55,  1.13it/s]Calibrating:  83%|████████▎ | 313/375 [04:35<00:54,  1.13it/s]Calibrating:  84%|████████▎ | 314/375 [04:36<00:53,  1.13it/s]Calibrating:  84%|████████▍ | 315/375 [04:37<00:52,  1.14it/s]Calibrating:  84%|████████▍ | 316/375 [04:38<00:51,  1.13it/s]Calibrating:  85%|████████▍ | 317/375 [04:38<00:51,  1.13it/s]Calibrating:  85%|████████▍ | 318/375 [04:39<00:50,  1.13it/s]Calibrating:  85%|████████▌ | 319/375 [04:40<00:49,  1.13it/s]Calibrating:  85%|████████▌ | 320/375 [04:41<00:48,  1.13it/s]Calibrating:  86%|████████▌ | 321/375 [04:42<00:47,  1.13it/s]Calibrating:  86%|████████▌ | 322/375 [04:43<00:46,  1.13it/s]Calibrating:  86%|████████▌ | 323/375 [04:44<00:45,  1.13it/s]Calibrating:  86%|████████▋ | 324/375 [04:45<00:44,  1.13it/s]Calibrating:  87%|████████▋ | 325/375 [04:45<00:44,  1.13it/s]Calibrating:  87%|████████▋ | 326/375 [04:46<00:43,  1.13it/s]Calibrating:  87%|████████▋ | 327/375 [04:47<00:42,  1.13it/s]Calibrating:  87%|████████▋ | 328/375 [04:48<00:41,  1.13it/s]Calibrating:  88%|████████▊ | 329/375 [04:49<00:40,  1.13it/s]Calibrating:  88%|████████▊ | 330/375 [04:50<00:39,  1.13it/s]Calibrating:  88%|████████▊ | 331/375 [04:51<00:38,  1.13it/s]Calibrating:  89%|████████▊ | 332/375 [04:52<00:37,  1.13it/s]Calibrating:  89%|████████▉ | 333/375 [04:53<00:37,  1.13it/s]Calibrating:  89%|████████▉ | 334/375 [04:53<00:36,  1.13it/s]Calibrating:  89%|████████▉ | 335/375 [04:54<00:35,  1.13it/s]Calibrating:  90%|████████▉ | 336/375 [04:55<00:34,  1.13it/s]Calibrating:  90%|████████▉ | 337/375 [04:56<00:33,  1.13it/s]Calibrating:  90%|█████████ | 338/375 [04:57<00:32,  1.13it/s]Calibrating:  90%|█████████ | 339/375 [04:58<00:31,  1.13it/s]Calibrating:  91%|█████████ | 340/375 [04:59<00:30,  1.13it/s]Calibrating:  91%|█████████ | 341/375 [05:00<00:29,  1.13it/s]Calibrating:  91%|█████████ | 342/375 [05:00<00:29,  1.13it/s]Calibrating:  91%|█████████▏| 343/375 [05:01<00:28,  1.13it/s]Calibrating:  92%|█████████▏| 344/375 [05:02<00:27,  1.13it/s]Calibrating:  92%|█████████▏| 345/375 [05:03<00:26,  1.13it/s]Calibrating:  92%|█████████▏| 346/375 [05:04<00:25,  1.13it/s]Calibrating:  93%|█████████▎| 347/375 [05:05<00:24,  1.13it/s]Calibrating:  93%|█████████▎| 348/375 [05:06<00:23,  1.13it/s]Calibrating:  93%|█████████▎| 349/375 [05:07<00:22,  1.13it/s]Calibrating:  93%|█████████▎| 350/375 [05:08<00:22,  1.13it/s]Calibrating:  94%|█████████▎| 351/375 [05:08<00:21,  1.13it/s]Calibrating:  94%|█████████▍| 352/375 [05:09<00:20,  1.13it/s]Calibrating:  94%|█████████▍| 353/375 [05:10<00:19,  1.13it/s]Calibrating:  94%|█████████▍| 354/375 [05:11<00:18,  1.13it/s]Calibrating:  95%|█████████▍| 355/375 [05:12<00:17,  1.13it/s]Calibrating:  95%|█████████▍| 356/375 [05:13<00:16,  1.13it/s]Calibrating:  95%|█████████▌| 357/375 [05:14<00:15,  1.13it/s]Calibrating:  95%|█████████▌| 358/375 [05:15<00:14,  1.13it/s]Calibrating:  96%|█████████▌| 359/375 [05:15<00:14,  1.13it/s]Calibrating:  96%|█████████▌| 360/375 [05:16<00:13,  1.13it/s]Calibrating:  96%|█████████▋| 361/375 [05:17<00:12,  1.13it/s]Calibrating:  97%|█████████▋| 362/375 [05:18<00:11,  1.14it/s]Calibrating:  97%|█████████▋| 363/375 [05:19<00:10,  1.14it/s]Calibrating:  97%|█████████▋| 364/375 [05:20<00:09,  1.14it/s]Calibrating:  97%|█████████▋| 365/375 [05:21<00:08,  1.14it/s]Calibrating:  98%|█████████▊| 366/375 [05:22<00:07,  1.13it/s]Calibrating:  98%|█████████▊| 367/375 [05:22<00:07,  1.13it/s]Calibrating:  98%|█████████▊| 368/375 [05:23<00:06,  1.13it/s]Calibrating:  98%|█████████▊| 369/375 [05:24<00:05,  1.14it/s]Calibrating:  99%|█████████▊| 370/375 [05:25<00:04,  1.13it/s]Calibrating:  99%|█████████▉| 371/375 [05:26<00:03,  1.13it/s]Calibrating:  99%|█████████▉| 372/375 [05:27<00:02,  1.14it/s]Calibrating:  99%|█████████▉| 373/375 [05:28<00:01,  1.13it/s]Calibrating: 100%|█████████▉| 374/375 [05:29<00:00,  1.13it/s]Calibrating: 100%|██████████| 375/375 [05:30<00:00,  1.13it/s]Calibrating: 100%|██████████| 375/375 [05:30<00:00,  1.14it/s]
+2026-12-17T16:41:03.434666+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:04.993252+0000 | compress | METRIC - time 1.56s
+2026-12-17T16:41:04.993420+0000 | compress | METRIC - error 0.28
+2026-12-17T16:41:04.993667+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:04.993778+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:04.993975+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:04.996496+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:04.996601+0000 | compress | METRIC - error 2.67
+2026-12-17T16:41:04.996720+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:04.996817+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:04.996997+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:06.495122+0000 | compress | METRIC - time 1.50s
+2026-12-17T16:41:06.495260+0000 | compress | METRIC - error 0.25
+2026-12-17T16:41:06.495407+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:06.495508+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:06.495695+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:06.498159+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:06.498261+0000 | compress | METRIC - error 2.70
+2026-12-17T16:41:06.498378+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:06.498468+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:06.498650+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:07.986083+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:07.986220+0000 | compress | METRIC - error 0.30
+2026-12-17T16:41:07.986365+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:07.986465+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:07.986652+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:07.989086+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:07.989189+0000 | compress | METRIC - error 1.36
+2026-12-17T16:41:07.989306+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:07.989402+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:07.989582+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:09.472574+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:09.472724+0000 | compress | METRIC - error 0.00
+2026-12-17T16:41:09.472874+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:09.472977+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:09.473162+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:09.475602+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:09.475703+0000 | compress | METRIC - error 0.03
+2026-12-17T16:41:09.475825+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:09.475923+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:09.476112+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:10.964820+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:10.964957+0000 | compress | METRIC - error 0.22
+2026-12-17T16:41:10.965099+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:10.965202+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:10.965394+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:10.967836+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:10.967943+0000 | compress | METRIC - error 26.36
+2026-12-17T16:41:10.968059+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:10.968156+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:10.968339+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:12.458494+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:12.458627+0000 | compress | METRIC - error 0.18
+2026-12-17T16:41:12.458770+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:12.458886+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:12.459077+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:12.461528+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:12.461631+0000 | compress | METRIC - error 19.31
+2026-12-17T16:41:12.461746+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:12.461842+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:12.462058+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:18.558278+0000 | compress | METRIC - time 6.10s
+2026-12-17T16:41:18.558436+0000 | compress | METRIC - error 0.01
+2026-12-17T16:41:18.558590+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:18.558696+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:18.558908+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:18.561403+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:18.561506+0000 | compress | METRIC - error 0.25
+2026-12-17T16:41:18.561627+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:18.561723+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:18.561908+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:20.085111+0000 | compress | METRIC - time 1.52s
+2026-12-17T16:41:20.085292+0000 | compress | METRIC - error 0.84
+2026-12-17T16:41:20.085459+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:20.085564+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:20.085754+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:20.088219+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:20.088323+0000 | compress | METRIC - error 22.24
+2026-12-17T16:41:20.088753+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:20.088863+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:20.089047+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:21.573226+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:21.573360+0000 | compress | METRIC - error 0.70
+2026-12-17T16:41:21.573504+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:21.573605+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:21.573794+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:21.576289+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:21.576393+0000 | compress | METRIC - error 1.20
+2026-12-17T16:41:21.576509+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:21.576609+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:21.576800+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:23.062601+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:23.062734+0000 | compress | METRIC - error 0.72
+2026-12-17T16:41:23.062890+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:23.062996+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:23.063186+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:23.065579+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:23.065681+0000 | compress | METRIC - error 3.65
+2026-12-17T16:41:23.065794+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:23.065892+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:23.066079+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:24.552749+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:24.552891+0000 | compress | METRIC - error 0.00
+2026-12-17T16:41:24.553032+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:24.553134+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:24.553328+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:24.555795+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:24.555895+0000 | compress | METRIC - error 0.09
+2026-12-17T16:41:24.556008+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:24.556103+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:24.556284+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:26.041218+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:26.041347+0000 | compress | METRIC - error 0.29
+2026-12-17T16:41:26.041487+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:26.041587+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:26.041775+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:26.044226+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:26.044330+0000 | compress | METRIC - error 40.24
+2026-12-17T16:41:26.044446+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:26.044544+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:26.044724+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:27.533957+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:27.534089+0000 | compress | METRIC - error 0.23
+2026-12-17T16:41:27.534227+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:27.534325+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:27.534522+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:27.536975+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:27.537080+0000 | compress | METRIC - error 8.52
+2026-12-17T16:41:27.537197+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:27.537292+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:27.537476+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:33.671746+0000 | compress | METRIC - time 6.13s
+2026-12-17T16:41:33.671899+0000 | compress | METRIC - error 5.96
+2026-12-17T16:41:33.672060+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:33.672167+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:33.672364+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:33.674867+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:33.674969+0000 | compress | METRIC - error 0.47
+2026-12-17T16:41:33.675084+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:33.675180+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:33.675366+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:35.201039+0000 | compress | METRIC - time 1.53s
+2026-12-17T16:41:35.201185+0000 | compress | METRIC - error 1.35
+2026-12-17T16:41:35.201329+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:35.201430+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:35.201620+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:35.204080+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:35.204186+0000 | compress | METRIC - error 30.24
+2026-12-17T16:41:35.204305+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:35.204402+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:35.204588+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:36.695631+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:36.695759+0000 | compress | METRIC - error 1.47
+2026-12-17T16:41:36.695903+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:36.696006+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:36.696199+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:36.698690+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:36.698799+0000 | compress | METRIC - error 9.71
+2026-12-17T16:41:36.698926+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:36.699025+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:36.699209+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:38.190956+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:38.191082+0000 | compress | METRIC - error 1.47
+2026-12-17T16:41:38.191225+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:38.191325+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:38.191510+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:38.193930+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:38.194030+0000 | compress | METRIC - error 13.22
+2026-12-17T16:41:38.194146+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:38.194239+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:38.194420+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:39.684402+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:39.684529+0000 | compress | METRIC - error 0.01
+2026-12-17T16:41:39.684666+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:39.684769+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:39.684955+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:39.687384+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:39.687485+0000 | compress | METRIC - error 0.05
+2026-12-17T16:41:39.687607+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:39.687703+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:39.687885+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:41.167976+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:41.168123+0000 | compress | METRIC - error 0.55
+2026-12-17T16:41:41.168275+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:41.168375+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:41.168559+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:41.171042+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:41.171145+0000 | compress | METRIC - error 29.99
+2026-12-17T16:41:41.171261+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:41.171357+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:41.171537+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:42.659026+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:42.659155+0000 | compress | METRIC - error 0.41
+2026-12-17T16:41:42.659297+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:42.659397+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:42.659585+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:42.661989+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:42.662091+0000 | compress | METRIC - error 16.75
+2026-12-17T16:41:42.662209+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:42.662303+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:42.662490+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:48.781456+0000 | compress | METRIC - time 6.12s
+2026-12-17T16:41:48.781593+0000 | compress | METRIC - error 0.03
+2026-12-17T16:41:48.781741+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:48.781844+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:48.782037+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:48.784502+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:48.784607+0000 | compress | METRIC - error 0.25
+2026-12-17T16:41:48.784723+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:48.784822+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:48.785008+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:50.306822+0000 | compress | METRIC - time 1.52s
+2026-12-17T16:41:50.306972+0000 | compress | METRIC - error 1.16
+2026-12-17T16:41:50.307124+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:50.307224+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:50.307416+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:50.309815+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:50.309919+0000 | compress | METRIC - error 105.88
+2026-12-17T16:41:50.310036+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:50.310132+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:50.310313+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:51.806688+0000 | compress | METRIC - time 1.50s
+2026-12-17T16:41:51.806828+0000 | compress | METRIC - error 1.17
+2026-12-17T16:41:51.806972+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:51.807077+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:51.807264+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:51.809697+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:51.809798+0000 | compress | METRIC - error 10.97
+2026-12-17T16:41:51.809916+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:51.810012+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:51.810195+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:53.294531+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:53.294656+0000 | compress | METRIC - error 0.98
+2026-12-17T16:41:53.294800+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:53.294907+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:53.295101+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:53.297505+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:53.297605+0000 | compress | METRIC - error 4.92
+2026-12-17T16:41:53.297718+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:53.297815+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:41:53.297997+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:54.782566+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:41:54.782696+0000 | compress | METRIC - error 0.02
+2026-12-17T16:41:54.782843+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:54.782948+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:54.783135+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:54.785575+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:54.785679+0000 | compress | METRIC - error 0.50
+2026-12-17T16:41:54.785796+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:54.785892+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:54.786081+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:56.274015+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:56.274144+0000 | compress | METRIC - error 0.62
+2026-12-17T16:41:56.274286+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:56.274390+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:56.274584+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:56.277027+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:56.277132+0000 | compress | METRIC - error 279.65
+2026-12-17T16:41:56.277252+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:56.277350+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:56.277541+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:41:57.763013+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:41:57.763141+0000 | compress | METRIC - error 0.64
+2026-12-17T16:41:57.763281+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:57.763383+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:41:57.763569+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:41:57.765981+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:41:57.766086+0000 | compress | METRIC - error 24.16
+2026-12-17T16:41:57.766202+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:41:57.766298+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:41:57.766481+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:03.899204+0000 | compress | METRIC - time 6.13s
+2026-12-17T16:42:03.899337+0000 | compress | METRIC - error 0.02
+2026-12-17T16:42:03.899481+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:03.899585+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:03.899782+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:03.902284+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:03.902387+0000 | compress | METRIC - error 0.20
+2026-12-17T16:42:03.902504+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:03.902607+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:03.902812+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:05.435738+0000 | compress | METRIC - time 1.53s
+2026-12-17T16:42:05.435868+0000 | compress | METRIC - error 0.90
+2026-12-17T16:42:05.436011+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:05.436117+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:05.436308+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:05.438756+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:05.438895+0000 | compress | METRIC - error 6.05
+2026-12-17T16:42:05.439017+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:05.439114+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:05.439298+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:06.928218+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:06.928349+0000 | compress | METRIC - error 1.25
+2026-12-17T16:42:06.928490+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:06.928593+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:06.928782+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:06.931245+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:06.931347+0000 | compress | METRIC - error 2.03
+2026-12-17T16:42:06.931470+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:06.931567+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:06.931748+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:08.418516+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:08.418646+0000 | compress | METRIC - error 1.13
+2026-12-17T16:42:08.418799+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:08.418911+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:08.419098+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:08.421499+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:08.421603+0000 | compress | METRIC - error 0.21
+2026-12-17T16:42:08.421723+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:08.421820+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:08.422005+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:09.913591+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:09.913717+0000 | compress | METRIC - error 0.02
+2026-12-17T16:42:09.913860+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:09.913965+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:09.914153+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:09.916628+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:09.916731+0000 | compress | METRIC - error 0.48
+2026-12-17T16:42:09.916850+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:09.916948+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:09.917128+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:11.395357+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:11.395511+0000 | compress | METRIC - error 0.54
+2026-12-17T16:42:11.395660+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:11.395760+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:11.395952+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:11.398367+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:11.398472+0000 | compress | METRIC - error 104.37
+2026-12-17T16:42:11.398591+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:11.398691+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:11.398895+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:12.884638+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:12.884764+0000 | compress | METRIC - error 0.44
+2026-12-17T16:42:12.884898+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:12.885005+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:12.885192+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:12.887588+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:12.887688+0000 | compress | METRIC - error 22.09
+2026-12-17T16:42:12.887808+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:12.887906+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:12.888088+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:18.987392+0000 | compress | METRIC - time 6.10s
+2026-12-17T16:42:18.987530+0000 | compress | METRIC - error 0.03
+2026-12-17T16:42:18.987677+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:18.987778+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:18.987969+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:18.990441+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:18.990546+0000 | compress | METRIC - error 0.18
+2026-12-17T16:42:18.990664+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:18.990758+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:18.990954+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:20.515488+0000 | compress | METRIC - time 1.52s
+2026-12-17T16:42:20.515634+0000 | compress | METRIC - error 1.35
+2026-12-17T16:42:20.515790+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:20.515895+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:20.516084+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:20.518508+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:20.518611+0000 | compress | METRIC - error 9.96
+2026-12-17T16:42:20.518733+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:20.518840+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:20.519028+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:22.009034+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:22.009164+0000 | compress | METRIC - error 2.66
+2026-12-17T16:42:22.009309+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:22.009409+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:22.009598+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:22.012045+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:22.012144+0000 | compress | METRIC - error 15.29
+2026-12-17T16:42:22.012257+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:22.012355+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:22.012546+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:23.493683+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:23.493812+0000 | compress | METRIC - error 2.03
+2026-12-17T16:42:23.493952+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:23.494053+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:23.494243+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:23.496685+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:23.496786+0000 | compress | METRIC - error 4.91
+2026-12-17T16:42:23.496900+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:23.496996+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:23.497176+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:24.984960+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:24.985085+0000 | compress | METRIC - error 0.03
+2026-12-17T16:42:24.985221+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:24.985321+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:24.985506+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:24.987927+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:24.988030+0000 | compress | METRIC - error 0.55
+2026-12-17T16:42:24.988143+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:24.988238+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:24.988425+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:26.482020+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:26.482154+0000 | compress | METRIC - error 0.61
+2026-12-17T16:42:26.482288+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:26.482389+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:26.482580+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:26.485046+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:26.485148+0000 | compress | METRIC - error 147.66
+2026-12-17T16:42:26.485266+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:26.485363+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:26.485549+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:27.965944+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:27.966072+0000 | compress | METRIC - error 0.63
+2026-12-17T16:42:27.966215+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:27.966320+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:27.966507+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:27.968946+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:27.969048+0000 | compress | METRIC - error 32.59
+2026-12-17T16:42:27.969165+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:27.969258+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:27.969443+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:34.083243+0000 | compress | METRIC - time 6.11s
+2026-12-17T16:42:34.083382+0000 | compress | METRIC - error 0.04
+2026-12-17T16:42:34.083536+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:34.083642+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:34.083838+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:34.086329+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:34.086433+0000 | compress | METRIC - error 0.34
+2026-12-17T16:42:34.086554+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:34.086652+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:34.086862+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:35.619007+0000 | compress | METRIC - time 1.53s
+2026-12-17T16:42:35.619139+0000 | compress | METRIC - error 1.07
+2026-12-17T16:42:35.619279+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:35.619385+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:35.619575+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:35.622051+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:35.622156+0000 | compress | METRIC - error 19.52
+2026-12-17T16:42:35.622273+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:35.622371+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:35.622553+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:37.109228+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:37.109358+0000 | compress | METRIC - error 1.70
+2026-12-17T16:42:37.109500+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:37.109604+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:37.109794+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:37.112261+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:37.112364+0000 | compress | METRIC - error 0.19
+2026-12-17T16:42:37.112485+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:37.112585+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:37.112768+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:38.599007+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:38.599129+0000 | compress | METRIC - error 1.42
+2026-12-17T16:42:38.599266+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:38.599371+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:38.599564+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:38.601955+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:38.602053+0000 | compress | METRIC - error 0.75
+2026-12-17T16:42:38.602167+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:38.602265+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:38.602458+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:40.094181+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:40.094309+0000 | compress | METRIC - error 0.03
+2026-12-17T16:42:40.094451+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:40.094553+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:40.094739+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:40.097174+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:40.097275+0000 | compress | METRIC - error 0.13
+2026-12-17T16:42:40.097388+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:40.097484+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:40.097664+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:41.578476+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:41.578631+0000 | compress | METRIC - error 0.66
+2026-12-17T16:42:41.578775+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:41.578888+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:41.579077+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:41.581532+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:41.581631+0000 | compress | METRIC - error 130.50
+2026-12-17T16:42:41.581741+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:41.581838+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:41.582024+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:43.069477+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:43.069601+0000 | compress | METRIC - error 0.59
+2026-12-17T16:42:43.069735+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:43.069835+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:43.070019+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:43.072436+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:43.072540+0000 | compress | METRIC - error 94.58
+2026-12-17T16:42:43.072655+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:43.072749+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:43.072930+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:49.185075+0000 | compress | METRIC - time 6.11s
+2026-12-17T16:42:49.185212+0000 | compress | METRIC - error 0.05
+2026-12-17T16:42:49.185359+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:49.185461+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:49.185655+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:49.188137+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:49.188237+0000 | compress | METRIC - error 0.54
+2026-12-17T16:42:49.188355+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:49.188448+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:49.188630+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:50.711341+0000 | compress | METRIC - time 1.52s
+2026-12-17T16:42:50.711473+0000 | compress | METRIC - error 1.47
+2026-12-17T16:42:50.711623+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:50.711724+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:50.711908+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:50.714363+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:50.714460+0000 | compress | METRIC - error 13.71
+2026-12-17T16:42:50.714575+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:50.714673+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:50.714871+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:52.204912+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:52.205040+0000 | compress | METRIC - error 1.46
+2026-12-17T16:42:52.205178+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:52.205280+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:52.205464+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:52.207882+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:52.207980+0000 | compress | METRIC - error 16.72
+2026-12-17T16:42:52.208090+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:52.208183+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:52.208367+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:53.689198+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:53.689324+0000 | compress | METRIC - error 1.34
+2026-12-17T16:42:53.689463+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:53.689566+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:53.689750+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:53.692185+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:53.692285+0000 | compress | METRIC - error 2.74
+2026-12-17T16:42:53.692400+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:53.692494+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:42:53.692678+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:55.172885+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:55.173013+0000 | compress | METRIC - error 0.03
+2026-12-17T16:42:55.173149+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:55.173250+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:55.173438+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:55.175898+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:55.175999+0000 | compress | METRIC - error 0.33
+2026-12-17T16:42:55.176111+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:55.176206+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:55.176391+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:56.667779+0000 | compress | METRIC - time 1.49s
+2026-12-17T16:42:56.667906+0000 | compress | METRIC - error 0.68
+2026-12-17T16:42:56.668046+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:56.668146+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:56.668337+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:56.670829+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:56.670929+0000 | compress | METRIC - error 15.29
+2026-12-17T16:42:56.671043+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:56.671142+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:56.671331+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:42:58.154100+0000 | compress | METRIC - time 1.48s
+2026-12-17T16:42:58.154228+0000 | compress | METRIC - error 0.42
+2026-12-17T16:42:58.154360+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:58.154459+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:42:58.154648+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:42:58.157071+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:42:58.157171+0000 | compress | METRIC - error 13.69
+2026-12-17T16:42:58.157286+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:42:58.157379+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:42:58.157563+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:04.281623+0000 | compress | METRIC - time 6.12s
+2026-12-17T16:43:04.281761+0000 | compress | METRIC - error 0.03
+2026-12-17T16:43:04.281910+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:04.282010+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:04.282201+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:04.284683+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:04.284786+0000 | compress | METRIC - error 0.40
+2026-12-17T16:43:04.284900+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:04.284997+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:04.285176+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:05.815128+0000 | compress | METRIC - time 1.53s
+2026-12-17T16:43:05.815259+0000 | compress | METRIC - error 1.26
+2026-12-17T16:43:05.815398+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:05.815500+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:05.815693+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:05.818107+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:05.818207+0000 | compress | METRIC - error 106.31
+2026-12-17T16:43:05.818326+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:05.818420+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:05.818606+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:07.147484+0000 | compress | METRIC - time 1.33s
+2026-12-17T16:43:07.147612+0000 | compress | METRIC - error 2.02
+2026-12-17T16:43:07.147746+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:07.147845+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:07.148025+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:07.150212+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:07.150311+0000 | compress | METRIC - error 4.79
+2026-12-17T16:43:07.150421+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:07.150515+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:07.150690+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:08.367524+0000 | compress | METRIC - time 1.22s
+2026-12-17T16:43:08.367767+0000 | compress | METRIC - error 1.56
+2026-12-17T16:43:08.367961+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:08.368044+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:08.368213+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:08.370328+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:08.370415+0000 | compress | METRIC - error 0.39
+2026-12-17T16:43:08.370516+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:08.370596+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:08.370764+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:09.574886+0000 | compress | METRIC - time 1.20s
+2026-12-17T16:43:09.575088+0000 | compress | METRIC - error 0.07
+2026-12-17T16:43:09.575265+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:09.575350+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:09.575523+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:09.577668+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:09.577754+0000 | compress | METRIC - error 0.28
+2026-12-17T16:43:09.577852+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:09.577931+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:09.578092+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:10.786723+0000 | compress | METRIC - time 1.21s
+2026-12-17T16:43:10.786945+0000 | compress | METRIC - error 0.74
+2026-12-17T16:43:10.787134+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:10.787218+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:10.787395+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:10.789538+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:10.789624+0000 | compress | METRIC - error 817.60
+2026-12-17T16:43:10.789723+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:10.789805+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:10.789975+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:11.965370+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:11.965556+0000 | compress | METRIC - error 0.37
+2026-12-17T16:43:11.965714+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:11.965793+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:11.965946+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:11.967844+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:11.967922+0000 | compress | METRIC - error 43.98
+2026-12-17T16:43:11.968011+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:11.968087+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:11.968233+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:16.721159+0000 | compress | METRIC - time 4.75s
+2026-12-17T16:43:16.721341+0000 | compress | METRIC - error 0.07
+2026-12-17T16:43:16.721512+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:16.721604+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:16.721780+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:16.723942+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:16.724034+0000 | compress | METRIC - error 0.50
+2026-12-17T16:43:16.724149+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:16.724235+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:16.724397+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:17.921570+0000 | compress | METRIC - time 1.20s
+2026-12-17T16:43:17.921694+0000 | compress | METRIC - error 0.87
+2026-12-17T16:43:17.921831+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:17.921926+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:17.922099+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:17.924082+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:17.924177+0000 | compress | METRIC - error 132.36
+2026-12-17T16:43:17.924287+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:17.924373+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:17.924533+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:19.101621+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:19.101734+0000 | compress | METRIC - error 0.88
+2026-12-17T16:43:19.101879+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:19.101967+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:19.102131+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:19.104108+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:19.104198+0000 | compress | METRIC - error 2.60
+2026-12-17T16:43:19.104301+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:19.104385+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:19.104537+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:20.284697+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:20.284828+0000 | compress | METRIC - error 0.98
+2026-12-17T16:43:20.284963+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:20.285052+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:20.285214+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:20.287145+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:20.287232+0000 | compress | METRIC - error 2.53
+2026-12-17T16:43:20.287338+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:20.287420+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:20.287575+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:21.452983+0000 | compress | METRIC - time 1.17s
+2026-12-17T16:43:21.453095+0000 | compress | METRIC - error 0.07
+2026-12-17T16:43:21.453221+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:21.453323+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:21.453488+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:21.455494+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:21.455587+0000 | compress | METRIC - error 0.39
+2026-12-17T16:43:21.455703+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:21.455795+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:21.455964+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:22.638679+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:22.638809+0000 | compress | METRIC - error 0.57
+2026-12-17T16:43:22.638950+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:22.639044+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:22.639211+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:22.641281+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:22.641375+0000 | compress | METRIC - error 441.77
+2026-12-17T16:43:22.641491+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:22.641585+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:22.641748+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:23.831785+0000 | compress | METRIC - time 1.19s
+2026-12-17T16:43:23.831901+0000 | compress | METRIC - error 0.46
+2026-12-17T16:43:23.832026+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:23.832122+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:23.832287+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:23.834267+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:23.834361+0000 | compress | METRIC - error 15.58
+2026-12-17T16:43:23.834469+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:23.834555+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:23.834715+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:28.803876+0000 | compress | METRIC - time 4.97s
+2026-12-17T16:43:28.804001+0000 | compress | METRIC - error 0.08
+2026-12-17T16:43:28.804140+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:28.804235+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:28.804414+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:28.806511+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:28.806601+0000 | compress | METRIC - error 0.01
+2026-12-17T16:43:28.806708+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:28.806804+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:28.806980+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:30.095803+0000 | compress | METRIC - time 1.29s
+2026-12-17T16:43:30.095915+0000 | compress | METRIC - error 1.07
+2026-12-17T16:43:30.096043+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:30.096132+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:30.096304+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:30.098368+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:30.098455+0000 | compress | METRIC - error 170.67
+2026-12-17T16:43:30.098558+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:30.098641+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:30.098828+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:31.377544+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:43:31.377661+0000 | compress | METRIC - error 2.59
+2026-12-17T16:43:31.377795+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:31.377891+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:31.378065+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:31.380154+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:31.380256+0000 | compress | METRIC - error 57.71
+2026-12-17T16:43:31.380363+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:31.380462+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:31.380633+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:32.656484+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:43:32.656606+0000 | compress | METRIC - error 1.62
+2026-12-17T16:43:32.656732+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:32.656825+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:32.656999+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:32.659125+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:32.659215+0000 | compress | METRIC - error 3.14
+2026-12-17T16:43:32.659319+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:32.659406+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:32.659577+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:33.941071+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:43:33.941185+0000 | compress | METRIC - error 0.06
+2026-12-17T16:43:33.941311+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:33.941400+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:33.941573+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:33.943717+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:33.943809+0000 | compress | METRIC - error 0.29
+2026-12-17T16:43:33.943912+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:33.943997+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:33.944170+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:35.238621+0000 | compress | METRIC - time 1.29s
+2026-12-17T16:43:35.238738+0000 | compress | METRIC - error 1.10
+2026-12-17T16:43:35.238879+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:35.238977+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:35.239163+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:35.241357+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:35.241450+0000 | compress | METRIC - error 52.83
+2026-12-17T16:43:35.241553+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:35.241646+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:35.241826+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:36.517818+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:43:36.517954+0000 | compress | METRIC - error 0.50
+2026-12-17T16:43:36.518088+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:36.518179+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:36.518349+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:36.520362+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:36.520450+0000 | compress | METRIC - error 12.13
+2026-12-17T16:43:36.520551+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:36.520633+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:36.520794+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:41.677988+0000 | compress | METRIC - time 5.16s
+2026-12-17T16:43:41.678117+0000 | compress | METRIC - error 0.06
+2026-12-17T16:43:41.678262+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:41.678352+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:41.678530+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:41.680707+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:41.680796+0000 | compress | METRIC - error 1.40
+2026-12-17T16:43:41.680900+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:41.680985+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:41.681156+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:43.029851+0000 | compress | METRIC - time 1.35s
+2026-12-17T16:43:43.030003+0000 | compress | METRIC - error 1.97
+2026-12-17T16:43:43.030142+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:43.030229+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:43.030406+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:43.032602+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:43.032690+0000 | compress | METRIC - error 1063.43
+2026-12-17T16:43:43.032794+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:43.032878+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:43.033082+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:44.343561+0000 | compress | METRIC - time 1.31s
+2026-12-17T16:43:44.343675+0000 | compress | METRIC - error 3.03
+2026-12-17T16:43:44.343807+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:44.343897+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:44.344065+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:44.345998+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:44.346084+0000 | compress | METRIC - error 10.95
+2026-12-17T16:43:44.346187+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:44.346265+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:44.346426+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:45.532269+0000 | compress | METRIC - time 1.19s
+2026-12-17T16:43:45.532382+0000 | compress | METRIC - error 2.25
+2026-12-17T16:43:45.532503+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:45.532590+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:45.532767+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:45.534884+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:45.534972+0000 | compress | METRIC - error 1.25
+2026-12-17T16:43:45.535079+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:45.535161+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:45.535329+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:46.768226+0000 | compress | METRIC - time 1.23s
+2026-12-17T16:43:46.768473+0000 | compress | METRIC - error 0.07
+2026-12-17T16:43:46.768684+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:46.768771+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:46.768944+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:46.771062+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:46.771148+0000 | compress | METRIC - error 0.56
+2026-12-17T16:43:46.771247+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:46.771329+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:46.771498+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:47.977992+0000 | compress | METRIC - time 1.21s
+2026-12-17T16:43:47.978200+0000 | compress | METRIC - error 0.92
+2026-12-17T16:43:47.978389+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:47.978471+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:47.978639+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:47.980774+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:47.980860+0000 | compress | METRIC - error 573.39
+2026-12-17T16:43:47.980957+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:47.981038+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:47.981201+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:49.185767+0000 | compress | METRIC - time 1.20s
+2026-12-17T16:43:49.185972+0000 | compress | METRIC - error 0.71
+2026-12-17T16:43:49.186156+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:49.186242+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:49.186418+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:49.188589+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:49.188674+0000 | compress | METRIC - error 51.14
+2026-12-17T16:43:49.188773+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:49.188857+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:49.189024+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:53.899357+0000 | compress | METRIC - time 4.71s
+2026-12-17T16:43:53.899550+0000 | compress | METRIC - error 0.11
+2026-12-17T16:43:53.899742+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:53.899836+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:53.900019+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:53.902096+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:53.902188+0000 | compress | METRIC - error 1.88
+2026-12-17T16:43:53.902299+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:53.902385+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:53.902551+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:55.168299+0000 | compress | METRIC - time 1.27s
+2026-12-17T16:43:55.168414+0000 | compress | METRIC - error 1.79
+2026-12-17T16:43:55.168575+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:55.168671+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:55.168852+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:55.170914+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:55.171014+0000 | compress | METRIC - error 94.51
+2026-12-17T16:43:55.171135+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:55.171228+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:55.171402+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:56.396853+0000 | compress | METRIC - time 1.23s
+2026-12-17T16:43:56.396970+0000 | compress | METRIC - error 1.87
+2026-12-17T16:43:56.397105+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:56.397193+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:56.397357+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:56.399309+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:56.399397+0000 | compress | METRIC - error 4.66
+2026-12-17T16:43:56.399499+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:56.399583+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:56.399741+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:57.578182+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:57.578299+0000 | compress | METRIC - error 2.91
+2026-12-17T16:43:57.578433+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:57.578524+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:57.578690+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:57.580632+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:57.580724+0000 | compress | METRIC - error 10.93
+2026-12-17T16:43:57.580829+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:57.580916+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:43:57.581082+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:58.774822+0000 | compress | METRIC - time 1.19s
+2026-12-17T16:43:58.774940+0000 | compress | METRIC - error 0.02
+2026-12-17T16:43:58.775067+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:58.775157+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:58.775316+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:58.777225+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:58.777318+0000 | compress | METRIC - error 0.07
+2026-12-17T16:43:58.777420+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:58.777505+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:58.777659+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:43:59.961251+0000 | compress | METRIC - time 1.18s
+2026-12-17T16:43:59.961367+0000 | compress | METRIC - error 0.85
+2026-12-17T16:43:59.961513+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:59.961613+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:43:59.961778+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:43:59.963860+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:43:59.963966+0000 | compress | METRIC - error 288.60
+2026-12-17T16:43:59.964077+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:43:59.964162+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:43:59.964322+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:01.156747+0000 | compress | METRIC - time 1.19s
+2026-12-17T16:44:01.156861+0000 | compress | METRIC - error 0.80
+2026-12-17T16:44:01.156991+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:01.157083+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:01.157241+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:01.159155+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:01.159245+0000 | compress | METRIC - error 39.70
+2026-12-17T16:44:01.159344+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:01.159428+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:01.159583+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:06.183572+0000 | compress | METRIC - time 5.02s
+2026-12-17T16:44:06.183698+0000 | compress | METRIC - error 0.14
+2026-12-17T16:44:06.183837+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:06.183928+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:06.184100+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:06.186108+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:06.186197+0000 | compress | METRIC - error 0.92
+2026-12-17T16:44:06.186304+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:06.186392+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:06.186556+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:07.439699+0000 | compress | METRIC - time 1.25s
+2026-12-17T16:44:07.439815+0000 | compress | METRIC - error 1.76
+2026-12-17T16:44:07.439951+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:07.440042+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:07.440218+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:07.442309+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:07.442397+0000 | compress | METRIC - error 177.09
+2026-12-17T16:44:07.442501+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:07.442586+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:07.442758+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:08.707476+0000 | compress | METRIC - time 1.26s
+2026-12-17T16:44:08.707594+0000 | compress | METRIC - error 2.67
+2026-12-17T16:44:08.707725+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:08.707813+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:08.707986+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:08.710058+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:08.710148+0000 | compress | METRIC - error 0.05
+2026-12-17T16:44:08.710256+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:08.710343+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:08.710515+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:09.998197+0000 | compress | METRIC - time 1.29s
+2026-12-17T16:44:09.998313+0000 | compress | METRIC - error 1.84
+2026-12-17T16:44:09.998446+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:09.998535+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:09.998707+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:10.000794+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:10.000882+0000 | compress | METRIC - error 1.09
+2026-12-17T16:44:10.000987+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:10.001071+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:10.001235+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:11.279786+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:44:11.279899+0000 | compress | METRIC - error 0.06
+2026-12-17T16:44:11.280031+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:11.280119+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:11.280295+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:11.282354+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:11.282439+0000 | compress | METRIC - error 0.09
+2026-12-17T16:44:11.282543+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:11.282628+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:11.282814+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:12.558094+0000 | compress | METRIC - time 1.28s
+2026-12-17T16:44:12.558205+0000 | compress | METRIC - error 1.49
+2026-12-17T16:44:12.558329+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:12.558415+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:12.558594+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:12.560744+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:12.560833+0000 | compress | METRIC - error 288.69
+2026-12-17T16:44:12.560942+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:12.561025+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:12.561201+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:13.828708+0000 | compress | METRIC - time 1.27s
+2026-12-17T16:44:13.828862+0000 | compress | METRIC - error 0.97
+2026-12-17T16:44:13.828986+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:13.829069+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:13.829230+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:13.831204+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:13.831289+0000 | compress | METRIC - error 11.81
+2026-12-17T16:44:13.831390+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:13.831472+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:13.831630+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:18.962031+0000 | compress | METRIC - time 5.13s
+2026-12-17T16:44:18.962147+0000 | compress | METRIC - error 0.21
+2026-12-17T16:44:18.962277+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:18.962365+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:18.962538+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:18.964688+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:18.964775+0000 | compress | METRIC - error 1.12
+2026-12-17T16:44:18.964879+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:18.964960+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:18.965129+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:20.279718+0000 | compress | METRIC - time 1.31s
+2026-12-17T16:44:20.279825+0000 | compress | METRIC - error 1.81
+2026-12-17T16:44:20.279957+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:20.280042+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:20.280215+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:20.282297+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:20.282384+0000 | compress | METRIC - error 0.55
+2026-12-17T16:44:20.282487+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:20.282568+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:20.282737+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:21.574376+0000 | compress | METRIC - time 1.29s
+2026-12-17T16:44:21.574487+0000 | compress | METRIC - error 1.86
+2026-12-17T16:44:21.574610+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:21.574696+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:21.574887+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:21.576978+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:21.577063+0000 | compress | METRIC - error 41.74
+2026-12-17T16:44:21.577170+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:21.577251+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:21.577419+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:22.801943+0000 | compress | METRIC - time 1.22s
+2026-12-17T16:44:22.802052+0000 | compress | METRIC - error 1.49
+2026-12-17T16:44:22.802175+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:22.802263+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:22.802433+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:22.804404+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:22.804491+0000 | compress | METRIC - error 1.27
+2026-12-17T16:44:22.804591+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:22.804670+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:22.804820+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:23.921473+0000 | compress | METRIC - time 1.12s
+2026-12-17T16:44:23.921606+0000 | compress | METRIC - error 0.07
+2026-12-17T16:44:23.921728+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:23.921813+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:23.921965+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:23.923853+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:23.923937+0000 | compress | METRIC - error 0.13
+2026-12-17T16:44:23.924032+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:23.924109+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:23.924256+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:25.053327+0000 | compress | METRIC - time 1.13s
+2026-12-17T16:44:25.053442+0000 | compress | METRIC - error 1.08
+2026-12-17T16:44:25.062052+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:25.062147+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:25.062308+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:25.064212+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:25.064295+0000 | compress | METRIC - error 151.91
+2026-12-17T16:44:25.081808+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:25.081895+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:25.082049+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:26.211857+0000 | compress | METRIC - time 1.13s
+2026-12-17T16:44:26.211964+0000 | compress | METRIC - error 1.13
+2026-12-17T16:44:26.212083+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:26.212167+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:26.212322+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:26.214187+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:26.214271+0000 | compress | METRIC - error 17.80
+2026-12-17T16:44:26.214372+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:26.214448+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:26.214600+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:30.841910+0000 | compress | METRIC - time 4.63s
+2026-12-17T16:44:30.842027+0000 | compress | METRIC - error 0.31
+2026-12-17T16:44:30.842156+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:30.842243+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:30.842396+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:30.844297+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:30.844382+0000 | compress | METRIC - error 0.79
+2026-12-17T16:44:30.844477+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:30.844555+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:30.844703+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.q_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:31.999223+0000 | compress | METRIC - time 1.15s
+2026-12-17T16:44:31.999328+0000 | compress | METRIC - error 1.46
+2026-12-17T16:44:31.999442+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:31.999524+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:31.999677+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.q_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:32.001543+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:32.001630+0000 | compress | METRIC - error 693.60
+2026-12-17T16:44:32.001728+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:32.001805+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:32.001953+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.k_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:33.139028+0000 | compress | METRIC - time 1.14s
+2026-12-17T16:44:33.139137+0000 | compress | METRIC - error 1.33
+2026-12-17T16:44:33.139254+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:33.139337+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:33.139488+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.k_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:33.141346+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:33.141431+0000 | compress | METRIC - error 141.83
+2026-12-17T16:44:33.141528+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:33.141607+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:33.141755+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.v_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:34.280060+0000 | compress | METRIC - time 1.14s
+2026-12-17T16:44:34.280166+0000 | compress | METRIC - error 0.89
+2026-12-17T16:44:34.280279+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:34.280363+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:34.280516+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.v_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:34.282361+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:34.282445+0000 | compress | METRIC - error 0.38
+2026-12-17T16:44:34.282542+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:34.282620+0000 | compress | METRIC - Compressed module size: 0.002069 MB
+2026-12-17T16:44:34.282770+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.o_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:35.420445+0000 | compress | METRIC - time 1.14s
+2026-12-17T16:44:35.420547+0000 | compress | METRIC - error 0.05
+2026-12-17T16:44:35.420670+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:35.420755+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:35.420912+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.o_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:35.422783+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:35.422878+0000 | compress | METRIC - error 0.26
+2026-12-17T16:44:35.422977+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:35.423055+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:35.423200+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.gate_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:36.555715+0000 | compress | METRIC - time 1.13s
+2026-12-17T16:44:36.555820+0000 | compress | METRIC - error 0.89
+2026-12-17T16:44:36.555934+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:36.556017+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:36.556167+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.gate_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:36.558033+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:36.558117+0000 | compress | METRIC - error 20.23
+2026-12-17T16:44:36.558213+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:36.558292+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:36.558441+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.up_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:37.690889+0000 | compress | METRIC - time 1.13s
+2026-12-17T16:44:37.690994+0000 | compress | METRIC - error 0.90
+2026-12-17T16:44:37.691112+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:37.691197+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:37.691347+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.up_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:37.693204+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:37.693287+0000 | compress | METRIC - error 8.69
+2026-12-17T16:44:37.693389+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:37.693470+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:37.693616+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.down_proj.lora_A.default using 3000 samples
+2026-12-17T16:44:42.359536+0000 | compress | METRIC - time 4.67s
+2026-12-17T16:44:42.359655+0000 | compress | METRIC - error 1.81
+2026-12-17T16:44:42.359780+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:42.359877+0000 | compress | METRIC - Compressed module size: 0.032789 MB
+2026-12-17T16:44:42.360044+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.down_proj.lora_B.default using 3000 samples
+2026-12-17T16:44:42.361919+0000 | compress | METRIC - time 0.00s
+2026-12-17T16:44:42.362011+0000 | compress | METRIC - error 0.27
+2026-12-17T16:44:42.362116+0000 | compress | METRIC - GPU 0 | usage: 13.45% | total memory: 102 GB
+2026-12-17T16:44:42.362198+0000 | compress | METRIC - Compressed module size: 0.008213 MB
+2026-12-17T16:44:42.677560+0000 | finalize | INFO - Compression lifecycle finalized for 2 modifiers
+2026-12-17T16:44:42.836732+0000 | post_process | WARNING - Optimized model is not saved. To save, please provide`output_dir` as input arg.Ex. `oneshot(..., output_dir=...)`
+2026-12-17T16:44:42.864048+0000 | reset | INFO - Compression lifecycle reset
+[quantise] 4-bit: 704,512 params -> 2,125,264 bits after Brotli
+2026-12-17T16:44:44.097083+0000 | reset | INFO - Compression lifecycle reset
+2026-12-17T16:44:47.511517+0000 | get_model_compressor | INFO - skip_sparsity_compression_stats set to True. Skipping sparsity compression statistic calculations. No sparsity compressor will be applied.
+Compressing model: 0it [00:00, ?it/s]Compressing model: 0it [00:00, ?it/s]
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(EngineCore_DP0 pid=155150)[0;0m /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:192: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(EngineCore_DP0 pid=155150)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(EngineCore_DP0 pid=155150)[0;0m   warnings.warn(
+[0;36m(EngineCore_DP0 pid=155150)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=155150)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.76it/s]
+[0;36m(EngineCore_DP0 pid=155150)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.75it/s]
+[0;36m(EngineCore_DP0 pid=155150)[0;0m 
+[0;36m(EngineCore_DP0 pid=155150)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:01, 37.47it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 41.05it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 14/51 [00:00<00:00, 44.77it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:00, 44.40it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:00, 45.01it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▋    | 29/51 [00:00<00:00, 45.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:00<00:00, 44.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:00<00:00, 44.12it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▋ | 44/51 [00:00<00:00, 44.20it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:01<00:00, 45.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 44.80it/s]
+[0;36m(EngineCore_DP0 pid=155150)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  14%|█▎        | 7/51 [00:00<00:00, 61.31it/s]Capturing CUDA graphs (decode, FULL):  27%|██▋       | 14/51 [00:00<00:00, 63.12it/s]Capturing CUDA graphs (decode, FULL):  41%|████      | 21/51 [00:00<00:00, 63.36it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 63.59it/s]Capturing CUDA graphs (decode, FULL):  69%|██████▊   | 35/51 [00:00<00:00, 64.23it/s]Capturing CUDA graphs (decode, FULL):  82%|████████▏ | 42/51 [00:00<00:00, 64.76it/s]Capturing CUDA graphs (decode, FULL):  96%|█████████▌| 49/51 [00:00<00:00, 65.67it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:00<00:00, 64.74it/s]
+Adding requests:   0%|          | 0/4925 [00:00<?, ?it/s]Adding requests:   3%|▎         | 131/4925 [00:00<00:03, 1303.11it/s]Adding requests:   6%|▌         | 272/4925 [00:00<00:03, 1360.28it/s]Adding requests:   8%|▊         | 412/4925 [00:00<00:03, 1375.77it/s]Adding requests:  11%|█         | 550/4925 [00:00<00:03, 1376.66it/s]Adding requests:  14%|█▍        | 688/4925 [00:00<00:03, 1368.06it/s]Adding requests:  17%|█▋        | 833/4925 [00:00<00:02, 1395.74it/s]Adding requests:  20%|█▉        | 973/4925 [00:00<00:02, 1390.94it/s]Adding requests:  23%|██▎       | 1113/4925 [00:00<00:02, 1388.29it/s]Adding requests:  26%|██▌       | 1261/4925 [00:00<00:02, 1415.49it/s]Adding requests:  28%|██▊       | 1403/4925 [00:01<00:02, 1414.13it/s]Adding requests:  31%|███▏      | 1548/4925 [00:01<00:02, 1423.41it/s]Adding requests:  35%|███▍      | 1705/4925 [00:01<00:02, 1466.00it/s]Adding requests:  38%|███▊      | 1857/4925 [00:01<00:02, 1481.45it/s]Adding requests:  41%|████      | 2007/4925 [00:01<00:01, 1485.62it/s]Adding requests:  44%|████▍     | 2157/4925 [00:01<00:01, 1489.89it/s]Adding requests:  47%|████▋     | 2312/4925 [00:01<00:01, 1507.89it/s]Adding requests:  50%|█████     | 2463/4925 [00:01<00:01, 1504.82it/s]Adding requests:  54%|█████▍    | 2649/4925 [00:01<00:01, 1610.59it/s]Adding requests:  58%|█████▊    | 2848/4925 [00:01<00:01, 1722.80it/s]Adding requests:  62%|██████▏   | 3041/4925 [00:02<00:01, 1784.37it/s]Adding requests:  65%|██████▌   | 3220/4925 [00:02<00:00, 1706.94it/s]Adding requests:  69%|██████▉   | 3392/4925 [00:02<00:00, 1687.23it/s]Adding requests:  72%|███████▏  | 3563/4925 [00:02<00:00, 1692.98it/s]Adding requests:  76%|███████▌  | 3733/4925 [00:02<00:00, 1691.42it/s]Adding requests:  79%|███████▉  | 3903/4925 [00:02<00:00, 1669.91it/s]Adding requests:  83%|████████▎ | 4071/4925 [00:02<00:00, 1613.70it/s]Adding requests:  86%|████████▌ | 4233/4925 [00:02<00:00, 1580.30it/s]Adding requests:  89%|████████▉ | 4392/4925 [00:02<00:00, 1565.07it/s]Adding requests:  92%|█████████▏| 4554/4925 [00:02<00:00, 1578.04it/s]Adding requests:  96%|█████████▌| 4713/4925 [00:03<00:00, 1557.60it/s]Adding requests:  99%|█████████▉| 4873/4925 [00:03<00:00, 1568.13it/s]Adding requests: 100%|██████████| 4925/4925 [00:03<00:00, 1538.81it/s]
+Processed prompts:   0%|          | 0/4925 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:  81%|████████  | 3970/4925 [00:00<00:00, 27411.86it/s, est. speed input: 9188648.93 toks/s, output: 54824.43 toks/s]Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 27411.86it/s, est. speed input: 2000744.32 toks/s, output: 11800.28 toks/s]Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 5898.94it/s, est. speed input: 2000744.32 toks/s, output: 11800.28 toks/s] 
+[rank0]:[W1217 16:45:19.465782593 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[4-bit] |h| = 2125269 bits | train risk 0.0013 | test risk 0.1397 | Catoni bound (beta=0.05) 1.0000
+2026-12-17T16:45:20.370010+0000 | reset | INFO - Compression lifecycle reset
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(EngineCore_DP0 pid=156244)[0;0m /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:192: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(EngineCore_DP0 pid=156244)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(EngineCore_DP0 pid=156244)[0;0m   warnings.warn(
+[0;36m(EngineCore_DP0 pid=156244)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=156244)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.70it/s]
+[0;36m(EngineCore_DP0 pid=156244)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.70it/s]
+[0;36m(EngineCore_DP0 pid=156244)[0;0m 
+[0;36m(EngineCore_DP0 pid=156244)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:01, 36.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 39.69it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 14/51 [00:00<00:00, 43.50it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:00, 43.31it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:00, 43.91it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▋    | 29/51 [00:00<00:00, 44.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:00<00:00, 43.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:00<00:00, 43.33it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▋ | 44/51 [00:01<00:00, 43.45it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:01<00:00, 44.76it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 43.80it/s]
+[0;36m(EngineCore_DP0 pid=156244)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  12%|█▏        | 6/51 [00:00<00:00, 58.38it/s]Capturing CUDA graphs (decode, FULL):  25%|██▌       | 13/51 [00:00<00:00, 60.75it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 61.04it/s]Capturing CUDA graphs (decode, FULL):  53%|█████▎    | 27/51 [00:00<00:00, 60.90it/s]Capturing CUDA graphs (decode, FULL):  67%|██████▋   | 34/51 [00:00<00:00, 61.04it/s]Capturing CUDA graphs (decode, FULL):  80%|████████  | 41/51 [00:00<00:00, 61.65it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:00<00:00, 62.38it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:00<00:00, 61.84it/s]
+Adding requests:   0%|          | 0/4925 [00:00<?, ?it/s]Adding requests:   3%|▎         | 130/4925 [00:00<00:03, 1292.51it/s]Adding requests:   6%|▌         | 271/4925 [00:00<00:03, 1357.14it/s]Adding requests:   8%|▊         | 410/4925 [00:00<00:03, 1368.57it/s]Adding requests:  11%|█         | 549/4925 [00:00<00:03, 1375.85it/s]Adding requests:  14%|█▍        | 687/4925 [00:00<00:03, 1364.35it/s]Adding requests:  17%|█▋        | 833/4925 [00:00<00:02, 1396.39it/s]Adding requests:  20%|█▉        | 973/4925 [00:00<00:02, 1395.29it/s]Adding requests:  23%|██▎       | 1114/4925 [00:00<00:02, 1399.16it/s]Adding requests:  26%|██▌       | 1261/4925 [00:00<00:02, 1419.70it/s]Adding requests:  28%|██▊       | 1403/4925 [00:01<00:02, 1407.32it/s]Adding requests:  31%|███▏      | 1545/4925 [00:01<00:02, 1409.99it/s]Adding requests:  34%|███▍      | 1699/4925 [00:01<00:02, 1446.18it/s]Adding requests:  38%|███▊      | 1848/4925 [00:01<00:02, 1458.02it/s]Adding requests:  41%|████      | 1996/4925 [00:01<00:02, 1463.82it/s]Adding requests:  44%|████▎     | 2143/4925 [00:01<00:01, 1456.52it/s]Adding requests:  47%|████▋     | 2295/4925 [00:01<00:01, 1474.70it/s]Adding requests:  50%|████▉     | 2445/4925 [00:01<00:01, 1479.43it/s]Adding requests:  53%|█████▎    | 2624/4925 [00:01<00:01, 1570.26it/s]Adding requests:  57%|█████▋    | 2821/4925 [00:01<00:01, 1688.29it/s]Adding requests:  61%|██████▏   | 3017/4925 [00:02<00:01, 1769.55it/s]Adding requests:  65%|██████▍   | 3195/4925 [00:02<00:01, 1685.24it/s]Adding requests:  68%|██████▊   | 3365/4925 [00:02<00:00, 1660.23it/s]Adding requests:  72%|███████▏  | 3532/4925 [00:02<00:00, 1661.29it/s]Adding requests:  75%|███████▌  | 3702/4925 [00:02<00:00, 1668.67it/s]Adding requests:  79%|███████▊  | 3870/4925 [00:02<00:00, 1644.50it/s]Adding requests:  82%|████████▏ | 4035/4925 [00:02<00:00, 1609.18it/s]Adding requests:  85%|████████▌ | 4197/4925 [00:02<00:00, 1561.73it/s]Adding requests:  88%|████████▊ | 4354/4925 [00:02<00:00, 1534.23it/s]Adding requests:  92%|█████████▏| 4509/4925 [00:02<00:00, 1536.96it/s]Adding requests:  95%|█████████▍| 4663/4925 [00:03<00:00, 1527.39it/s]Adding requests:  98%|█████████▊| 4816/4925 [00:03<00:00, 1514.75it/s]Adding requests: 100%|██████████| 4925/4925 [00:03<00:00, 1519.44it/s]
+Processed prompts:   0%|          | 0/4925 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:  83%|████████▎ | 4072/4925 [00:00<00:00, 26219.11it/s, est. speed input: 8806927.61 toks/s, output: 52439.10 toks/s]Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 26219.11it/s, est. speed input: 2208485.91 toks/s, output: 13025.51 toks/s]Processed prompts: 100%|██████████| 4925/4925 [00:00<00:00, 6511.54it/s, est. speed input: 2208485.91 toks/s, output: 13025.51 toks/s] 
+[rank0]:[W1217 16:45:55.660290338 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[unquantised] train risk 0.0013 | test risk 0.1382
+Job finished at Thu Dec 17 16:45:57 UTC 2026
