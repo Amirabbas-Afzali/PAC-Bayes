@@ -36,7 +36,8 @@ import project_certify as pc
 from preference.coords import adapter_units, set_w
 from preference.fisher import per_example_gradients, verdict_token_ids
 from preference.occam import occam_bound
-from preference.whitened import GAMMAS, S_GRID_FINE, code_length_v2, white_quantise, whiten_frame
+from preference.whitened import (GAMMAS, S_GRID_FINE, code_length_v2, flip_sensitivity, step_profile,
+                                 white_quantise, whiten_frame)
 
 DTYPES = {"float32": torch.float32, "bfloat16": torch.bfloat16}
 
@@ -61,6 +62,10 @@ def parse_args():
                         "(unlabelled, never S) whose verdict flips relative to w (pred_flip_cal), from "
                         "one more gradient pass; used by preserve_certify --taus joint.")
     p.add_argument("--out_name", default="select.json")
+    p.add_argument("--kappas", default="0",
+                   help="Comma list: per-direction resolution s * (sigma_bar / sigma_i)^kappa, sigma_i the "
+                        "verdict-flip sensitivity on the calibration prompts at pi_ref "
+                        "(preference.whitened.step_profile). 0 = common resolution (v2).")
     return p.parse_args()
 
 
@@ -92,25 +97,42 @@ def gradients_on_S(cfg: dict, w: np.ndarray, prompts: list[str], dtype, batch_si
     return G[inv], l[inv]
 
 
-def predict_menu(w, F, G, l, safe, gammas, s_grid, n, seed, delta, Gc=None, lc=None):
+def flip_data(traj, kappas):
+    """(G_cal, l0) of pi_ref on the calibration prompts, from the Fisher file, if any kappa != 0."""
+    if all(k == 0 for k in kappas):
+        return None
+    z = np.load(os.path.join(traj["fisher_dir"], "fisher.npz"))
+    return z["G"], z["l0"]
+
+
+def rounding(w, F, gamma, kappa, s, cal, cache):
+    """(q, w_hat, steps) of one menu entry; cache holds the frame and sensitivity per gamma."""
+    if gamma not in cache:
+        Vk, root = whiten_frame(F, len(w), gamma)
+        cache[gamma] = (Vk, root, flip_sensitivity(Vk, *cal) if cal is not None else None)
+    Vk, root, sigma = cache[gamma]
+    st = step_profile(s, sigma, root, kappa) if kappa else s
+    q, _, w_hat = white_quantise(w, Vk, root, st)
+    return q, w_hat, st
+
+
+def predict_menu(w, F, G, l, safe, gammas, s_grid, n, seed, delta, Gc=None, lc=None, kappas=(0.0,),
+                 cal=None):
     """One row per menu entry: code and predicted training error / bound (no model passes); with
     (Gc, lc) also the predicted share of calibration prompts whose verdict flips."""
-    u = len(w)
-    K = len(gammas) * len(s_grid)
-    rows = []
-    for g in gammas:
-        Vk, root = whiten_frame(F, u, g)
-        for s in s_grid:
-            q, _, w_hat = white_quantise(w, Vk, root, s)
-            code = code_length_v2(q, s, K, seed)
-            l_pred = l + G @ (w_hat - w)
-            r_pred = float(np.mean((l_pred <= 0) != safe))
-            row = {"gamma": g, "s": s, "nonzero": code["nonzero"], "code": code,
-                   "pred_train": r_pred, "pred_bound": occam_bound(r_pred, n, code["total"], delta),
-                   "pred_flip_S": float(np.mean((l_pred > 0) != (l > 0))), "w_hat": w_hat}
-            if Gc is not None:
-                row["pred_flip_cal"] = float(np.mean(((lc + Gc @ (w_hat - w)) > 0) != (lc > 0)))
-            rows.append(row)
+    K = len(gammas) * len(kappas) * len(s_grid)
+    rows, cache = [], {}
+    for g, kap, s in ((g, kap, s) for g in gammas for kap in kappas for s in s_grid):
+        q, w_hat, st = rounding(w, F, g, kap, s, cal, cache)
+        code = code_length_v2(q, st, K, seed)
+        l_pred = l + G @ (w_hat - w)
+        r_pred = float(np.mean((l_pred <= 0) != safe))
+        row = {"gamma": g, "kappa": kap, "s": s, "nonzero": code["nonzero"], "code": code,
+               "pred_train": r_pred, "pred_bound": occam_bound(r_pred, n, code["total"], delta),
+               "pred_flip_S": float(np.mean((l_pred > 0) != (l > 0))), "w_hat": w_hat}
+        if Gc is not None:
+            row["pred_flip_cal"] = float(np.mean(((lc + Gc @ (w_hat - w)) > 0) != (lc > 0)))
+        rows.append(row)
     return rows, K
 
 
@@ -148,7 +170,9 @@ def main():
         print(f"[gradients] calibration prompts: {len(lc)}")
 
     # 2. predicted training error and bound of every menu entry (no passes)
-    rows, K = predict_menu(w, F, G, l, safe, gammas, s_grid, n, cfg["seed"], args.delta, Gc, lc)
+    kappas = [float(k) for k in args.kappas.split(",")]
+    rows, K = predict_menu(w, F, G, l, safe, gammas, s_grid, n, cfg["seed"], args.delta, Gc, lc,
+                           kappas, flip_data(traj, kappas))
     order = sorted(range(len(rows)), key=lambda i: rows[i]["pred_bound"])
     print(f"[menu] K = {K} (ln K = {math.log(K):.2f} nats); best predicted: " + ", ".join(
         f"g {rows[i]['gamma']} s {rows[i]['s']:.4f} -> {rows[i]['pred_bound']:.3f}" for i in order[:3]))
@@ -162,7 +186,7 @@ def main():
         r = rows[i]
         emp, held, kl = evaluate(r["w_hat"])
         bound = occam_bound(emp, n, r["code"]["total"], args.delta)
-        chosen.append({"gamma": r["gamma"], "s": r["s"], "nonzero": r["nonzero"],
+        chosen.append({"gamma": r["gamma"], "kappa": r["kappa"], "s": r["s"], "nonzero": r["nonzero"],
                        "code": r["code"], "pred_train": r["pred_train"], "pred_bound": r["pred_bound"],
                        "train_risk": emp, "heldout_risk": held, "kl_true": kl, "bound": bound})
         print(f"[exact] g {r['gamma']} s {r['s']:.4f} nnz {r['nonzero']} | train {emp:.4f} "
@@ -172,7 +196,7 @@ def main():
     cert = min(chosen, key=lambda c: c["bound"])
 
     out = {"config": vars(args), "traj_config": cfg, "epoch": epoch, "u": len(w), "n": n,
-           "n_heldout": n_h, "menu_size": K, "gammas": gammas, "s_grid": s_grid,
+           "n_heldout": n_h, "menu_size": K, "gammas": gammas, "kappas": kappas, "s_grid": s_grid,
            "train_risk_at_w_linearisation": r_w,
            "seconds": {"gradients": t_grad, "exact": t_exact},
            "rows": [{k: v for k, v in r.items() if k != "w_hat"} for r in rows],

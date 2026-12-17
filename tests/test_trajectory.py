@@ -56,10 +56,10 @@ def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory
     from preference.fisher import reference_fisher
 
     cal_prompts = [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in range(200, 212)]
-    F, *_ = reference_fisher(copy.deepcopy(base), tok, cal_prompts, False, batch_size=4)
+    F, G, l0, _ = reference_fisher(copy.deepcopy(base), tok, cal_prompts, False, batch_size=4)
     fdir = tmp_path / "fisher"
     fdir.mkdir()
-    np.savez_compressed(fdir / "fisher.npz", F=F)
+    np.savez_compressed(fdir / "fisher.npz", F=F, G=G, l0=l0)  # as compute_fisher.py writes it
     (fdir / "fisher_meta.json").write_text(json.dumps({"config": {
         "base_model": "tiny", "adapter_type": "lora_xs", "rank": 2, "seed": 1}}))
 

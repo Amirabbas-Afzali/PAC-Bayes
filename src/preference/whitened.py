@@ -153,3 +153,28 @@ def code_length_v2(q: np.ndarray, s: float, menu_size: int, seed: int) -> dict:
     qc = q_code_v2(q, s)
     overhead = config_code_nats(menu_size, seed)
     return {**qc, "overhead": overhead, "total": overhead + qc["nats"]}
+
+
+# ---- v3: per-direction resolution from verdict-flip sensitivity on the calibration prompts -----
+KAPPAS = (0.0, 0.5, 1.0)
+
+
+def flip_sensitivity(Vk: np.ndarray, G_cal: np.ndarray, l0: np.ndarray, h: float = 1.0) -> np.ndarray:
+    """sigma_i = mean_x k(l0(x)) |g_x^T v_i|: how fast moving along v_i changes the verdict log-odds
+    of calibration prompts near pi_ref's decision boundary (k(l) = exp(-l^2 / 2h^2)). Built from
+    pi_ref and the unlabelled calibration prompts only, so a prior may depend on it."""
+    k = np.exp(-0.5 * (np.asarray(l0, np.float64) / h) ** 2)
+    return (k[:, None] * np.abs(np.asarray(G_cal, np.float64) @ Vk)).mean(0)
+
+
+def step_profile(s: float, sigma: np.ndarray, root: np.ndarray, kappa: float):
+    """Resolution per whitened coordinate: s * (sigma_bar / sigma_i)^kappa, sigma_bar the geometric
+    mean over non-flat directions. kappa = 0 is the common resolution s (v2): finer steps where a
+    move flips verdicts quickly, coarser where it barely matters."""
+    if kappa == 0:
+        return s
+    ok = root > 0
+    sig = np.maximum(np.asarray(sigma, np.float64), 1e-6 * float(sigma[ok].max()))
+    gm = float(np.exp(np.mean(np.log(sig[ok]))))
+    return s * (gm / sig) ** kappa
+

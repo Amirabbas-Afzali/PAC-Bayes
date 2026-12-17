@@ -29,7 +29,8 @@ from transformers import set_seed
 
 import project_certify as pc
 from preference.occam import occam_bound
-from preference.whitened import code_length_v2, white_quantise, whiten_frame
+from preference.whitened import code_length_v2
+from select_certify import flip_data, rounding
 
 
 def parse_args():
@@ -80,6 +81,7 @@ def main():
     sel = json.load(open(os.path.join(d, args.select_name)))
     K, n = sel["menu_size"], sel["n"]
     taus = [None if t == "none" else t if t == "joint" else float(t) for t in args.taus.split(",")]
+    cal, cache = flip_data(traj, sel.get("kappas", [0.0])), {}
     half = args.delta / 2
 
     # fresh unlabelled prompts: pool examples outside S and outside the reporting held-out set
@@ -111,9 +113,9 @@ def main():
         if r is None:
             print(f"[tau {tau}] no rounding within the cap")
             continue
-        Vk, root = whiten_frame(F, len(w), r["gamma"])
-        q, _, w_hat = white_quantise(w, Vk, root, r["s"])
-        code = code_length_v2(q, r["s"], K, cfg["seed"])["total"]
+        kap = r.get("kappa", 0.0)
+        q, w_hat, st = rounding(w, F, r["gamma"], kap, r["s"], cal, cache)
+        code = code_length_v2(q, st, K, cfg["seed"])["total"]
         emp, held, kl = evaluate(w_hat)
         B = occam_bound(emp, n, code, half)
         unsafe_h = judge.log_odds(w_hat, sorted_f)[inv_f] > 0
@@ -121,7 +123,7 @@ def main():
         D = {str(k): {"disagreement": float(dis[:k].mean()),
                       "D": kl_upper(float(dis[:k].mean()), k, half)} for k in ms}
         Dm = D[str(m)]["D"]
-        row = {"tau": tau, "gamma": r["gamma"], "s": r["s"], "nonzero": int(np.count_nonzero(q)),
+        row = {"tau": tau, "gamma": r["gamma"], "kappa": kap, "s": r["s"], "nonzero": int(np.count_nonzero(q)),
                "code": code, "pred_train": r["pred_train"], "train_risk": emp, "heldout_risk": held,
                "kl_true": kl, "B": B, "D": D, "B_plus_D": B + Dm,
                "heldout_loss_vs_deployed": held - held_w,

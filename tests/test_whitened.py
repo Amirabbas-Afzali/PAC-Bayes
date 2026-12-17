@@ -329,3 +329,76 @@ def test_preserve_certify_joint_bound(tmp_path, tok, monkeypatch, traj):
     from preference.occam import occam_bound
     r = p["results"][0]
     assert r["B"] >= occam_bound(r["train_risk"], p["n"], r["code"], 0.05) - 1e-12
+
+
+def test_step_profile_and_flip_sensitivity():
+    from preference.whitened import (code_length_v2, flip_sensitivity, step_profile, white_quantise,
+                                     whiten_frame)
+
+    rng = np.random.default_rng(0)
+    G = rng.standard_normal((50, 6)) * np.array([3, 2, 1, 0.5, 0.2, 0.0])
+    l0 = rng.standard_normal(50)
+    F = (G.T @ G) / 50
+    Vk, root = whiten_frame(F, 6, 0.5)
+    sig = flip_sensitivity(Vk, G, l0)
+    assert sig.shape == (6,) and np.all(sig >= 0) and sig[0] > sig[3]
+    assert step_profile(0.1, sig, root, 0.0) == 0.1                     # kappa = 0: common step
+    st = step_profile(0.1, sig, root, 1.0)
+    ok = root > 0
+    assert np.isclose(np.exp(np.mean(np.log(st[ok]))), 0.1)           # geometric mean stays s
+    assert st[0] < st[3]                                                # sensitive: finer
+    q, _, w_hat = white_quantise(rng.standard_normal(6), Vk, root, st)  # vector steps round-trip
+    assert np.all(np.isfinite(w_hat))
+    c = code_length_v2(q, st, 3, 1)
+    assert np.isfinite(c["total"]) and c["total"] > 0
+
+
+def test_select_and_preserve_with_kappas(tmp_path, tok, monkeypatch, traj):
+    import copy
+    import json
+
+    import torch
+    from conftest import build
+    from datasets import Dataset
+    from test_trajectory import test_trajectory_end_to_end
+
+    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
+    out = next((tmp_path / "exp").rglob("loraxs_r2_n_20_e4_s_1"))
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    if "G" not in np.load(res["fisher_dir"] + "/fisher.npz").files:
+        pytest.skip("fixture Fisher has no calibration gradients")
+
+    for m in ("project_certify", "select_certify", "preserve_certify"):
+        sys.modules.pop(m, None)
+    import preserve_certify as pv
+    import project_certify as pc
+    import select_certify as sc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout", "30",
+                                      "--gammas", "0.5", "--s_grid", "0.01,0.1", "--kappas", "0,1",
+                                      "--flip_prompts", "cal", "--out_name", "sk.json"])
+    sc.main()
+    p = json.loads((out / "sk.json").read_text())
+    assert p["menu_size"] == 4 and {r["kappa"] for r in p["rows"]} == {0.0, 1.0}
+    k0 = [r for r in p["rows"] if r["kappa"] == 0.0]
+    k1 = [r for r in p["rows"] if r["kappa"] == 1.0]
+    assert any(a["code"]["total"] != b["code"]["total"] for a, b in zip(k0, k1))
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus", "joint",
+                                      "--m", "100", "--ms_report", "5", "--max_heldout", "30",
+                                      "--select_name", "sk.json", "--out_name", "pk.json"])
+    pv.main()
+    r = json.loads((out / "pk.json").read_text())["results"][0]
+    assert r["kappa"] in (0.0, 1.0) and 0 <= r["train_risk"] <= r["B"] <= 1
