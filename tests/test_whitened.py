@@ -292,6 +292,28 @@ def test_preserve_certify_joint_bound(tmp_path, tok, monkeypatch, traj):
                                       "--max_heldout", "30"])
     pv.main()
 
+    # joint-optimised pick: needs predicted calibration flips; writes its own files
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout",
+                                      "30", "--flip_prompts", "cal", "--out_name", "select_flips.json",
+                                      *grid])
+    sc.main()
+    fl = json.loads((out / "select_flips.json").read_text())
+    assert all(0 <= r["pred_flip_cal"] <= 1 and 0 <= r["pred_flip_S"] <= 1 for r in fl["rows"])
+    fine = min(fl["rows"], key=lambda r: r["s"])
+    assert fine["pred_flip_cal"] <= max(r["pred_flip_cal"] for r in fl["rows"])
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus",
+                                      "joint", "--m", "100", "--ms_report", "5", "--max_heldout",
+                                      "30", "--select_name", "select_flips.json", "--out_name",
+                                      "preserve_joint.json"])
+    pv.main()
+    pj = json.loads((out / "preserve_joint.json").read_text())
+    assert pj["results"][0]["tau"] == "joint" and pj["results"][0]["pred_flip_cal"] is not None
+    seen.clear()
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus",
+                                      "none,0.05", "--m", "100", "--ms_report", "5",
+                                      "--max_heldout", "30"])
+    pv.main()
+
     p = json.loads((out / "preserve.json").read_text())
     s_idx = set(pc.subsample_indices(60, 20, res["config"]["subsample_seed"]))
     report = set(pc.reporting_heldout(res["config"], 60, 30))

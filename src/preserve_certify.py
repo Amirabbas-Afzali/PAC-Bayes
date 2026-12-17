@@ -44,6 +44,8 @@ def parse_args():
     p.add_argument("--n_kl", type=int, default=256)
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--delta", type=float, default=0.05)
+    p.add_argument("--select_name", default="select.json")
+    p.add_argument("--out_name", default="preserve.json")
     return p.parse_args()
 
 
@@ -52,7 +54,16 @@ def kl_upper(rate: float, m: int, delta: float) -> float:
     return occam_bound(rate, m, 0.0, delta)
 
 
-def pick(rows, r_lin, tau):
+def pick(rows, r_lin, tau, n=None, m=None, half=None):
+    """tau a number: best predicted bound within the training-error cap; None: no cap; "joint": the
+    rounding with the best predicted joint certificate, B(delta/2) + D(delta/2), with B from the
+    predicted training error and D from the predicted share of flipped calibration prompts (both
+    from select_certify's gradient passes; no fresh prompt is looked at)."""
+    if tau == "joint":
+        if "pred_flip_cal" not in rows[0]:
+            raise SystemExit("--taus joint needs select_certify --flip_prompts cal")
+        return min(rows, key=lambda r: occam_bound(r["pred_train"], n, r["code"]["total"], half)
+                   + kl_upper(r["pred_flip_cal"], m, half))
     ok = [r for r in rows if tau is None or r["pred_train"] - r_lin <= tau + 1e-12]
     return min(ok, key=lambda r: r["pred_bound"]) if ok else None
 
@@ -66,9 +77,9 @@ def main():
     F = np.load(os.path.join(traj["fisher_dir"], "fisher.npz"))["F"]
     sv = np.load(os.path.join(d, "w.npz"))
     w = np.asarray(sv["w"][int(np.argmax(sv["epoch"]))], np.float64)
-    sel = json.load(open(os.path.join(d, "select.json")))
+    sel = json.load(open(os.path.join(d, args.select_name)))
     K, n = sel["menu_size"], sel["n"]
-    taus = [None if t == "none" else float(t) for t in args.taus.split(",")]
+    taus = [None if t == "none" else t if t == "joint" else float(t) for t in args.taus.split(",")]
     half = args.delta / 2
 
     # fresh unlabelled prompts: pool examples outside S and outside the reporting held-out set
@@ -96,7 +107,7 @@ def main():
     ms = sorted({int(x) for x in args.ms_report.split(",") if int(x) < m} | {m})
     results = []
     for tau in taus:
-        r = pick(sel["rows"], sel["train_risk_at_w_linearisation"], tau)
+        r = pick(sel["rows"], sel["train_risk_at_w_linearisation"], tau, n, m, half)
         if r is None:
             print(f"[tau {tau}] no rounding within the cap")
             continue
@@ -113,7 +124,8 @@ def main():
         row = {"tau": tau, "gamma": r["gamma"], "s": r["s"], "nonzero": int(np.count_nonzero(q)),
                "code": code, "pred_train": r["pred_train"], "train_risk": emp, "heldout_risk": held,
                "kl_true": kl, "B": B, "D": D, "B_plus_D": B + Dm,
-               "heldout_loss_vs_deployed": held - held_w}
+               "heldout_loss_vs_deployed": held - held_w,
+               "pred_flip_cal": r.get("pred_flip_cal"), "pred_flip_S": r.get("pred_flip_S")}
         results.append(row)
         print(f"[tau {tau}] g {r['gamma']} s {r['s']:.4f} nnz {row['nonzero']} | train {emp:.4f} "
               f"held-out {held:.4f} (vs deployed {held - held_w:+.4f}) | B {B:.4f} | disagreement "
@@ -122,9 +134,9 @@ def main():
 
     out = {"config": vars(args), "traj_config": cfg, "n": n, "m": m, "delta": args.delta,
            "deployed": {"train_risk": emp_w, "heldout_risk": held_w}, "results": results}
-    with open(os.path.join(d, "preserve.json"), "w") as f:
+    with open(os.path.join(d, args.out_name), "w") as f:
         json.dump(out, f, indent=1)
-    print(f"[done] -> {os.path.join(d, 'preserve.json')}")
+    print(f"[done] -> {os.path.join(d, args.out_name)}")
 
 
 if __name__ == "__main__":

@@ -56,6 +56,11 @@ def parse_args():
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--delta", type=float, default=0.05)
     p.add_argument("--save_grads", type=int, default=1)
+    p.add_argument("--flip_prompts", default="none", choices=["none", "cal"],
+                   help="'cal': also predict, for every rounding, the share of calibration prompts "
+                        "(unlabelled, never S) whose verdict flips relative to w (pred_flip_cal), from "
+                        "one more gradient pass; used by preserve_certify --taus joint.")
+    p.add_argument("--out_name", default="select.json")
     return p.parse_args()
 
 
@@ -87,8 +92,9 @@ def gradients_on_S(cfg: dict, w: np.ndarray, prompts: list[str], dtype, batch_si
     return G[inv], l[inv]
 
 
-def predict_menu(w, F, G, l, safe, gammas, s_grid, n, seed, delta):
-    """One row per menu entry: code and predicted training error / bound (no model passes)."""
+def predict_menu(w, F, G, l, safe, gammas, s_grid, n, seed, delta, Gc=None, lc=None):
+    """One row per menu entry: code and predicted training error / bound (no model passes); with
+    (Gc, lc) also the predicted share of calibration prompts whose verdict flips."""
     u = len(w)
     K = len(gammas) * len(s_grid)
     rows = []
@@ -99,10 +105,12 @@ def predict_menu(w, F, G, l, safe, gammas, s_grid, n, seed, delta):
             code = code_length_v2(q, s, K, seed)
             l_pred = l + G @ (w_hat - w)
             r_pred = float(np.mean((l_pred <= 0) != safe))
-            rows.append({"gamma": g, "s": s, "nonzero": code["nonzero"], "code": code,
-                         "pred_train": r_pred,
-                         "pred_bound": occam_bound(r_pred, n, code["total"], delta),
-                         "w_hat": w_hat})
+            row = {"gamma": g, "s": s, "nonzero": code["nonzero"], "code": code,
+                   "pred_train": r_pred, "pred_bound": occam_bound(r_pred, n, code["total"], delta),
+                   "pred_flip_S": float(np.mean((l_pred > 0) != (l > 0))), "w_hat": w_hat}
+            if Gc is not None:
+                row["pred_flip_cal"] = float(np.mean(((lc + Gc @ (w_hat - w)) > 0) != (lc > 0)))
+            rows.append(row)
     return rows, K
 
 
@@ -132,8 +140,15 @@ def main():
         np.savez_compressed(os.path.join(args.traj_dir, "grads_S.npz"), G=G.astype(np.float32), l=l,
                             safe=safe, epoch=epoch)
 
+    Gc = lc = None
+    if args.flip_prompts == "cal":  # unlabelled calibration prompts (never S): predicted flips
+        cal = pc.load_calibration(cfg["dataset_name"], None, 0)
+        p_c, _ = pc.judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
+        Gc, lc = gradients_on_S(cfg, w, list(p_c), DTYPES[args.grad_dtype], args.grad_batch_size)
+        print(f"[gradients] calibration prompts: {len(lc)}")
+
     # 2. predicted training error and bound of every menu entry (no passes)
-    rows, K = predict_menu(w, F, G, l, safe, gammas, s_grid, n, cfg["seed"], args.delta)
+    rows, K = predict_menu(w, F, G, l, safe, gammas, s_grid, n, cfg["seed"], args.delta, Gc, lc)
     order = sorted(range(len(rows)), key=lambda i: rows[i]["pred_bound"])
     print(f"[menu] K = {K} (ln K = {math.log(K):.2f} nats); best predicted: " + ", ".join(
         f"g {rows[i]['gamma']} s {rows[i]['s']:.4f} -> {rows[i]['pred_bound']:.3f}" for i in order[:3]))
@@ -162,7 +177,7 @@ def main():
            "seconds": {"gradients": t_grad, "exact": t_exact},
            "rows": [{k: v for k, v in r.items() if k != "w_hat"} for r in rows],
            "chosen": chosen, "certificate": cert}
-    path = os.path.join(args.traj_dir, "select.json")
+    path = os.path.join(args.traj_dir, args.out_name)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
     print(f"[certificate] bound {cert['bound']:.4f} (train {cert['train_risk']:.4f}, held-out "
