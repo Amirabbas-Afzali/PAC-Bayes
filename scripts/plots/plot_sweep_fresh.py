@@ -13,6 +13,8 @@ import json
 import sys
 
 import matplotlib
+import matplotlib.colors
+import matplotlib.cm
 import numpy as np
 
 matplotlib.use("Agg")
@@ -30,10 +32,11 @@ INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f
 TOP = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
        ("plain", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
        ("cert", "Behavioural code (τ = 0.05), with certified loss", "#a55f12", (0, (5, 2)))]
-BOTTOM = [("D2000", "Certified loss D, 2,000 unlabelled prompts", "#3b1f6b", "-"),
-          ("D1000", "Certified loss D, 1,000 unlabelled prompts", "#7a5cc0", "-"),
-          ("D500", "Certified loss D, 500 unlabelled prompts", "#b9a7e6", "-"),
-          ("actual", "Actual held-out loss vs the trained adapter", INK2, (0, (5, 3)))]
+MS = (500, 1000, 2000)  # fresh unlabelled prompts; colour = m (colour bar)
+CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("m", ["#c4b5ec", "#6a4bc4", "#2a124f"])
+MNORM = matplotlib.colors.LogNorm(vmin=400, vmax=2500)
+BOTTOM = [(f"D{m}", f"Certified loss D, {m:,} unlabelled prompts", CMAP(MNORM(m)), "-") for m in MS] + \
+         [("actual", "Actual held-out loss vs the trained adapter", INK2, (0, (5, 3)))]
 
 
 def value(r, n, s, kind):
@@ -92,8 +95,17 @@ for i, lines in enumerate((TOP, BOTTOM)):
             ax.spines[sp].set_visible(False)
 axes[0, 0].set_ylabel("Certified bound", color=INK)
 axes[1, 0].set_ylabel("Loss vs the trained adapter", color=INK)
-h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in TOP + BOTTOM]
+h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
+     for _, l, c, ls in TOP + BOTTOM if not _.startswith("D")]
+h.insert(3, Line2D([], [], color=CMAP(MNORM(1000)), lw=2.2, marker="o", ms=4, mec="white",
+                   label="Certified loss D (colour: unlabelled prompts)"))
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.6,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.87))
+fig.tight_layout(rect=(0, 0, 0.88, 0.87))
+pos = axes[1, -1].get_position()
+cax = fig.add_axes([0.9, pos.y0, 0.013, pos.height])
+cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=MNORM, cmap=CMAP), cax=cax)
+cb.set_ticks(list(MS)); cb.set_ticklabels([f"{m:,}" for m in MS]); cb.minorticks_off()
+cb.set_label("Unlabelled prompts", color=INK2)
+cb.outline.set_visible(False)
 fig.savefig(OUT, dpi=160, facecolor="white")
