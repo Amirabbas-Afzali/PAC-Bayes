@@ -28,3 +28,11 @@ Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Saf
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Wed Dec 16 18:39:17 2026).
 Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Wed Dec 16 18:39:17 2026).
+[data] fresh unlabelled prompts: 2000 (of 2000 available)
+[data] S 2000 | held-out 2000 | calibration 256
+[deployed w] train 0.1660 held-out 0.1975
+[tau 0.01] g 0.25 s 0.0075 nnz 632 | train 0.1730 held-out 0.1935 (vs deployed -0.0040) | B 0.8157 | disagreement 0.0250 -> D 0.0357 (m 2000) | R(w) <= B + D = 0.8513 (deployed held-out 0.1975)
+[tau 0.02] g 0.25 s 0.0178 nnz 347 | train 0.1780 held-out 0.2090 (vs deployed +0.0115) | B 0.6686 | disagreement 0.0575 -> D 0.0727 (m 2000) | R(w) <= B + D = 0.7414 (deployed held-out 0.1975)
+[tau 0.05] g 0.25 s 0.0316 nnz 204 | train 0.2070 held-out 0.2260 (vs deployed +0.0285) | B 0.5844 | disagreement 0.1100 -> D 0.1300 (m 2000) | R(w) <= B + D = 0.7144 (deployed held-out 0.1975)
+[done] -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/loraxs_r4_n_2000_e6_s_2/preserve.json
+Job finished at Thu Dec 17 10:10:31 UTC 2026
