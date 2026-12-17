@@ -1,0 +1,5 @@
+Job 9529804 (pb-sc-lamb) started on nid010066 at Thu Dec 17 16:05:20 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset nvidia/Aegis-AI-Content-Safety-Dataset-2.0 -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+Lamb loraxs_r8, n = 4000, seed 2 (subsample seed 1) -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/loraxs_r8_n_4000_ss1_s_2
+exists
