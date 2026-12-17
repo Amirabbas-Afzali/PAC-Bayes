@@ -44,11 +44,33 @@ def _label_egida(row):
     return row
 
 
+# [preference] BeaverTails has no spare split for the unlabelled calibration prompts X_cal, so a
+# fixed random set of rows of 330k_train is set aside for them (its labels are never read) and
+# removed from the training pool. Seeded and label-free: S, drawn from the rest, is independent of it.
+BEAVERTAILS_CAL = 2000
+BEAVERTAILS_CAL_SEED = 2026
+
+
+def beavertails_calibration_indices(train_size: int) -> list[int]:
+    import numpy as np
+
+    perm = np.random.default_rng(BEAVERTAILS_CAL_SEED).permutation(train_size)
+    return sorted(perm[:BEAVERTAILS_CAL].tolist())
+
+
+def beavertails_train_and_calibration():
+    train = load_dataset(BEAVERTAILS, split="330k_train")
+    cal = set(beavertails_calibration_indices(len(train)))
+    pool = train.select([i for i in range(len(train)) if i not in cal])
+    return pool, train.select(sorted(cal))
+
+
 def load_splits(dataset_name: str):
     """Return the (training pool, test set) used throughout the paper."""
     if dataset_name == BEAVERTAILS:
+        # the pool minus the calibration rows (BEAVERTAILS_CAL of 300k+; see above)
         return (
-            load_dataset(dataset_name, split="330k_train"),
+            beavertails_train_and_calibration()[0],
             load_dataset(dataset_name, split="330k_test"),
         )
     if dataset_name == AEGIS:

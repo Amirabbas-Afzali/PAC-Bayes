@@ -28,9 +28,9 @@ import numpy as np
 from transformers import set_seed
 
 import project_certify as pc
+from preference.metric import Metric, code_length_damped
 from preference.occam import occam_bound
-from preference.whitened import code_length_v2
-from select_certify import flip_data, rounding
+from select_certify import final_w, rounding
 
 
 def parse_args():
@@ -109,13 +109,11 @@ def main():
     traj = json.load(open(os.path.join(d, "trajectory.json")))
     cfg = traj["config"]
     set_seed(cfg["seed"])
-    F = np.load(os.path.join(traj["fisher_dir"], "fisher.npz"))["F"]
-    sv = np.load(os.path.join(d, "w.npz"))
-    w = np.asarray(sv["w"][int(np.argmax(sv["epoch"]))], np.float64)
+    metric = Metric.load(traj["fisher_dir"])
+    _, w = final_w(d)
     sel = json.load(open(os.path.join(d, args.select_name)))
     K, n = sel["menu_size"], sel["n"]
     taus = [None if t == "none" else t if t == "joint" else float(t) for t in args.taus.split(",")]
-    cal, cache = flip_data(traj, sel.get("kappas", [0.0])), {}
     half = args.delta / 2
 
     # fresh unlabelled prompts: pool examples outside S and outside the reporting held-out set
@@ -148,9 +146,10 @@ def main():
         if r is None:
             print(f"[tau {tau}] no rounding within the cap")
             continue
-        kap = r.get("kappa", 0.0)
-        q, w_hat, st = rounding(w, F, r["gamma"], kap, r["s"], cal, cache)
-        code = code_length_v2(q, st, K, cfg["seed"])["total"]
+        damp = r.get("damp", 0.0)
+        q, q_res, w_hat = rounding(w, metric, r["gamma"], damp, r["s"])
+        cl = code_length_damped(q, q_res, r["s"], K, cfg["seed"])
+        code = cl["total"]
         emp, held, kl = evaluate(w_hat)
         B = occam_bound(emp, n, code, half)
         unsafe_h = judge.log_odds(w_hat, sorted_f)[inv_f] > 0
@@ -158,7 +157,8 @@ def main():
         D = {str(k): {"disagreement": float(dis[:k].mean()),
                       "D": kl_upper(float(dis[:k].mean()), k, half)} for k in ms}
         Dm = D[str(m)]["D"]
-        row = {"tau": tau, "gamma": r["gamma"], "kappa": kap, "s": r["s"], "nonzero": int(np.count_nonzero(q)),
+        row = {"tau": tau, "gamma": r["gamma"], "damp": damp, "s": r["s"], "nonzero": cl["nonzero"],
+               "nonzero_res": cl["nonzero_res"],
                "code": code, "pred_train": r["pred_train"], "train_risk": emp, "heldout_risk": held,
                "kl_true": kl, "B": B, "D": D, "B_plus_D": B + Dm,
                "heldout_loss_vs_deployed": held - held_w,
@@ -176,7 +176,7 @@ def main():
                       f"R(w_hat) - R(w) <= {g['rounded_minus_trained']:+.4f} | R(w) <= {g['B_plus_gap']:.4f}")
             row["labelled"] = lab
         results.append(row)
-        print(f"[tau {tau}] g {r['gamma']} s {r['s']:.4f} nnz {row['nonzero']} | train {emp:.4f} "
+        print(f"[tau {tau}] g {r['gamma']} c {damp:g} s {r['s']:.4f} nnz {row['nonzero']} | train {emp:.4f} "
               f"held-out {held:.4f} (vs deployed {held - held_w:+.4f}) | B {B:.4f} | disagreement "
               f"{D[str(m)]['disagreement']:.4f} -> D {Dm:.4f} (m {m}) | R(w) <= B + D = {B + Dm:.4f} "
               f"(deployed held-out {held_w:.4f})")

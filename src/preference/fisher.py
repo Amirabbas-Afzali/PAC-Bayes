@@ -67,9 +67,13 @@ def per_example_gradients(
     max_length: int | None = None,
     add_special_tokens: bool = False,
     progress: bool = False,
+    project=None,
+    out_dtype=np.float64,
 ):
-    """(G, l0): G[i] = grad_w l(x_i) as float64 (N, u), l0[i] = l(x_i), both at the current w.
+    """(G, l0): G[i] = grad_w l(x_i) as out_dtype (N, u), l0[i] = l(x_i), both at the current w.
 
+    With project (u x K), G[i] = grad_w l(x_i)^T project instead (N x K, float64), computed on the
+    device, so the N x u gradients are never stored (adapters with u ~ 10^6).
     One forward per batch and one backward per prompt. Prompts longer than max_length are
     truncated from the left, so the verdict position is kept.
     """
@@ -84,7 +88,11 @@ def per_example_gradients(
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    G = np.zeros((len(prompts), dim(units)))
+    if project is not None:
+        P = torch.as_tensor(np.asarray(project, np.float32), device=device)
+        G = np.zeros((len(prompts), P.shape[1]))
+    else:
+        G = np.zeros((len(prompts), dim(units)), dtype=out_dtype)
     l0 = np.zeros(len(prompts))
     it = range(0, len(prompts), batch_size)
     if progress:
@@ -106,6 +114,11 @@ def per_example_gradients(
                 grads = torch.autograd.grad(
                     ell[j], params, retain_graph=j < ell.shape[0] - 1, allow_unused=True
                 )
+                if project is not None:
+                    g = torch.cat([(g if g is not None else torch.zeros_like(p)).float().flatten()
+                                   for g, p in zip(grads, params)])
+                    G[start + j] = (g @ P).double().cpu().numpy()
+                    continue
                 G[start + j] = torch.cat(
                     [
                         (g if g is not None else torch.zeros_like(p)).double().cpu().flatten()
@@ -132,17 +145,19 @@ def fisher_from_gradients(G: np.ndarray, l0: np.ndarray) -> np.ndarray:
 
 def reference_fisher(
     model, tokenizer, prompts, weight_tying: bool, batch_size: int = 1, max_length=None,
-    add_special_tokens: bool = False, progress: bool = False,
+    add_special_tokens: bool = False, progress: bool = False, dense_max: int | None = None,
 ):
-    """Zero the adapter (w = 0 is the reference model) and return (F_hat, G, l0, units)."""
+    """Zero the adapter (w = 0 is the reference model) and return (F_hat, G, l0, units).
+    With u > dense_max, F_hat is None and G is float32 (preference.metric works from G alone)."""
     units = adapter_units(model, weight_tying)
     set_w(units, torch.zeros(dim(units)))
     safe_id, unsafe_id = verdict_token_ids(tokenizer)
+    big = dense_max is not None and dim(units) > dense_max
     G, l0 = per_example_gradients(
         model, units, tokenizer, prompts, safe_id, unsafe_id, batch_size, max_length,
-        add_special_tokens, progress,
+        add_special_tokens, progress, out_dtype=np.float32 if big else np.float64,
     )
-    return fisher_from_gradients(G, l0), G, l0, units
+    return (None if big else fisher_from_gradients(G, l0)), G, l0, units
 
 
 def mean_bernoulli_kl(l_ref, l_w) -> float:

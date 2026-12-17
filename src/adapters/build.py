@@ -1,10 +1,10 @@
-"""Build and reload LoRA, LoRA-XS and TinyLoRA adapters."""
+"""Build and reload LoRA, LoRA-XS, TinyLoRA and VeRA adapters."""
 
 import json
 import os
 
 import torch
-from peft import LoraConfig, PeftModel, get_peft_model
+from peft import LoraConfig, PeftModel, VeraConfig, get_peft_model
 from safetensors.torch import load_file
 from transformers import set_seed
 
@@ -23,6 +23,28 @@ TARGET_MODULES = [
 ]
 # PEFT does not save exclude_modules, so it is re-applied on every load.
 NEMOTRON_EXCLUDE = r".*vision.*"
+# [preference] trainable parameters of the adapters whose initial value is not pi_ref's own
+# coordinates (LoRA: A0 random, B0 = 0; VeRA: lambda_d = d_initial, lambda_b = 0). Their adapter
+# coordinates are measured from the initial value (preference.coords), recorded at build time.
+ORIGIN_PARAMS = {"lora": ("lora_A", "lora_B"), "vera": ("vera_lambda_b", "vera_lambda_d")}
+VERA_D_INITIAL = 0.1
+
+
+def adapter_tag(adapter_type: str, rank: int, svd_rank: int = 4, weight_tying: bool = False) -> str:
+    """Folder tag of an adapter frame (Fisher and run folders)."""
+    if adapter_type == "tiny_lora":
+        return f"tinylora_u{rank}_svdr{svd_rank}{'_tied' if weight_tying else ''}"
+    return {"lora_xs": "loraxs", "lora": "lora", "vera": "vera"}[adapter_type] + f"_r{rank}"
+
+
+def record_origin(model, adapter_type: str) -> None:
+    """Store the initial value of every trainable adapter parameter on the model (float64, CPU), so
+    that w = 0 is the freshly built adapter (= pi_ref, since B0 = 0 / lambda_b = 0)."""
+    keys = ORIGIN_PARAMS.get(adapter_type)
+    if keys is None:
+        return
+    model.pb_origin = {n: p.detach().double().cpu().clone()
+                       for n, p in model.named_parameters() if any(k in n for k in keys)}
 
 
 def lora_config(base_model: str, rank: int, alpha: int, target_modules=TARGET_MODULES):
@@ -51,6 +73,14 @@ def build_adapter(
     """Base model plus a fresh adapter; LoRA-XS and TinyLoRA get their seeded SVD frame (A, B, P)."""
     set_seed(seed)
     model = load_base_model(base_model, device_map=device_map)
+    if adapter_type == "vera":
+        # shared random projections from projection_prng_key (not saved: rebuilt from the seed)
+        model = get_peft_model(model, VeraConfig(
+            r=rank, target_modules=target_modules, projection_prng_key=seed,
+            d_initial=VERA_D_INITIAL, save_projection=False, task_type="CAUSAL_LM"))
+        model.to(torch.bfloat16)
+        record_origin(model, adapter_type)
+        return model
     peft_config = lora_config(base_model, rank, alpha, target_modules)
     model = get_peft_model(model, peft_config)
     if adapter_type != "lora":
@@ -61,6 +91,7 @@ def build_adapter(
     model.to(torch.bfloat16)
     for p in model.parameters():
         p.data = p.data.contiguous()
+    record_origin(model, adapter_type)
     return model
 
 

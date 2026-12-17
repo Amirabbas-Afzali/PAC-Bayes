@@ -28,7 +28,7 @@ from transformers import set_seed
 
 from adapters.build import build_adapter
 from preference.calibration import load_calibration
-from preference.coords import adapter_units, set_w
+from preference.coords import adapter_units, origin_fingerprint, set_w
 from preference.diagnostics import log_odds_of
 from preference.fisher import mean_bernoulli_kl
 from preference.projection import (KINDS, certify, code_lengths, default_ks, fisher_eig, frame,
@@ -57,16 +57,30 @@ def parse_args():
     return p.parse_args()
 
 
+def build_judge_model(cfg: dict):
+    """The trajectory's adapter frame, rebuilt from its seed (weights = the initial adapter)."""
+    lora_rank = cfg["svd_rank"] if cfg["adapter_type"] == "tiny_lora" else cfg["rank"]
+    u = cfg["rank"] if cfg["adapter_type"] == "tiny_lora" else None
+    return build_adapter(cfg["base_model"], cfg["adapter_type"], lora_rank, lora_rank, cfg["seed"],
+                         u, cfg["weight_tying"])
+
+
+def check_origin(units, cfg: dict) -> None:
+    """The rebuilt frame must start where training started (w is measured from there)."""
+    want, got = cfg.get("origin_fp"), origin_fingerprint(units)
+    if want is None and got is None:
+        return
+    if want is None or got is None or not np.allclose(want, got, rtol=1e-5, atol=1e-6):
+        raise SystemExit(f"rebuilt adapter origin {got} differs from training's {want}")
+
+
 class Judge:
     """The adapter model in bfloat16 on one device; errors from the sign of the verdict log-odds."""
 
     def __init__(self, cfg: dict, batch_size: int):
-        lora_rank = cfg["svd_rank"] if cfg["adapter_type"] == "tiny_lora" else cfg["rank"]
-        u = cfg["rank"] if cfg["adapter_type"] == "tiny_lora" else None
-        self.model = build_adapter(cfg["base_model"], cfg["adapter_type"], lora_rank, lora_rank,
-                                   cfg["seed"], u, cfg["weight_tying"])
-        self.model = self.model.to(torch.bfloat16).eval()
+        self.model = build_judge_model(cfg).to(torch.bfloat16).eval()
         self.units = adapter_units(self.model, cfg["weight_tying"])
+        check_origin(self.units, cfg)
         self.u = sum(p.numel() for _, p in self.units)
         self.tok = load_tokenizer(cfg["base_model"], fix_mistral_regex=True)
         self.kw = dict(max_length=MAX_MODEL_LEN[cfg["dataset_name"]], add_special_tokens=True,

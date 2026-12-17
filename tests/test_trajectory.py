@@ -45,23 +45,33 @@ def test_trajectory_with_reserve(tmp_path, tok, monkeypatch, traj):
     assert seen["n_heldout"] == len(reserve_split(60, 20, 0)[0]) == 10
 
 
-def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory"):
+def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory",
+                   adapter_type="lora_xs", rank=2, dense_max=None):
+    """dense_max: store only the calibration gradients when u exceeds it (large-frame path)."""
+    from adapters.build import adapter_tag
     from preference.coords import adapter_units, dim, set_w
 
     aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
-    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    base = build(adapter_type=adapter_type, rank=rank, weight_tying=False, dtype=torch.float32)
     units0 = adapter_units(base, False)
     u = dim(units0)
     rng = np.random.default_rng(0)
     from preference.fisher import reference_fisher
 
     cal_prompts = [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in range(200, 212)]
-    F, G, l0, _ = reference_fisher(copy.deepcopy(base), tok, cal_prompts, False, batch_size=4)
+    F, G, l0, _ = reference_fisher(copy.deepcopy(base), tok, cal_prompts, False, batch_size=4,
+                                   dense_max=dense_max)
     fdir = tmp_path / "fisher"
     fdir.mkdir()
-    np.savez_compressed(fdir / "fisher.npz", F=F, G=G, l0=l0)  # as compute_fisher.py writes it
+    if F is not None:  # as compute_fisher.py writes it
+        np.savez_compressed(fdir / "fisher.npz", F=F, G=G, l0=l0)
+    else:
+        np.savez(fdir / "fisher.npz", G=G, l0=l0)
+    from preference.coords import origin_fingerprint
+
     (fdir / "fisher_meta.json").write_text(json.dumps({"config": {
-        "base_model": "tiny", "adapter_type": "lora_xs", "rank": 2, "seed": 1}}))
+        "base_model": "tiny", "adapter_type": adapter_type, "rank": rank, "seed": 1,
+        "origin_fp": origin_fingerprint(units0)}}))
 
     pool = Dataset.from_dict({"i": list(range(60))})
     test = Dataset.from_dict({"i": list(range(100, 110))})
@@ -110,11 +120,13 @@ def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory
     monkeypatch.setattr(traj, "zero_one_losses", fake_losses)
     monkeypatch.setattr(sys, "argv", [
         "train_trajectory.py", "--base_model", "tiny", "--dataset_name", aegis,
-        "--adapter_type", "lora_xs", "--rank", "2", "--n_train", "20", "--train_epochs", "4",
+        "--adapter_type", adapter_type, "--rank", str(rank), "--n_train", "20", "--train_epochs", "4",
         "--bits", "3,8", "--fisher_dir", str(fdir), "--output_root", str(tmp_path / "exp"), *extra])
     traj.main()
 
-    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny" / group / "loraxs_r2_n_20_e4_s_1"
+    out = (tmp_path / "exp" / aegis.split("/")[-1] / "tiny" / group
+           / f"{adapter_tag(adapter_type, rank)}_n_20_e4_s_1")
+    seen["out"], seen["base"] = out, base
     res = json.loads((out / "trajectory.json").read_text())
     rows = res["rows"]
     seen["n_heldout"] = rows[0]["n_heldout"]
@@ -122,7 +134,14 @@ def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory
     assert len(rows) == 6 * 2 and seen["calls"] == 12  # pi_ref, initial, 4 epochs x 2 bit widths
     assert [r["epoch"] for r in rows if r["bits"] == 8] == [-1.0, 0.0, 1.0, 2.0, 3.0, 4.0]
     ref = [r for r in rows if r["epoch"] == -1.0]
-    assert all(abs(r["kl_true"]) < 1e-12 and r["half_wFw"] == 0 for r in ref)
+    assert all(abs(r["kl_true"]) < 1e-12 for r in ref)
+    w = np.load(out / "w.npz")["w"]
+    assert w.shape == (6, u) and not w[0].any()
+    if F is None:  # large frame: no dense certificates, the rest as for LoRA-XS
+        assert all(r["codes"] == {} for r in rows)
+        assert all(r["n"] == 20 and r["train_risk"] >= 0 for r in rows)
+        return seen
+    assert all(r["half_wFw"] == 0 for r in ref)
     # at pi_ref (q = 0, each code with its best scale) the isotropic code is the shortest: the
     # divergence code's excess is the AM-GM gap of the eigenvalues of I + kappa F / mean_eig
     for r in ref:
@@ -137,8 +156,6 @@ def run_trajectory(tmp_path, tok, monkeypatch, traj, extra=(), group="trajectory
         assert r["n"] == 20 and r["n_heldout"] == (10 if extra else 40) and r["n_test"] == 10
         for v in r["codes"].values():
             assert r["train_risk"] <= v["bound"] <= 1
-    w = np.load(out / "w.npz")["w"]
-    assert w.shape == (6, u) and not w[0].any()
     return seen
 
 

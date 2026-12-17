@@ -1,0 +1,240 @@
+"""Scaling the behavioural code: LoRA and VeRA frames (origin-relative coordinates), the damped
+metric (dense and low-rank), projected gradients, and BeaverTails' calibration split."""
+
+import copy
+import json
+import math
+import sys
+
+import numpy as np
+import pytest
+import torch
+from conftest import build, prompts
+from test_trajectory import run_trajectory, traj  # noqa: F401  (fixture)
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_origin_is_pi_ref_and_round_trips(tok, adapter_type, rank):
+    from preference.coords import adapter_units, dim, get_w, set_w
+    from preference.diagnostics import log_odds_of
+
+    model = build(adapter_type=adapter_type, rank=rank, weight_tying=False)
+    units = adapter_units(model, False)
+    u = dim(units)
+    assert units.origin is not None and get_w(units).abs().max() == 0  # built adapter: w = 0
+    ps = prompts(6)
+    with torch.no_grad():
+        l0 = log_odds_of(model, tok, ps, batch_size=3)
+        with model.disable_adapter():
+            l_base = log_odds_of(model, tok, ps, batch_size=3)
+    assert np.allclose(l0, l_base, atol=1e-5)  # w = 0 is pi_ref
+    w = torch.randn(u, dtype=torch.float64) * 0.1
+    set_w(units, w)
+    assert torch.allclose(get_w(units), w, atol=1e-6)
+    with torch.no_grad():
+        assert not np.allclose(log_odds_of(model, tok, ps, batch_size=3), l0, atol=1e-6)
+    units2 = adapter_units(copy.deepcopy(model), False)  # origin survives a copy
+    assert torch.equal(units2.origin, units.origin)
+    assert torch.allclose(get_w(units2), w, atol=1e-6)
+
+
+def test_fisher_is_rank_deficient_for_lora_and_vera(tok):
+    """At pi_ref the gradient w.r.t. LoRA's A (B0 = 0) and VeRA's lambda_d (lambda_b = 0) vanishes:
+    those directions can only be kept by damping."""
+    from preference.fisher import reference_fisher
+
+    for t, r, flat in (("lora", 1, "lora_A"), ("vera", 8, "vera_lambda_d")):
+        model = build(adapter_type=t, rank=r, weight_tying=False)
+        F, G, l0, units = reference_fisher(model, tok, prompts(10), False, batch_size=5)
+        start, zero = 0, []
+        for name, p in units:
+            if flat in name:
+                zero.append(np.abs(G[:, start:start + p.numel()]).max())
+            start += p.numel()
+        assert zero and max(zero) == 0
+
+
+def _toy(N=30, u=80, seed=0):
+    from preference.fisher import fisher_from_gradients
+
+    rng = np.random.default_rng(seed)
+    G = rng.standard_normal((N, u)) * np.linspace(3, 0.1, u)
+    l0 = rng.standard_normal(N)
+    return G, l0, fisher_from_gradients(G, l0), rng.standard_normal(u) * 0.3
+
+
+def test_metric_undamped_is_the_old_code_and_low_rank_agrees():
+    from preference.metric import Metric, code_length_damped
+    from preference.whitened import code_length_v2, white_quantise, whiten_frame
+
+    G, l0, F, w = _toy()
+    dense, low = Metric.from_F(F), Metric.from_gradients(G, l0)
+    assert not low.dense and len(low.phi) == 30 and low.trace == pytest.approx(dense.trace)
+    for g in (0.5, 0.25):
+        for s in (0.01, 0.1):
+            Vk, root = whiten_frame(F, len(F), g)
+            q, _, w_old = white_quantise(w, Vk, root, s)
+            qd, rd, wd = dense.quantise(w, g, 0.0, s)
+            assert rd is None and np.allclose(wd, w_old)
+            assert code_length_damped(qd, rd, s, 99, 1)["total"] == pytest.approx(
+                code_length_v2(q, s, 99, 1)["total"])
+            ql, rl, wl = low.quantise(w, g, 0.0, s)
+            assert rl is None and np.allclose(wl, w_old, atol=1e-5)  # same adapter, fewer zeros coded
+
+
+def test_damping_keeps_flat_directions():
+    from preference.metric import Metric, code_length_damped
+
+    G, l0, F, w = _toy()
+    for m in (Metric.from_F(F), Metric.from_gradients(G, l0)):
+        errs = []
+        for c in (0.0, 1e-2, 1e-1, 1.0):
+            q, q_res, w_hat = m.quantise(w, 0.5, c, 0.01)
+            errs.append(np.linalg.norm(w_hat - w))
+            code = code_length_damped(q, q_res, 0.01, 99, 1)
+            assert np.isfinite(code["total"]) and code["total"] > math.log(99)
+            if not m.dense and c > 0:
+                assert q_res is not None and len(q_res) == m.u
+        assert errs[-1] < errs[0]  # damping recovers what the undamped code drops
+
+
+def test_residual_prior_is_a_valid_code():
+    """Each spike-and-slab component sums to 1 over the integers, so the mixture length is a code:
+    for one coordinate, sum_q exp(-len(q)) <= 1."""
+    from preference.metric import q_code_res
+
+    for s in (0.05, 0.5):
+        total = sum(math.exp(-q_code_res(np.array([q]), s)["nats"]) for q in range(-4000, 4001))
+        assert total <= 1 + 1e-9
+    # zeros are nearly free in a long all-zero block
+    assert q_code_res(np.zeros(10 ** 6, np.int64), 0.1)["nats"] < 10
+
+
+def test_projected_gradients_match_full(tok):
+    from preference.coords import adapter_units, dim
+    from preference.fisher import per_example_gradients, verdict_token_ids
+
+    model = build(adapter_type="lora", rank=1, weight_tying=False)
+    units = adapter_units(model, False)
+    ps = prompts(7)
+    G, l = per_example_gradients(model, units, tok, ps, *verdict_token_ids(tok), batch_size=3)
+    M = np.random.default_rng(0).standard_normal((dim(units), 5))
+    P, l2 = per_example_gradients(model, units, tok, ps, *verdict_token_ids(tok), batch_size=3,
+                                  project=M)
+    assert P.shape == (7, 5) and np.allclose(l, l2)
+    assert np.allclose(P, G @ M, rtol=1e-4, atol=1e-5)
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8), ("lora_xs", 2)])
+def test_large_frame_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type, rank):
+    """trajectory -> select (damped menu, projected gradients) -> preserve, on the low-rank path
+    (only calibration gradients stored), and checks the rebuilt frame's origin."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type=adapter_type, rank=rank,
+                          dense_max=50)
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    assert (res["config"]["origin_fp"] is None) == (adapter_type == "lora_xs")
+
+    for m in ("project_certify", "select_certify", "preserve_certify"):
+        sys.modules.pop(m, None)
+    import preserve_certify as pv
+    import project_certify as pc
+    import select_certify as sc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout",
+                                      "30", "--gammas", "0.5", "--s_grid", "0.00001,0.001,0.1"])
+    sc.main()
+    sel = json.loads((out / "select.json").read_text())
+    assert sel["menu_size"] == 15 and not sel["metric"]["dense"]
+    assert {r["damp"] for r in sel["rows"]} == {0.0, 1e-4, 1e-3, 1e-2, 1e-1}
+    assert any(r["code"]["nonzero_res"] > 0 for r in sel["rows"])
+    c = sel["certificate"]
+    assert 0 <= c["train_risk"] <= c["bound"] <= 1 and c["code"]["total"] >= math.log(15)
+    # the prediction is exact to first order: at the finest damped entry it is close to the truth
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus",
+                                      "none,0.05", "--m", "100", "--ms_report", "5",
+                                      "--max_heldout", "30"])
+    pv.main()
+    p = json.loads((out / "preserve.json").read_text())
+    for r in p["results"]:
+        assert 0 <= r["train_risk"] <= r["B"] <= 1 and "damp" in r
+        assert r["code"] == pytest.approx(
+            [x for x in sel["rows"] if x["damp"] == r["damp"] and x["s"] == r["s"]][0]["code"]["total"])
+    # a frame rebuilt with another origin is refused
+    other = build(adapter_type=adapter_type, rank=rank, weight_tying=False, seed=7)
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(other))
+    if adapter_type == "lora":  # VeRA's origin (d_initial, 0) does not depend on the seed
+        with pytest.raises(SystemExit):
+            pv.main()
+
+
+def test_beavertails_calibration_is_set_aside(monkeypatch):
+    from datasets import Dataset
+
+    import preference.calibration as cal
+    import utils.data as data
+
+    train = Dataset.from_dict({"k": list(range(5000))})
+    test = Dataset.from_dict({"k": list(range(10))})
+    monkeypatch.setattr(data, "load_dataset",
+                        lambda name, split=None, **kw: train if split == "330k_train" else test)
+    monkeypatch.setattr(data, "BEAVERTAILS_CAL", 300)
+    pool, tst = data.load_splits(data.BEAVERTAILS)
+    c = cal.load_calibration(data.BEAVERTAILS)
+    assert len(pool) == 4700 and len(c) == 300 and len(tst) == 10
+    assert not set(pool["k"]) & set(c["k"]) and set(pool["k"]) | set(c["k"]) == set(range(5000))
+    assert c["k"] == cal.load_calibration(data.BEAVERTAILS)["k"]  # fixed
+    assert len(cal.load_calibration(data.BEAVERTAILS, n=50)) == 50
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_compute_fisher_main_large_frame(tmp_path, tok, monkeypatch, adapter_type, rank):
+    """compute_fisher.py's main() for a frame above DENSE_MAX: no F, float32 G, spectrum from the
+    Gram matrix, and the origin recorded for train_trajectory's check."""
+    from conftest import tiny_llama
+
+    import adapters.build as build_mod
+    import compute_fisher
+    from preference.coords import adapter_units, origin_fingerprint
+    from preference.fisher import fisher_from_gradients, reference_fisher
+    from preference.metric import Metric
+
+    base = tiny_llama(0)
+    monkeypatch.setattr(build_mod, "load_base_model", lambda name, device_map=None: copy.deepcopy(base))
+    monkeypatch.setattr(compute_fisher, "load_calibration", lambda name, n, seed: list(range(24)))
+    monkeypatch.setattr(compute_fisher, "judge_prompts",
+                        lambda rows, m, d: (prompts(len(rows), seed=11), [True] * len(rows)))
+    monkeypatch.setattr(compute_fisher, "load_tokenizer", lambda name, **kw: tok)
+    monkeypatch.setattr(compute_fisher, "DENSE_MAX", 100)
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(sys, "argv", [
+        "compute_fisher.py", "--base_model", "tiny-llama", "--dataset_name", aegis,
+        "--adapter_type", adapter_type, "--rank", str(rank), "--seed", "1", "--batch_size", "4",
+        "--add_special_tokens", "0", "--output_root", str(tmp_path / "exp")])
+    compute_fisher.main()
+    out = tmp_path / "exp" / aegis.split("/")[-1] / "tiny-llama" / "fisher" / f"{adapter_type}_r{rank}_s_1"
+    data = np.load(out / "fisher.npz")
+    meta = json.loads((out / "fisher_meta.json").read_text())
+    assert "F" not in data.files and data["G"].dtype == np.float32 and data["G"].shape[0] == 24
+    model = build(adapter_type=adapter_type, rank=rank, weight_tying=False)
+    assert meta["config"]["origin_fp"] == pytest.approx(origin_fingerprint(adapter_units(model, False)))
+    F, G, l0, _ = reference_fisher(model, tok, prompts(24, seed=11), False, batch_size=4)
+    phi = np.linalg.eigvalsh(F)[::-1]
+    assert meta["spectrum"]["trace"] == pytest.approx(phi.sum(), rel=1e-4)
+    m = Metric.load(str(out))
+    assert not m.dense and m.u == F.shape[0] and len(m.phi) <= 24
+    np.testing.assert_allclose(m.phi, phi[:len(m.phi)], rtol=1e-3, atol=1e-6 * phi[0])

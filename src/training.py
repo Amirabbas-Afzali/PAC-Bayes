@@ -1,4 +1,4 @@
-"""Fine-tune a LoRA, LoRA-XS or TinyLoRA adapter on a frozen judge with completion-only SFT."""
+"""Fine-tune a LoRA, LoRA-XS, TinyLoRA or VeRA adapter on a frozen judge with completion-only SFT."""
 
 import gc
 import json
@@ -93,9 +93,8 @@ def train_model(
     model = build_adapter(
         base_model, adapter_type, lora_rank, lora_rank, seed, rank, weight_tying
     )
-    trainable = (
-        ("lora_A", "lora_B") if adapter_type == "lora" else ("lora_latent_mapping",)
-    )
+    trainable = {"lora": ("lora_A", "lora_B"), "vera": ("vera_lambda",)}.get(
+        adapter_type, ("lora_latent_mapping",))
     for n, p in model.named_parameters():
         if any(t in n for t in trainable):
             p.requires_grad = True
@@ -143,7 +142,7 @@ def train_model(
     trainer.model.save_pretrained(adapter_dir, safe_serialization=True)
     tokenizer.save_pretrained(adapter_dir)
     save_adapter_metadata(adapter_dir, adapter_type, seed, rank, weight_tying)
-    if adapter_type != "lora":
+    if adapter_type not in ("lora", "vera"):
         # A, B and P are rebuilt from the seed, so only the trained latent weights are kept.
         path = os.path.join(adapter_dir, "adapter_model.safetensors")
         state = load_file(path)

@@ -10,6 +10,8 @@ S or any label: the prior depends only on pi_ref, the frame and the calibration 
 
 Writes to <output_root>/<dataset>/<model>/fisher/<adapter tag>_s_<seed>/:
     fisher.npz        F (u x u), G (N x u per-prompt gradients), l0 (N log-odds), cal_indices
+                      (u > preference.metric.DENSE_MAX, e.g. LoRA, VeRA: no F, G in float32,
+                      uncompressed; preference.metric builds the eigenvectors from G)
     fisher_meta.json  config, timing, spectrum summary and the checks
 """
 
@@ -23,12 +25,14 @@ import numpy as np
 import torch
 from transformers import set_seed
 
+from adapters.build import adapter_tag as frame_tag
 from adapters.build import build_adapter
 from preference.calibration import load_calibration
-from preference.coords import adapter_units
+from preference.coords import adapter_units, origin_fingerprint
 from preference.diagnostics import adapter_kl, lemma1_curve, reference_check, split_half
 from preference.fisher import fisher_from_gradients, reference_fisher, spectrum_summary
 from preference.hypothesis import read_certificate, weights
+from preference.metric import DENSE_MAX, Metric
 from utils.data import DATASETS, MAX_MODEL_LEN
 from utils.models import load_tokenizer
 from utils.prompts import judge_prompts
@@ -41,8 +45,8 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--base_model", default="meta-llama/Llama-Guard-3-1B")
     p.add_argument("--dataset_name", required=True, choices=DATASETS)
-    p.add_argument("--adapter_type", default="tiny_lora", choices=["lora_xs", "tiny_lora"])
-    p.add_argument("--rank", type=int, default=4, help="LoRA-XS rank r, or TinyLoRA's u.")
+    p.add_argument("--adapter_type", default="tiny_lora", choices=["lora_xs", "tiny_lora", "lora", "vera"])
+    p.add_argument("--rank", type=int, default=4, help="LoRA-XS / LoRA / VeRA rank r, or TinyLoRA's u.")
     p.add_argument("--svd_rank", type=int, default=4, help="TinyLoRA: rank of the SVD frame.")
     p.add_argument("--weight_tying", action="store_true")
     p.add_argument("--seed", type=int, default=1, help="Adapter seed: must match the run's.")
@@ -62,9 +66,7 @@ def parse_args():
 
 
 def adapter_tag(args) -> str:
-    if args.adapter_type == "tiny_lora":
-        return f"tinylora_u{args.rank}_svdr{args.svd_rank}{'_tied' if args.weight_tying else ''}"
-    return f"loraxs_r{args.rank}"
+    return frame_tag(args.adapter_type, args.rank, args.svd_rank, args.weight_tying)
 
 
 def build(args):
@@ -122,17 +124,32 @@ def main():
     model = build(args)
     t0 = time.time()
     F, G, l0, units = reference_fisher(model, tokenizer, prompts, args.weight_tying,
-                                       args.batch_size, progress=True, **kw)
+                                       args.batch_size, progress=True, dense_max=DENSE_MAX, **kw)
     seconds = time.time() - t0
-    spec = spectrum_summary(F)
+    if F is not None:
+        spec = spectrum_summary(F)
+        eig = np.linalg.eigvalsh(F)[::-1]
+        np.savez_compressed(os.path.join(out_dir, "fisher.npz"), F=F, G=G, l0=l0,
+                            cal_indices=np.arange(len(G)))
+    else:  # large frame: the non-zero spectrum from the N x N Gram matrix
+        np.savez(os.path.join(out_dir, "fisher.npz"), G=G, l0=l0, cal_indices=np.arange(len(G)))
+        met = Metric.from_gradients(G, l0)
+        eig = met.phi
+        tr = float(eig.sum())
+        spec = {"u": met.u, "trace": tr, "mean_eig": met.mean_eig, "max_eig": float(eig[0]),
+                "numerical_rank": len(eig), "effective_dim": tr ** 2 / float((eig ** 2).sum()),
+                "top10_share": float(eig[:10].sum() / tr),
+                "k90": int(np.searchsorted(np.cumsum(eig) / tr, 0.90) + 1),
+                "k99": int(np.searchsorted(np.cumsum(eig) / tr, 0.99) + 1)}
     print(f"[fisher] u = {spec['u']}, N = {len(G)}, {seconds:.0f}s; trace {spec['trace']:.4g}, "
-          f"effective dim {spec['effective_dim']:.1f}, top-10 share {spec['top10_share']:.3f}")
-    np.savez_compressed(os.path.join(out_dir, "fisher.npz"), F=F, G=G, l0=l0,
-                        cal_indices=np.arange(len(G)))
-    meta = {"config": vars(args), "n_cal": len(G), "seconds": seconds, "spectrum": spec,
-            "p0_mean": float(np.mean(1 / (1 + np.exp(-l0)))),
-            "eigenvalues": np.linalg.eigvalsh(F)[::-1].tolist()}
+          f"rank {spec['numerical_rank']}, effective dim {spec['effective_dim']:.1f}, "
+          f"top-10 share {spec['top10_share']:.3f}")
+    meta = {"config": {**vars(args), "origin_fp": origin_fingerprint(units)},
+            "n_cal": len(G), "seconds": seconds, "spectrum": spec,
+            "p0_mean": float(np.mean(1 / (1 + np.exp(-l0)))), "eigenvalues": eig.tolist()}
 
+    if args.checks and F is None:
+        raise SystemExit("--checks needs a dense Fisher")
     if args.checks:
         m = min(args.n_check, len(G))
         sub = prompts[:m]

@@ -34,8 +34,9 @@ import numpy as np
 import torch
 from transformers import TrainerCallback, set_seed
 
+from adapters.build import adapter_tag
 from preference.calibration import load_calibration
-from preference.coords import adapter_units, get_w, set_w
+from preference.coords import adapter_units, origin_fingerprint, get_w, set_w
 from preference.diagnostics import log_odds_of
 from preference.fisher import mean_bernoulli_kl
 from preference.single_scale import certificates, quantise
@@ -52,8 +53,8 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--base_model", required=True)
     p.add_argument("--dataset_name", required=True)
-    p.add_argument("--adapter_type", default="lora_xs", choices=["lora_xs", "tiny_lora"])
-    p.add_argument("--rank", type=int, default=4, help="LoRA-XS rank r, or TinyLoRA's u.")
+    p.add_argument("--adapter_type", default="lora_xs", choices=["lora_xs", "tiny_lora", "lora", "vera"])
+    p.add_argument("--rank", type=int, default=4, help="LoRA-XS / LoRA / VeRA rank r, or TinyLoRA's u.")
     p.add_argument("--svd_rank", type=int, default=4, help="TinyLoRA: rank of the SVD frame.")
     p.add_argument("--weight_tying", action="store_true")
     p.add_argument("--n_train", type=int, required=True)
@@ -79,6 +80,11 @@ def parse_args():
     p.add_argument("--group", default="trajectory", help="Output folder under the model folder.")
     p.add_argument("--output_root", default="./experiments")
     return p.parse_args()
+
+
+def _bernoulli_var(l0):
+    p = 1.0 / (1.0 + np.exp(-np.asarray(l0, np.float64)))
+    return p * (1.0 - p)
 
 
 class RecordW(TrainerCallback):
@@ -137,10 +143,16 @@ def main():
     with open(os.path.join(args.fisher_dir, "fisher_meta.json")) as f:
         fmeta = json.load(f)
     frame_matches(fmeta, args)
-    F = np.load(os.path.join(args.fisher_dir, "fisher.npz"))["F"]
+    fz = np.load(os.path.join(args.fisher_dir, "fisher.npz"))
+    # dense F for small frames; LoRA / VeRA keep only the calibration gradients (preference.metric)
+    F = fz["F"] if "F" in fz.files else None
+    u_fisher = len(F) if F is not None else fz["G"].shape[1]
+    mean_eig = (float(np.trace(F)) / len(F) if F is not None
+                else float(np.einsum("ij,ij,i->", fz["G"], fz["G"],
+                                     _bernoulli_var(fz["l0"])) / len(fz["G"]) / u_fisher))
+    del fz
 
-    tag = (f"loraxs_r{args.rank}" if args.adapter_type == "lora_xs"
-           else f"tinylora_u{args.rank}_svdr{args.svd_rank}{'_tied' if args.weight_tying else ''}")
+    tag = adapter_tag(args.adapter_type, args.rank, args.svd_rank, args.weight_tying)
     out_dir = os.path.join(args.output_root, args.dataset_name.split("/")[-1],
                            args.base_model.split("/")[-1], args.group,
                            f"{tag}_n_{args.n_train}_e{args.train_epochs}"
@@ -171,6 +183,8 @@ def main():
     rec = RecordW(args.weight_tying)
     callbacks = [rec]
     if args.fisher_subspace:
+        if F is None:
+            raise SystemExit("--fisher_subspace needs a dense Fisher")
         phi, V = np.linalg.eigh((F + F.T) / 2)
         B = V[:, ::-1][:, : args.fisher_subspace]
         callbacks = [ProjectW(B, args.weight_tying), rec]  # project first, then record
@@ -197,11 +211,16 @@ def main():
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(torch.float32).eval().to(dev)
     units = adapter_units(model, args.weight_tying)
-    if len(F) != sum(p.numel() for _, p in units):
+    if u_fisher != sum(p.numel() for _, p in units):
         raise SystemExit("Fisher and adapter have different dimensions")
+    config = {**vars(args), "origin_fp": origin_fingerprint(units)}
+    want = fmeta["config"].get("origin_fp")  # the Fisher's frame must start where training did
+    if (want is None) != (config["origin_fp"] is None) or (
+            want is not None and not np.allclose(want, config["origin_fp"], rtol=1e-5, atol=1e-6)):
+        raise SystemExit(f"Fisher computed at another origin: {want} vs {config['origin_fp']}")
     tok = load_tokenizer(args.base_model, fix_mistral_regex=True)
     kw = dict(max_length=MAX_MODEL_LEN[args.dataset_name], add_special_tokens=True)
-    set_w(units, torch.zeros(len(F)))
+    set_w(units, torch.zeros(u_fisher))
     l_ref = log_odds_of(model, tok, p_cal, batch_size=4, **kw)
 
     path_file = os.path.join(out_dir, "trajectory.json")
@@ -229,23 +248,25 @@ def main():
                                                     args.dataset_name), dtype=np.float64)
             model.to(dev)
             units = adapter_units(model, args.weight_tying)
-            if sum(p.numel() for _, p in units) != len(F):
+            if sum(p.numel() for _, p in units) != u_fisher:
                 raise RuntimeError("adapter parameters were lost during evaluation")
             emp, held, tst = losses[:cut1].mean(), losses[cut1:cut2].mean(), losses[cut2:].mean()
-            cert = certificates(q, c, bits, F, float(emp), len(p_s), args.delta, args.seed)
+            cert = (certificates(q, c, bits, F, float(emp), len(p_s), args.delta, args.seed)
+                    if F is not None else {"codes": {}})
             row = {"epoch": ep, "bits": bits, "kl_true": kl, "train_risk": float(emp),
                    "heldout_risk": float(held), "test_risk": float(tst),
                    "n": len(p_s), "n_heldout": len(p_h), "n_test": len(p_t),
                    "w_norm_unquantised": float(np.linalg.norm(w)), **cert}
             rows.append(row)
+            codes = cert["codes"]
             print(f"[epoch {ep:>4}, {bits}-bit] KL {kl:.4f} | train {emp:.3f} held-out {held:.3f} "
-                  f"test {tst:.3f} | bound: uniform {cert['codes']['uniform']['bound']:.3f} "
-                  f"iso {cert['codes']['gauss_k0']['bound']:.3f} "
-                  f"k10 {cert['codes']['gauss_k10']['bound']:.3f} "
-                  f"k100 {cert['codes']['gauss_k100']['bound']:.3f}")
+                  f"test {tst:.3f}" + (f" | bound: uniform {codes['uniform']['bound']:.3f} "
+                                       f"iso {codes['gauss_k0']['bound']:.3f} "
+                                       f"k10 {codes['gauss_k10']['bound']:.3f} "
+                                       f"k100 {codes['gauss_k100']['bound']:.3f}" if codes else ""))
             with open(path_file, "w") as f:  # rewritten after every point: partial runs keep data
-                json.dump({"config": vars(args), "fisher_dir": args.fisher_dir,
-                           "mean_eig": float(np.trace(F) / len(F)), "rows": rows}, f, indent=2)
+                json.dump({"config": config, "fisher_dir": args.fisher_dir,
+                           "mean_eig": mean_eig, "rows": rows}, f, indent=2)
     print(f"[done] {len(rows)} points -> {path_file}")
 
 

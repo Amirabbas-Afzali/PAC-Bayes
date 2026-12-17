@@ -225,13 +225,12 @@ def test_select_certify_matches_full_menu(tmp_path, tok, monkeypatch, traj):
     full_rows = [r for r in full["rows"] if r["kind"] == "whitened"]
 
     for top in (1, 6):
-        monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out),
+        monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--damps", "0",
                                           "--max_heldout", "30", "--exact_top", str(top), *grid])
         sc.main()
         p = json.loads((out / "select.json").read_text())
         assert p["menu_size"] == full["menu_size"] == 6
         assert len(p["rows"]) == 6 and len(p["chosen"]) == top
-        assert (out / "grads_S.npz").exists()
         c = p["certificate"]
         assert 0 <= c["train_risk"] <= c["bound"] <= 1
         assert c["code"]["total"] >= math.log(6)
@@ -351,61 +350,6 @@ def test_step_profile_and_flip_sensitivity():
     assert np.all(np.isfinite(w_hat))
     c = code_length_v2(q, st, 3, 1)
     assert np.isfinite(c["total"]) and c["total"] > 0
-
-
-def test_select_and_preserve_with_kappas(tmp_path, tok, monkeypatch, traj):
-    import copy
-    import json
-
-    import torch
-    from conftest import build
-    from datasets import Dataset
-    from test_trajectory import test_trajectory_end_to_end
-
-    test_trajectory_end_to_end(tmp_path, tok, monkeypatch, traj)
-    out = next((tmp_path / "exp").rglob("loraxs_r2_n_20_e4_s_1"))
-    res = json.loads((out / "trajectory.json").read_text())
-    res["config"].setdefault("max_heldout", None)
-    (out / "trajectory.json").write_text(json.dumps(res))
-    if "G" not in np.load(res["fisher_dir"] + "/fisher.npz").files:
-        pytest.skip("fixture Fisher has no calibration gradients")
-
-    for m in ("project_certify", "select_certify", "preserve_certify"):
-        sys.modules.pop(m, None)
-    import preserve_certify as pv
-    import project_certify as pc
-    import select_certify as sc
-
-    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
-    base = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
-    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
-    pool = Dataset.from_dict({"i": list(range(60))})
-    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
-    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
-        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
-    monkeypatch.setattr(pc, "load_calibration",
-                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
-    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
-    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
-    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout", "30",
-                                      "--gammas", "0.5", "--s_grid", "0.01,0.1", "--kappas", "0,1",
-                                      "--flip_prompts", "cal", "--out_name", "sk.json"])
-    sc.main()
-    p = json.loads((out / "sk.json").read_text())
-    assert p["menu_size"] == 4 and {r["kappa"] for r in p["rows"]} == {0.0, 1.0}
-    k0 = [r for r in p["rows"] if r["kappa"] == 0.0]
-    k1 = [r for r in p["rows"] if r["kappa"] == 1.0]
-    assert any(a["code"]["total"] != b["code"]["total"] for a, b in zip(k0, k1))
-    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus", "joint",
-                                      "--m", "100", "--ms_report", "5", "--max_heldout", "30",
-                                      "--select_name", "sk.json", "--out_name", "pk.json",
-                                      "--label_budgets", "all,2"])
-    pv.main()
-    r = json.loads((out / "pk.json").read_text())["results"][0]
-    assert r["kappa"] in (0.0, 1.0) and 0 <= r["train_risk"] <= r["B"] <= 1
-    lab = r["labelled"]
-    assert lab["all"]["labels"] == lab["all"]["disagreements"] and lab["2"]["labels"] <= 2
-    assert lab["all"]["B_plus_gap"] == pytest.approx(r["B"] + lab["all"]["trained_minus_rounded"])
 
 
 def test_labelled_gap_covers_the_true_gap():

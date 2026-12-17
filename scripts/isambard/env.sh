@@ -31,5 +31,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || tr
 MODEL="${MODEL:-Qwen/Qwen3Guard-Gen-0.6B}"
 AEGIS="nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
 BEAVERTAILS="PKU-Alignment/BeaverTails"
-ROOT="experiments/Aegis-AI-Content-Safety-Dataset-2.0/${MODEL##*/}"
-echo "model $MODEL -> $ROOT"
+# DATASET (default Aegis 2.0) is only read by the jobs that take it (22-25); the others name theirs.
+DATASET="${DATASET:-$AEGIS}"
+ROOT="experiments/${DATASET##*/}/${MODEL##*/}"
+echo "model $MODEL, dataset $DATASET -> $ROOT"
