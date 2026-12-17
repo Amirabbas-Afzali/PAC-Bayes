@@ -35,9 +35,10 @@ TOP = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
 MS = (500, 1000, 2000)  # fresh unlabelled prompts; colour = m (colour bar)
 CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("m", ["#c4b5ec", "#6a4bc4", "#2a124f"])
 MNORM = matplotlib.colors.LogNorm(vmin=400, vmax=2500)
-BOTTOM = [(f"D{m}", f"Certified loss D, {m:,} unlabelled prompts", CMAP(MNORM(m)), "-") for m in MS] + \
-         [("actual", "Actual held-out loss vs the trained adapter", "#f2a541",
-           (0, (5, 3)))]
+BOTTOM = [(f"D{m}", f"Trained adapter's held-out error + certified loss D, {m:,} prompts", CMAP(MNORM(m)), "-")
+          for m in MS] + \
+         [("held", "Behavioural code (τ = 0.05), held-out error", "#f2a541", "-"),
+          ("trained", "Trained adapter, held-out error", INK2, (0, (6, 2, 1, 2)))]
 
 
 def value(r, n, s, kind):
@@ -57,9 +58,13 @@ def value(r, n, s, kind):
         return occam_bound(t["train_risk"], p["n"], t["code"], 0.05)
     if kind == "cert":
         return t["B"]
-    if kind == "actual":
-        return t["heldout_loss_vs_deployed"]
-    return t["D"][kind[1:]]["D"]
+    if kind == "held":
+        return t["heldout_risk"]
+    if kind == "trained":
+        return p["deployed"]["heldout_risk"]
+    # D bounds R(w_hat) - R(w); drawn on top of the trained adapter's held-out error, so the gap to
+    # the dash-dot line is D and the gap of the yellow line is the actual loss
+    return p["deployed"]["heldout_risk"] + t["D"][kind[1:]]["D"]
 
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
@@ -71,8 +76,6 @@ for i, lines in enumerate((TOP, BOTTOM)):
         ax = axes[i, j]
         if i == 0:
             ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
-        else:
-            ax.axhline(0, color=AXIS, lw=1, zorder=1)
         for kind, _, col, ls in lines:
             st = []
             for n in NS:
@@ -82,7 +85,7 @@ for i, lines in enumerate((TOP, BOTTOM)):
             ok = ~np.isnan(st[:, 0])
             ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.13, lw=0, zorder=2)
             ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
-        ax.set_ylim((0.2, 1.02) if i == 0 else (-0.02, 0.5))
+        ax.set_ylim((0.2, 1.02) if i == 0 else (0.1, 0.7))
         if i == 0:
             ax.set_title(f"LoRA-XS r = {r}", loc="left", fontsize=11.5, color=INK)
         else:
@@ -95,11 +98,11 @@ for i, lines in enumerate((TOP, BOTTOM)):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
 axes[0, 0].set_ylabel("Certified bound", color=INK)
-axes[1, 0].set_ylabel("Loss vs the trained adapter", color=INK)
+axes[1, 0].set_ylabel("Held-out error", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
      for _, l, c, ls in TOP + BOTTOM if not _.startswith("D")]
 h.insert(3, Line2D([], [], color=CMAP(MNORM(1000)), lw=2.2, marker="o", ms=4, mec="white",
-                   label="Certified loss D (colour: unlabelled prompts)"))
+                   label="Trained adapter's held-out error + certified loss D (colour: unlabelled prompts)"))
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.6,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 0.88, 0.87))
