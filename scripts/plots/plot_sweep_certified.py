@@ -30,7 +30,7 @@ JOINT = ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled
 JOPT = ("jopt", "Trained adapter, joint guarantee, rounding chosen by predicted B + D (2,000 unlabelled prompts)",
         "#c0392b", "-")
 LAMB = ("lamb", "Lamb et al.", "#9a9a9a", "-")
-ROWS = [[LAMB, PLAIN, CERT], [LAMB, PLAIN, JOINT, JOPT]]  # top: same bound +- certified loss; bottom: vs B + D
+ROWS = [[LAMB, PLAIN, CERT], [LAMB, PLAIN, JOPT]]  # top: same bound +- certified loss; bottom: vs B + D
 
 
 def value(r, n, s, kind):
@@ -89,8 +89,8 @@ for i, lines in enumerate(ROWS):
             ax.spines[sp].set_visible(False)
     axes[i, 0].set_ylabel("Certified bound", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
-     for _, l, c, ls in (LAMB, PLAIN, CERT, JOINT, JOPT)]
+     for _, l, c, ls in (LAMB, PLAIN, CERT, JOPT)]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=1, frameon=False, fontsize=10,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.86))
+fig.tight_layout(rect=(0, 0, 1, 0.88))
 fig.savefig(OUT, dpi=160, facecolor="white")
