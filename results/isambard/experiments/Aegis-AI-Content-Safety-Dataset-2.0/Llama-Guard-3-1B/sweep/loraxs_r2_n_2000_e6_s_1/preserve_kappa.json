@@ -1,0 +1,110 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/loraxs_r2_n_2000_e6_s_1",
+  "taus": "joint,0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "select_name": "select_kappa.json",
+  "out_name": "preserve_kappa.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "lora_xs",
+  "rank": 2,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 2000,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r2_s_1",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments"
+ },
+ "n": 2000,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.304,
+  "heldout_risk": 0.296
+ },
+ "results": [
+  {
+   "tau": "joint",
+   "gamma": 0.25,
+   "kappa": 0.0,
+   "s": 0.1,
+   "nonzero": 23,
+   "code": 81.7013900204243,
+   "pred_train": 0.3465,
+   "train_risk": 0.35,
+   "heldout_risk": 0.354,
+   "kl_true": 0.30326920112110295,
+   "B": 0.4949046175159766,
+   "D": {
+    "500": {
+     "disagreement": 0.15,
+     "D": 0.19670857056789823
+    },
+    "1000": {
+     "disagreement": 0.149,
+     "D": 0.1812758649099214
+    },
+    "2000": {
+     "disagreement": 0.1455,
+     "D": 0.16777565310047612
+    }
+   },
+   "B_plus_D": 0.6626802706164527,
+   "heldout_loss_vs_deployed": 0.057999999999999996,
+   "pred_flip_cal": 0.09899569583931134,
+   "pred_flip_S": 0.11
+  },
+  {
+   "tau": 0.05,
+   "gamma": 0.375,
+   "kappa": 0.0,
+   "s": 0.07498942093324558,
+   "nonzero": 17,
+   "code": 61.05455024895936,
+   "pred_train": 0.3495,
+   "train_risk": 0.37,
+   "heldout_risk": 0.358,
+   "kl_true": 0.26044066553719014,
+   "B": 0.4964520567390991,
+   "D": {
+    "500": {
+     "disagreement": 0.172,
+     "D": 0.22094005679436302
+    },
+    "1000": {
+     "disagreement": 0.193,
+     "D": 0.2283589956358255
+    },
+    "2000": {
+     "disagreement": 0.189,
+     "D": 0.21352686234962126
+    }
+   },
+   "B_plus_D": 0.7099789190887204,
+   "heldout_loss_vs_deployed": 0.062,
+   "pred_flip_cal": 0.1714490674318508,
+   "pred_flip_S": 0.187
+  }
+ ]
+}

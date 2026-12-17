@@ -1,0 +1,110 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/loraxs_r2_n_24984_e6_s_1",
+  "taus": "joint,0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "select_name": "select_kappa.json",
+  "out_name": "preserve_kappa.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "lora_xs",
+  "rank": 2,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 24984,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r2_s_1",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments"
+ },
+ "n": 24984,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.18655939801472943,
+  "heldout_risk": 0.1965
+ },
+ "results": [
+  {
+   "tau": "joint",
+   "gamma": 0.375,
+   "kappa": 0.0,
+   "s": 0.01333521432163324,
+   "nonzero": 179,
+   "code": 534.3551825879936,
+   "pred_train": 0.18900096061479346,
+   "train_risk": 0.19132244636567403,
+   "heldout_risk": 0.1935,
+   "kl_true": 0.758402099003995,
+   "B": 0.2810625233095976,
+   "D": {
+    "500": {
+     "disagreement": 0.034,
+     "D": 0.06071633889693112
+    },
+    "1000": {
+     "disagreement": 0.032,
+     "D": 0.04946862264303491
+    },
+    "2000": {
+     "disagreement": 0.0355,
+     "D": 0.04789716732609165
+    }
+   },
+   "B_plus_D": 0.32895969063568925,
+   "heldout_loss_vs_deployed": -0.0030000000000000027,
+   "pred_flip_cal": 0.03371592539454806,
+   "pred_flip_S": 0.03970541146333654
+  },
+  {
+   "tau": 0.05,
+   "gamma": 0.375,
+   "kappa": 0.0,
+   "s": 0.01778279410038923,
+   "nonzero": 145,
+   "code": 431.5920504404859,
+   "pred_train": 0.1910422670509126,
+   "train_risk": 0.19180275376240793,
+   "heldout_risk": 0.195,
+   "kl_true": 0.7702788756054906,
+   "B": 0.2719135029841391,
+   "D": {
+    "500": {
+     "disagreement": 0.046,
+     "D": 0.07598164948177695
+    },
+    "1000": {
+     "disagreement": 0.042,
+     "D": 0.061515155218521626
+    },
+    "2000": {
+     "disagreement": 0.0465,
+     "D": 0.0604146466401671
+    }
+   },
+   "B_plus_D": 0.3323281496243062,
+   "heldout_loss_vs_deployed": -0.0015000000000000013,
+   "pred_flip_cal": 0.04447632711621234,
+   "pred_flip_S": 0.04174671789945565
+  }
+ ]
+}
