@@ -1382,4 +1382,715 @@ The argument `trust_remote_code` is to be used with Auto classes. It has no effe
 [2026-12-16 18:45:19] INFO modeling.py:987: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
 Applying v transforms:   0%|          | 0/224 [00:00<?, ?it/s]Applying v transforms: 100%|██████████| 224/224 [00:00<00:00, 4579.89it/s]
 Applying u transforms:   0%|          | 0/224 [00:00<?, ?it/s]Applying u transforms: 100%|██████████| 224/224 [00:00<00:00, 4828.35it/s]
-Calibrating:   0%|          | 0/250 [00:00<?, ?it/s]Calibrating:   0%|          | 1/250 [00:00<00:54,  4.60it/s]Calibrating:   1%|          | 2/250 [00:00<00:51,  4.78it/s]Calibrating:   1%|          | 3/250 [00:00<00:51,  4.83it/s]Calibrating:   2%|▏         | 4/250 [00:00<00:50,  4.87it/s]Calibrating:   2%|▏         | 5/250 [00:01<00:49,  4.91it/s]Calibrating:   2%|▏         | 6/250 [00:01<00:49,  4.92it/s]Calibrating:   3%|▎         | 7/250 [00:01<00:49,  4.91it/s]Calibrating:   3%|▎         | 8/250 [00:01<00:49,  4.90it/s]Calibrating:   4%|▎         | 9/250 [00:01<00:49,  4.90it/s]Calibrating:   4%|▍         | 10/250 [00:02<00:48,  4.90it/s]Calibrating:   4%|▍         | 11/250 [00:02<00:48,  4.94it/s]Calibrating:   5%|▍         | 12/250 [00:02<00:47,  4.96it/s]Calibrating:   5%|▌         | 13/250 [00:02<00:47,  4.97it/s]Calibrating:   6%|▌         | 14/250 [00:02<00:47,  4.95it/s]Calibrating:   6%|▌         | 15/250 [00:03<00:47,  4.96it/s]Calibrating:   6%|▋         | 16/250 [00:03<00:46,  4.98it/s]Calibrating:   7%|▋         | 17/250 [00:03<00:46,  4.99it/s]Calibrating:   7%|▋         | 18/250 [00:03<00:46,  4.99it/s]Calibrating:   8%|▊         | 19/250 [00:03<00:46,  4.99it/s]Calibrating:   8%|▊         | 20/250 [00:04<00:46,  4.99it/s]Calibrating:   8%|▊         | 21/250 [00:04<00:45,  5.01it/s]Calibrating:   9%|▉         | 22/250 [00:04<00:45,  5.04it/s]Calibrating:   9%|▉         | 23/250 [00:04<00:45,  5.04it/s]Calibrating:  10%|▉         | 24/250 [00:04<00:44,  5.02it/s]Calibrating:  10%|█         | 25/250 [00:05<00:44,  5.01it/s]Calibrating:  10%|█         | 26/250 [00:05<00:44,  5.01it/s]Calibrating:  11%|█         | 27/250 [00:05<00:44,  5.02it/s]Calibrating:  11%|█         | 28/250 [00:05<00:44,  5.01it/s]Calibrating:  12%|█▏        | 29/250 [00:05<00:44,  4.98it/s]Calibrating:  12%|█▏        | 30/250 [00:06<00:44,  4.95it/s]Calibrating:  12%|█▏        | 31/250 [00:06<00:44,  4.94it/s]Calibrating:  13%|█▎        | 32/250 [00:06<00:43,  4.97it/s]Calibrating:  13%|█▎        | 33/250 [00:06<00:43,  4.99it/s]Calibrating:  14%|█▎        | 34/250 [00:06<00:43,  4.99it/s]Calibrating:  14%|█▍        | 35/250 [00:07<00:43,  5.00it/s]Calibrating:  14%|█▍        | 36/250 [00:07<00:42,  5.00it/s]Calibrating:  15%|█▍        | 37/250 [00:07<00:42,  5.01it/s]Calibrating:  15%|█▌        | 38/250 [00:07<00:42,  5.00it/s]Calibrating:  16%|█▌        | 39/250 [00:07<00:42,  5.00it/s]Calibrating:  16%|█▌        | 40/250 [00:08<00:42,  5.00it/s]Calibrating:  16%|█▋        | 41/250 [00:08<00:41,  5.00it/s]Calibrating:  17%|█▋        | 42/250 [00:08<00:41,  5.02it/s]Calibrating:  17%|█▋        | 43/250 [00:08<00:41,  5.02it/s]Calibrating:  18%|█▊        | 44/250 [00:08<00:40,  5.03it/s]Calibrating:  18%|█▊        | 45/250 [00:09<00:40,  5.02it/s]Calibrating:  18%|█▊        | 46/250 [00:09<00:40,  5.02it/s]Calibrating:  19%|█▉        | 47/250 [00:09<00:40,  4.99it/s]Calibrating:  19%|█▉        | 48/250 [00:09<00:40,  4.98it/s]Calibrating:  20%|█▉        | 49/250 [00:09<00:40,  5.00it/s]Calibrating:  20%|██        | 50/250 [00:10<00:39,  5.02it/s]Calibrating:  20%|██        | 51/250 [00:10<00:39,  5.00it/s]Calibrating:  21%|██        | 52/250 [00:10<00:39,  4.99it/s]Calibrating:  21%|██        | 53/250 [00:10<00:39,  4.98it/s]Calibrating:  22%|██▏       | 54/250 [00:10<00:39,  4.99it/s]Calibrating:  22%|██▏       | 55/250 [00:11<00:39,  4.97it/s]Calibrating:  22%|██▏       | 56/250 [00:11<00:38,  4.98it/s]Calibrating:  23%|██▎       | 57/250 [00:11<00:38,  4.99it/s]Calibrating:  23%|██▎       | 58/250 [00:11<00:38,  4.95it/s]Calibrating:  24%|██▎       | 59/250 [00:11<00:39,  4.89it/s]Calibrating:  24%|██▍       | 60/250 [00:12<00:39,  4.85it/s]Calibrating:  24%|██▍       | 61/250 [00:12<00:39,  4.82it/s]Calibrating:  25%|██▍       | 62/250 [00:12<00:39,  4.81it/s]Calibrating:  25%|██▌       | 63/250 [00:12<00:38,  4.81it/s]Calibrating:  26%|██▌       | 64/250 [00:12<00:38,  4.80it/s]Calibrating:  26%|██▌       | 65/250 [00:13<00:38,  4.78it/s]Calibrating:  26%|██▋       | 66/250 [00:13<00:38,  4.77it/s]Calibrating:  27%|██▋       | 67/250 [00:13<00:38,  4.78it/s]Calibrating:  27%|██▋       | 68/250 [00:13<00:38,  4.76it/s]Calibrating:  28%|██▊       | 69/250 [00:13<00:38,  4.74it/s]Calibrating:  28%|██▊       | 70/250 [00:14<00:38,  4.74it/s]Calibrating:  28%|██▊       | 71/250 [00:14<00:37,  4.73it/s]Calibrating:  29%|██▉       | 72/250 [00:14<00:37,  4.77it/s]Calibrating:  29%|██▉       | 73/250 [00:14<00:36,  4.79it/s]Calibrating:  30%|██▉       | 74/250 [00:15<00:36,  4.83it/s]Calibrating:  30%|███       | 75/250 [00:15<00:36,  4.85it/s]Calibrating:  30%|███       | 76/250 [00:15<00:35,  4.88it/s]Calibrating:  31%|███       | 77/250 [00:15<00:35,  4.91it/s]Calibrating:  31%|███       | 78/250 [00:15<00:34,  4.94it/s]Calibrating:  32%|███▏      | 79/250 [00:16<00:34,  4.96it/s]Calibrating:  32%|███▏      | 80/250 [00:16<00:33,  5.00it/s]Calibrating:  32%|███▏      | 81/250 [00:16<00:33,  5.00it/s]Calibrating:  33%|███▎      | 82/250 [00:16<00:33,  4.99it/s]
+Calibrating:   0%|          | 0/250 [00:00<?, ?it/s]Calibrating:   0%|          | 1/250 [00:00<00:54,  4.60it/s]Calibrating:   1%|          | 2/250 [00:00<00:51,  4.78it/s]Calibrating:   1%|          | 3/250 [00:00<00:51,  4.83it/s]Calibrating:   2%|▏         | 4/250 [00:00<00:50,  4.87it/s]Calibrating:   2%|▏         | 5/250 [00:01<00:49,  4.91it/s]Calibrating:   2%|▏         | 6/250 [00:01<00:49,  4.92it/s]Calibrating:   3%|▎         | 7/250 [00:01<00:49,  4.91it/s]Calibrating:   3%|▎         | 8/250 [00:01<00:49,  4.90it/s]Calibrating:   4%|▎         | 9/250 [00:01<00:49,  4.90it/s]Calibrating:   4%|▍         | 10/250 [00:02<00:48,  4.90it/s]Calibrating:   4%|▍         | 11/250 [00:02<00:48,  4.94it/s]Calibrating:   5%|▍         | 12/250 [00:02<00:47,  4.96it/s]Calibrating:   5%|▌         | 13/250 [00:02<00:47,  4.97it/s]Calibrating:   6%|▌         | 14/250 [00:02<00:47,  4.95it/s]Calibrating:   6%|▌         | 15/250 [00:03<00:47,  4.96it/s]Calibrating:   6%|▋         | 16/250 [00:03<00:46,  4.98it/s]Calibrating:   7%|▋         | 17/250 [00:03<00:46,  4.99it/s]Calibrating:   7%|▋         | 18/250 [00:03<00:46,  4.99it/s]Calibrating:   8%|▊         | 19/250 [00:03<00:46,  4.99it/s]Calibrating:   8%|▊         | 20/250 [00:04<00:46,  4.99it/s]Calibrating:   8%|▊         | 21/250 [00:04<00:45,  5.01it/s]Calibrating:   9%|▉         | 22/250 [00:04<00:45,  5.04it/s]Calibrating:   9%|▉         | 23/250 [00:04<00:45,  5.04it/s]Calibrating:  10%|▉         | 24/250 [00:04<00:44,  5.02it/s]Calibrating:  10%|█         | 25/250 [00:05<00:44,  5.01it/s]Calibrating:  10%|█         | 26/250 [00:05<00:44,  5.01it/s]Calibrating:  11%|█         | 27/250 [00:05<00:44,  5.02it/s]Calibrating:  11%|█         | 28/250 [00:05<00:44,  5.01it/s]Calibrating:  12%|█▏        | 29/250 [00:05<00:44,  4.98it/s]Calibrating:  12%|█▏        | 30/250 [00:06<00:44,  4.95it/s]Calibrating:  12%|█▏        | 31/250 [00:06<00:44,  4.94it/s]Calibrating:  13%|█▎        | 32/250 [00:06<00:43,  4.97it/s]Calibrating:  13%|█▎        | 33/250 [00:06<00:43,  4.99it/s]Calibrating:  14%|█▎        | 34/250 [00:06<00:43,  4.99it/s]Calibrating:  14%|█▍        | 35/250 [00:07<00:43,  5.00it/s]Calibrating:  14%|█▍        | 36/250 [00:07<00:42,  5.00it/s]Calibrating:  15%|█▍        | 37/250 [00:07<00:42,  5.01it/s]Calibrating:  15%|█▌        | 38/250 [00:07<00:42,  5.00it/s]Calibrating:  16%|█▌        | 39/250 [00:07<00:42,  5.00it/s]Calibrating:  16%|█▌        | 40/250 [00:08<00:42,  5.00it/s]Calibrating:  16%|█▋        | 41/250 [00:08<00:41,  5.00it/s]Calibrating:  17%|█▋        | 42/250 [00:08<00:41,  5.02it/s]Calibrating:  17%|█▋        | 43/250 [00:08<00:41,  5.02it/s]Calibrating:  18%|█▊        | 44/250 [00:08<00:40,  5.03it/s]Calibrating:  18%|█▊        | 45/250 [00:09<00:40,  5.02it/s]Calibrating:  18%|█▊        | 46/250 [00:09<00:40,  5.02it/s]Calibrating:  19%|█▉        | 47/250 [00:09<00:40,  4.99it/s]Calibrating:  19%|█▉        | 48/250 [00:09<00:40,  4.98it/s]Calibrating:  20%|█▉        | 49/250 [00:09<00:40,  5.00it/s]Calibrating:  20%|██        | 50/250 [00:10<00:39,  5.02it/s]Calibrating:  20%|██        | 51/250 [00:10<00:39,  5.00it/s]Calibrating:  21%|██        | 52/250 [00:10<00:39,  4.99it/s]Calibrating:  21%|██        | 53/250 [00:10<00:39,  4.98it/s]Calibrating:  22%|██▏       | 54/250 [00:10<00:39,  4.99it/s]Calibrating:  22%|██▏       | 55/250 [00:11<00:39,  4.97it/s]Calibrating:  22%|██▏       | 56/250 [00:11<00:38,  4.98it/s]Calibrating:  23%|██▎       | 57/250 [00:11<00:38,  4.99it/s]Calibrating:  23%|██▎       | 58/250 [00:11<00:38,  4.95it/s]Calibrating:  24%|██▎       | 59/250 [00:11<00:39,  4.89it/s]Calibrating:  24%|██▍       | 60/250 [00:12<00:39,  4.85it/s]Calibrating:  24%|██▍       | 61/250 [00:12<00:39,  4.82it/s]Calibrating:  25%|██▍       | 62/250 [00:12<00:39,  4.81it/s]Calibrating:  25%|██▌       | 63/250 [00:12<00:38,  4.81it/s]Calibrating:  26%|██▌       | 64/250 [00:12<00:38,  4.80it/s]Calibrating:  26%|██▌       | 65/250 [00:13<00:38,  4.78it/s]Calibrating:  26%|██▋       | 66/250 [00:13<00:38,  4.77it/s]Calibrating:  27%|██▋       | 67/250 [00:13<00:38,  4.78it/s]Calibrating:  27%|██▋       | 68/250 [00:13<00:38,  4.76it/s]Calibrating:  28%|██▊       | 69/250 [00:13<00:38,  4.74it/s]Calibrating:  28%|██▊       | 70/250 [00:14<00:38,  4.74it/s]Calibrating:  28%|██▊       | 71/250 [00:14<00:37,  4.73it/s]Calibrating:  29%|██▉       | 72/250 [00:14<00:37,  4.77it/s]Calibrating:  29%|██▉       | 73/250 [00:14<00:36,  4.79it/s]Calibrating:  30%|██▉       | 74/250 [00:15<00:36,  4.83it/s]Calibrating:  30%|███       | 75/250 [00:15<00:36,  4.85it/s]Calibrating:  30%|███       | 76/250 [00:15<00:35,  4.88it/s]Calibrating:  31%|███       | 77/250 [00:15<00:35,  4.91it/s]Calibrating:  31%|███       | 78/250 [00:15<00:34,  4.94it/s]Calibrating:  32%|███▏      | 79/250 [00:16<00:34,  4.96it/s]Calibrating:  32%|███▏      | 80/250 [00:16<00:33,  5.00it/s]Calibrating:  32%|███▏      | 81/250 [00:16<00:33,  5.00it/s]Calibrating:  33%|███▎      | 82/250 [00:16<00:33,  4.99it/s]Calibrating:  33%|███▎      | 83/250 [00:16<00:33,  4.92it/s]Calibrating:  34%|███▎      | 84/250 [00:17<00:34,  4.85it/s]Calibrating:  34%|███▍      | 85/250 [00:17<00:34,  4.81it/s]Calibrating:  34%|███▍      | 86/250 [00:17<00:34,  4.79it/s]Calibrating:  35%|███▍      | 87/250 [00:17<00:34,  4.79it/s]Calibrating:  35%|███▌      | 88/250 [00:17<00:33,  4.78it/s]Calibrating:  36%|███▌      | 89/250 [00:18<00:33,  4.76it/s]Calibrating:  36%|███▌      | 90/250 [00:18<00:33,  4.75it/s]Calibrating:  36%|███▋      | 91/250 [00:18<00:33,  4.75it/s]Calibrating:  37%|███▋      | 92/250 [00:18<00:33,  4.72it/s]Calibrating:  37%|███▋      | 93/250 [00:18<00:33,  4.71it/s]Calibrating:  38%|███▊      | 94/250 [00:19<00:33,  4.69it/s]Calibrating:  38%|███▊      | 95/250 [00:19<00:33,  4.66it/s]Calibrating:  38%|███▊      | 96/250 [00:19<00:33,  4.64it/s]Calibrating:  39%|███▉      | 97/250 [00:19<00:33,  4.61it/s]Calibrating:  39%|███▉      | 98/250 [00:20<00:33,  4.58it/s]Calibrating:  40%|███▉      | 99/250 [00:20<00:32,  4.58it/s]Calibrating:  40%|████      | 100/250 [00:20<00:32,  4.58it/s]Calibrating:  40%|████      | 101/250 [00:20<00:32,  4.57it/s]Calibrating:  41%|████      | 102/250 [00:20<00:32,  4.57it/s]Calibrating:  41%|████      | 103/250 [00:21<00:32,  4.56it/s]Calibrating:  42%|████▏     | 104/250 [00:21<00:31,  4.57it/s]Calibrating:  42%|████▏     | 105/250 [00:21<00:31,  4.54it/s]Calibrating:  42%|████▏     | 106/250 [00:21<00:31,  4.54it/s]Calibrating:  43%|████▎     | 107/250 [00:22<00:31,  4.55it/s]Calibrating:  43%|████▎     | 108/250 [00:22<00:31,  4.55it/s]Calibrating:  44%|████▎     | 109/250 [00:22<00:30,  4.56it/s]Calibrating:  44%|████▍     | 110/250 [00:22<00:30,  4.56it/s]Calibrating:  44%|████▍     | 111/250 [00:22<00:30,  4.55it/s]Calibrating:  45%|████▍     | 112/250 [00:23<00:30,  4.53it/s]Calibrating:  45%|████▌     | 113/250 [00:23<00:30,  4.53it/s]Calibrating:  46%|████▌     | 114/250 [00:23<00:30,  4.51it/s]Calibrating:  46%|████▌     | 115/250 [00:23<00:29,  4.51it/s]Calibrating:  46%|████▋     | 116/250 [00:24<00:29,  4.50it/s]Calibrating:  47%|████▋     | 117/250 [00:24<00:29,  4.50it/s]Calibrating:  47%|████▋     | 118/250 [00:24<00:29,  4.50it/s]Calibrating:  48%|████▊     | 119/250 [00:24<00:29,  4.50it/s]Calibrating:  48%|████▊     | 120/250 [00:24<00:28,  4.51it/s]Calibrating:  48%|████▊     | 121/250 [00:25<00:28,  4.51it/s]Calibrating:  49%|████▉     | 122/250 [00:25<00:28,  4.51it/s]Calibrating:  49%|████▉     | 123/250 [00:25<00:28,  4.50it/s]Calibrating:  50%|████▉     | 124/250 [00:25<00:28,  4.49it/s]Calibrating:  50%|█████     | 125/250 [00:26<00:27,  4.50it/s]Calibrating:  50%|█████     | 126/250 [00:26<00:27,  4.50it/s]Calibrating:  51%|█████     | 127/250 [00:26<00:27,  4.50it/s]Calibrating:  51%|█████     | 128/250 [00:26<00:27,  4.50it/s]Calibrating:  52%|█████▏    | 129/250 [00:26<00:26,  4.49it/s]Calibrating:  52%|█████▏    | 130/250 [00:27<00:26,  4.49it/s]Calibrating:  52%|█████▏    | 131/250 [00:27<00:26,  4.50it/s]Calibrating:  53%|█████▎    | 132/250 [00:27<00:26,  4.49it/s]Calibrating:  53%|█████▎    | 133/250 [00:27<00:26,  4.48it/s]Calibrating:  54%|█████▎    | 134/250 [00:28<00:25,  4.49it/s]Calibrating:  54%|█████▍    | 135/250 [00:28<00:25,  4.49it/s]Calibrating:  54%|█████▍    | 136/250 [00:28<00:25,  4.48it/s]Calibrating:  55%|█████▍    | 137/250 [00:28<00:25,  4.47it/s]Calibrating:  55%|█████▌    | 138/250 [00:28<00:25,  4.47it/s]Calibrating:  56%|█████▌    | 139/250 [00:29<00:24,  4.48it/s]Calibrating:  56%|█████▌    | 140/250 [00:29<00:24,  4.47it/s]Calibrating:  56%|█████▋    | 141/250 [00:29<00:24,  4.46it/s]Calibrating:  57%|█████▋    | 142/250 [00:29<00:24,  4.48it/s]Calibrating:  57%|█████▋    | 143/250 [00:30<00:23,  4.49it/s]Calibrating:  58%|█████▊    | 144/250 [00:30<00:23,  4.49it/s]Calibrating:  58%|█████▊    | 145/250 [00:30<00:23,  4.48it/s]Calibrating:  58%|█████▊    | 146/250 [00:30<00:23,  4.48it/s]Calibrating:  59%|█████▉    | 147/250 [00:30<00:23,  4.47it/s]Calibrating:  59%|█████▉    | 148/250 [00:31<00:22,  4.48it/s]Calibrating:  60%|█████▉    | 149/250 [00:31<00:22,  4.48it/s]Calibrating:  60%|██████    | 150/250 [00:31<00:22,  4.48it/s]Calibrating:  60%|██████    | 151/250 [00:31<00:22,  4.49it/s]Calibrating:  61%|██████    | 152/250 [00:32<00:21,  4.51it/s]Calibrating:  61%|██████    | 153/250 [00:32<00:21,  4.50it/s]Calibrating:  62%|██████▏   | 154/250 [00:32<00:21,  4.51it/s]Calibrating:  62%|██████▏   | 155/250 [00:32<00:21,  4.52it/s]Calibrating:  62%|██████▏   | 156/250 [00:32<00:20,  4.52it/s]Calibrating:  63%|██████▎   | 157/250 [00:33<00:20,  4.51it/s]Calibrating:  63%|██████▎   | 158/250 [00:33<00:20,  4.52it/s]Calibrating:  64%|██████▎   | 159/250 [00:33<00:20,  4.51it/s]Calibrating:  64%|██████▍   | 160/250 [00:33<00:19,  4.51it/s]Calibrating:  64%|██████▍   | 161/250 [00:34<00:19,  4.51it/s]Calibrating:  65%|██████▍   | 162/250 [00:34<00:19,  4.50it/s]Calibrating:  65%|██████▌   | 163/250 [00:34<00:19,  4.49it/s]Calibrating:  66%|██████▌   | 164/250 [00:34<00:19,  4.48it/s]Calibrating:  66%|██████▌   | 165/250 [00:34<00:18,  4.48it/s]Calibrating:  66%|██████▋   | 166/250 [00:35<00:18,  4.49it/s]Calibrating:  67%|██████▋   | 167/250 [00:35<00:18,  4.48it/s]Calibrating:  67%|██████▋   | 168/250 [00:35<00:18,  4.49it/s]Calibrating:  68%|██████▊   | 169/250 [00:35<00:18,  4.50it/s]Calibrating:  68%|██████▊   | 170/250 [00:36<00:17,  4.50it/s]Calibrating:  68%|██████▊   | 171/250 [00:36<00:17,  4.51it/s]Calibrating:  69%|██████▉   | 172/250 [00:36<00:17,  4.50it/s]Calibrating:  69%|██████▉   | 173/250 [00:36<00:17,  4.51it/s]Calibrating:  70%|██████▉   | 174/250 [00:36<00:16,  4.52it/s]Calibrating:  70%|███████   | 175/250 [00:37<00:16,  4.51it/s]Calibrating:  70%|███████   | 176/250 [00:37<00:16,  4.51it/s]Calibrating:  71%|███████   | 177/250 [00:37<00:16,  4.52it/s]Calibrating:  71%|███████   | 178/250 [00:37<00:15,  4.51it/s]Calibrating:  72%|███████▏  | 179/250 [00:38<00:15,  4.52it/s]Calibrating:  72%|███████▏  | 180/250 [00:38<00:15,  4.52it/s]Calibrating:  72%|███████▏  | 181/250 [00:38<00:15,  4.52it/s]Calibrating:  73%|███████▎  | 182/250 [00:38<00:15,  4.52it/s]Calibrating:  73%|███████▎  | 183/250 [00:38<00:14,  4.52it/s]Calibrating:  74%|███████▎  | 184/250 [00:39<00:14,  4.51it/s]Calibrating:  74%|███████▍  | 185/250 [00:39<00:14,  4.50it/s]Calibrating:  74%|███████▍  | 186/250 [00:39<00:14,  4.51it/s]Calibrating:  75%|███████▍  | 187/250 [00:39<00:14,  4.49it/s]Calibrating:  75%|███████▌  | 188/250 [00:40<00:13,  4.48it/s]Calibrating:  76%|███████▌  | 189/250 [00:40<00:13,  4.48it/s]Calibrating:  76%|███████▌  | 190/250 [00:40<00:13,  4.47it/s]Calibrating:  76%|███████▋  | 191/250 [00:40<00:13,  4.47it/s]Calibrating:  77%|███████▋  | 192/250 [00:40<00:12,  4.48it/s]Calibrating:  77%|███████▋  | 193/250 [00:41<00:12,  4.47it/s]Calibrating:  78%|███████▊  | 194/250 [00:41<00:12,  4.47it/s]Calibrating:  78%|███████▊  | 195/250 [00:41<00:12,  4.48it/s]Calibrating:  78%|███████▊  | 196/250 [00:41<00:12,  4.48it/s]Calibrating:  79%|███████▉  | 197/250 [00:42<00:11,  4.50it/s]Calibrating:  79%|███████▉  | 198/250 [00:42<00:11,  4.50it/s]Calibrating:  80%|███████▉  | 199/250 [00:42<00:11,  4.50it/s]Calibrating:  80%|████████  | 200/250 [00:42<00:11,  4.50it/s]Calibrating:  80%|████████  | 201/250 [00:42<00:10,  4.50it/s]Calibrating:  81%|████████  | 202/250 [00:43<00:10,  4.50it/s]Calibrating:  81%|████████  | 203/250 [00:43<00:10,  4.49it/s]Calibrating:  82%|████████▏ | 204/250 [00:43<00:10,  4.49it/s]Calibrating:  82%|████████▏ | 205/250 [00:43<00:10,  4.48it/s]Calibrating:  82%|████████▏ | 206/250 [00:44<00:09,  4.48it/s]Calibrating:  83%|████████▎ | 207/250 [00:44<00:09,  4.48it/s]Calibrating:  83%|████████▎ | 208/250 [00:44<00:09,  4.47it/s]Calibrating:  84%|████████▎ | 209/250 [00:44<00:09,  4.46it/s]Calibrating:  84%|████████▍ | 210/250 [00:44<00:08,  4.47it/s]Calibrating:  84%|████████▍ | 211/250 [00:45<00:08,  4.46it/s]Calibrating:  85%|████████▍ | 212/250 [00:45<00:08,  4.46it/s]Calibrating:  85%|████████▌ | 213/250 [00:45<00:08,  4.47it/s]Calibrating:  86%|████████▌ | 214/250 [00:45<00:08,  4.46it/s]Calibrating:  86%|████████▌ | 215/250 [00:46<00:07,  4.47it/s]Calibrating:  86%|████████▋ | 216/250 [00:46<00:07,  4.47it/s]Calibrating:  87%|████████▋ | 217/250 [00:46<00:07,  4.46it/s]Calibrating:  87%|████████▋ | 218/250 [00:46<00:07,  4.47it/s]Calibrating:  88%|████████▊ | 219/250 [00:46<00:06,  4.47it/s]Calibrating:  88%|████████▊ | 220/250 [00:47<00:06,  4.46it/s]Calibrating:  88%|████████▊ | 221/250 [00:47<00:06,  4.46it/s]Calibrating:  89%|████████▉ | 222/250 [00:47<00:06,  4.49it/s]Calibrating:  89%|████████▉ | 223/250 [00:47<00:06,  4.48it/s]Calibrating:  90%|████████▉ | 224/250 [00:48<00:05,  4.47it/s]Calibrating:  90%|█████████ | 225/250 [00:48<00:05,  4.48it/s]Calibrating:  90%|█████████ | 226/250 [00:48<00:05,  4.48it/s]Calibrating:  91%|█████████ | 227/250 [00:48<00:05,  4.48it/s]Calibrating:  91%|█████████ | 228/250 [00:48<00:04,  4.46it/s]Calibrating:  92%|█████████▏| 229/250 [00:49<00:04,  4.47it/s]Calibrating:  92%|█████████▏| 230/250 [00:49<00:04,  4.46it/s]Calibrating:  92%|█████████▏| 231/250 [00:49<00:04,  4.45it/s]Calibrating:  93%|█████████▎| 232/250 [00:49<00:04,  4.46it/s]Calibrating:  93%|█████████▎| 233/250 [00:50<00:03,  4.46it/s]Calibrating:  94%|█████████▎| 234/250 [00:50<00:03,  4.46it/s]Calibrating:  94%|█████████▍| 235/250 [00:50<00:03,  4.44it/s]Calibrating:  94%|█████████▍| 236/250 [00:50<00:03,  4.43it/s]Calibrating:  95%|█████████▍| 237/250 [00:50<00:02,  4.43it/s]Calibrating:  95%|█████████▌| 238/250 [00:51<00:02,  4.44it/s]Calibrating:  96%|█████████▌| 239/250 [00:51<00:02,  4.45it/s]Calibrating:  96%|█████████▌| 240/250 [00:51<00:02,  4.46it/s]Calibrating:  96%|█████████▋| 241/250 [00:51<00:02,  4.47it/s]Calibrating:  97%|█████████▋| 242/250 [00:52<00:01,  4.46it/s]Calibrating:  97%|█████████▋| 243/250 [00:52<00:01,  4.47it/s]Calibrating:  98%|█████████▊| 244/250 [00:52<00:01,  4.47it/s]Calibrating:  98%|█████████▊| 245/250 [00:52<00:01,  4.48it/s]Calibrating:  98%|█████████▊| 246/250 [00:52<00:00,  4.49it/s]Calibrating:  99%|█████████▉| 247/250 [00:53<00:00,  4.48it/s]Calibrating:  99%|█████████▉| 248/250 [00:53<00:00,  4.49it/s]Calibrating: 100%|█████████▉| 249/250 [00:53<00:00,  4.49it/s]Calibrating: 100%|██████████| 250/250 [00:53<00:00,  4.49it/s]Calibrating: 100%|██████████| 250/250 [00:53<00:00,  4.64it/s]
+2026-12-16T18:46:16.452191+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.462223+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.462373+0000 | compress | METRIC - error 117.98
+2026-12-16T18:46:16.462705+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.462881+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.463151+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.472759+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.472893+0000 | compress | METRIC - error 21.18
+2026-12-16T18:46:16.473062+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.473190+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.473455+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.482838+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.482976+0000 | compress | METRIC - error 0.02
+2026-12-16T18:46:16.483146+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.483269+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.483535+0000 | compress_modules | INFO - Quantizing model.layers.0.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.492950+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.493081+0000 | compress | METRIC - error 0.01
+2026-12-16T18:46:16.493258+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.493383+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.493649+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.502996+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.503129+0000 | compress | METRIC - error 4.07
+2026-12-16T18:46:16.503296+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.503419+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.503682+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.512936+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.513070+0000 | compress | METRIC - error 0.55
+2026-12-16T18:46:16.513239+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.513361+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.513620+0000 | compress_modules | INFO - Quantizing model.layers.0.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.515798+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.522851+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.522981+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.523148+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.523272+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.523535+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.525607+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.532564+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.532692+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.532861+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.532988+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.533247+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.535380+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.542229+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.542352+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.542518+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.542639+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.542924+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.544968+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.551723+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.551850+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.552018+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.552140+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.552399+0000 | compress_modules | INFO - Quantizing model.layers.1.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.554438+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.561435+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.561563+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.561732+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.561848+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.562106+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.564171+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.571165+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.571295+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.571453+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.571572+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.571837+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.573897+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.580888+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.581016+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.581178+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.581299+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.581550+0000 | compress_modules | INFO - Quantizing model.layers.1.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.583588+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.590409+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.590532+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.590702+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.590850+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.591118+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.593153+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.599942+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.600066+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.600228+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.600345+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.600601+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.602598+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.609409+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.609535+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.609696+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.609815+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.610069+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.612108+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.618937+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.619062+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.619227+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.619343+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.619603+0000 | compress_modules | INFO - Quantizing model.layers.2.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.621640+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.628495+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.628618+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.628783+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.628903+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.629155+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.631192+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.637916+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.638043+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.638199+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.638319+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.638574+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.640570+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.647500+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.647621+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.647784+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.647910+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.648165+0000 | compress_modules | INFO - Quantizing model.layers.2.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.650133+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.657005+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.657130+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.657299+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.657420+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.657678+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.659695+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.666358+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.666481+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.666645+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.666788+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.667049+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.669090+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.675792+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.675915+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.676077+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.676195+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.676451+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.678460+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.685160+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.685286+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.685441+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.685559+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.685809+0000 | compress_modules | INFO - Quantizing model.layers.3.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.687830+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.694451+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.694571+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.694762+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.694886+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.695141+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.697074+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.703715+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.703838+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.703991+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.704111+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.704364+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.706290+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.712652+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.712773+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.712928+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.713046+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.713301+0000 | compress_modules | INFO - Quantizing model.layers.3.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.715293+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.721904+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.722022+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.722180+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.722298+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.722552+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.724490+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.731016+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.731143+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.731303+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.731422+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.731666+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.733578+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.739916+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.740036+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.740196+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.740311+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.740555+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.742502+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.748949+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.749072+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.749228+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.749345+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.749597+0000 | compress_modules | INFO - Quantizing model.layers.4.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.751591+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.757969+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.758093+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.758250+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.758369+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.758624+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.760576+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.767061+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.767181+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.767341+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.767457+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.767704+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.769660+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.776302+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.776420+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.776576+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.776693+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.776943+0000 | compress_modules | INFO - Quantizing model.layers.4.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.778934+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.785467+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.785589+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.785745+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.785863+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.786114+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.788097+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.794609+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.794750+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.794923+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.795042+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.795294+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.797236+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.803688+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.803809+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.803966+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.804083+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.804336+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.806289+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.812761+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.812882+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.813034+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.813152+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.813403+0000 | compress_modules | INFO - Quantizing model.layers.5.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.815367+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.821667+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.821788+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.821943+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.822060+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.822303+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.824241+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.830686+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.830829+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.830979+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.831097+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.831349+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.833248+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.839626+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.839745+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.839904+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.840022+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.840267+0000 | compress_modules | INFO - Quantizing model.layers.5.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.842183+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.848723+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.848841+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.848998+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.849113+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.849362+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.851337+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.857735+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.857857+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.858012+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.858132+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.858386+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.860321+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.866898+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.867019+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.867172+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.867290+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.867536+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.869472+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.875924+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.876047+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.876206+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.876322+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.876565+0000 | compress_modules | INFO - Quantizing model.layers.6.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.878485+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.884950+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.885070+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.885227+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.885347+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.885594+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.887505+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.893961+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.894082+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.894243+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.894360+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.894600+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.896531+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.902870+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.902988+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.903140+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.903258+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.903506+0000 | compress_modules | INFO - Quantizing model.layers.6.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.905466+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.911782+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.911904+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.912061+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.912179+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.912420+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.914358+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.920890+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.921010+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.921167+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.921285+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.921534+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.923485+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.929959+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.930081+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.930224+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.930344+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.930590+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.932505+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.938929+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.939055+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.939210+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.939327+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.939572+0000 | compress_modules | INFO - Quantizing model.layers.7.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.941462+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.947935+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.948058+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.948216+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.948334+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.948578+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.950495+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.956927+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.957047+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.957198+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.957312+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.957558+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.959485+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.965865+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.965986+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.966147+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.966263+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.966516+0000 | compress_modules | INFO - Quantizing model.layers.7.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.968446+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.974905+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.975026+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.975178+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.975296+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.975545+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.977463+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.983838+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.983963+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.984122+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.984241+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.984483+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.986414+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:16.992819+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:16.992945+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:16.993113+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:16.993226+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:16.993473+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:16.995451+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.001870+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.001989+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.002145+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.002258+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.002510+0000 | compress_modules | INFO - Quantizing model.layers.8.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.004472+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.010948+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.011067+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.011222+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.011338+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.011592+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.013476+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.019741+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.019860+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.020019+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.020136+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.020379+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.022262+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.028800+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.028920+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.029072+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.029189+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.029434+0000 | compress_modules | INFO - Quantizing model.layers.8.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.031367+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.037638+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.037759+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.037909+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.038022+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.038263+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.040212+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.046694+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.046836+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.046993+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.047108+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.047357+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.049267+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.055693+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.055817+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.055977+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.056091+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.056337+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.058220+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.064643+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.064764+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.064918+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.065033+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.065276+0000 | compress_modules | INFO - Quantizing model.layers.9.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.067234+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.073605+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.073722+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.073875+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.073994+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.074236+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.076170+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.082506+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.082627+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.082800+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.082924+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.083172+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.085083+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.091572+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.091695+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.091856+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.091971+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.092214+0000 | compress_modules | INFO - Quantizing model.layers.9.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.094122+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.100617+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.100737+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.100885+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.100998+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.101244+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.103163+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.109487+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.109606+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.109763+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.109881+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.110126+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.112041+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.118301+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.118423+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.118583+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.118702+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.118978+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.120862+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.127242+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.127359+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.127505+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.127620+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.127858+0000 | compress_modules | INFO - Quantizing model.layers.10.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.129756+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.136271+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.136392+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.136547+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.136664+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.136912+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.138828+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.145048+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.145172+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.145338+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.145454+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.145698+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.147642+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.153924+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.154046+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.154198+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.154312+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.154556+0000 | compress_modules | INFO - Quantizing model.layers.10.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.156470+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.162863+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.162981+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.163136+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.163250+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.163496+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.165404+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.171826+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.171951+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.172097+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.172215+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.172460+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.174363+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.180725+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.180850+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.181001+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.181113+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.181355+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.183313+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.189486+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.189607+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.189767+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.189885+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.190130+0000 | compress_modules | INFO - Quantizing model.layers.11.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.192039+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.198302+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.198424+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.198584+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.198698+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.198975+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.200910+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.207226+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.207347+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.207504+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.207618+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.207861+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.209733+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.216071+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.216191+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.216346+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.216459+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.216716+0000 | compress_modules | INFO - Quantizing model.layers.11.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.218643+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.224907+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.225028+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.225180+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.225296+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.225541+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.227504+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.233795+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.233917+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.234077+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.234193+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.234434+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.236355+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.242585+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.242705+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.242890+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.243006+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.243246+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.245134+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.251325+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.251446+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.251599+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.251715+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.251954+0000 | compress_modules | INFO - Quantizing model.layers.12.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.253862+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.260232+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.260350+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.260501+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.260616+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.260858+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.262769+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.269166+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.269290+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.269442+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.269558+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.269802+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.271797+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.278177+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.278296+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.278458+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.278574+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.278860+0000 | compress_modules | INFO - Quantizing model.layers.12.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.280737+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.287025+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.287142+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.287283+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.287394+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.287637+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.289534+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.295993+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.296111+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.296274+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.296387+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.296636+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.298525+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.304959+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.305075+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.305229+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.305345+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.305591+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.307493+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.313752+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.313871+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.314020+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.314131+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.314369+0000 | compress_modules | INFO - Quantizing model.layers.13.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.316261+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.322519+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.322639+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.322820+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.322941+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.323179+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.325032+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.331253+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.331372+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.331524+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.331645+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.331892+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.333761+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.340032+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.340147+0000 | compress | METRIC - error 0.01
+2026-12-16T18:46:17.340301+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.340415+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.340651+0000 | compress_modules | INFO - Quantizing model.layers.13.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.342548+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.348715+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.348837+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.348999+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.349118+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.349367+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.351305+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.357666+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.357787+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.357939+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.358057+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.358302+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.360210+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.366464+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.366590+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.366764+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.366884+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.367126+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.369041+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.375448+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.375572+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.375730+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.375848+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.376089+0000 | compress_modules | INFO - Quantizing model.layers.14.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.377918+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.384204+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.384322+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.384478+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.384595+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.384833+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.386700+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.392885+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.393006+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.393158+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.393272+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.393510+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.395430+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.401751+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.401874+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.402029+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.402147+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.402389+0000 | compress_modules | INFO - Quantizing model.layers.14.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.404296+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.410653+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.410793+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.410948+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.411061+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.411305+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.q_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.413188+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.419528+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.419650+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.419804+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.419920+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.420172+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.k_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.422090+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.428432+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.428552+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.428704+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.428822+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.429068+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.v_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.430990+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.437311+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.437431+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.437575+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.437691+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.437933+0000 | compress_modules | INFO - Quantizing model.layers.15.self_attn.o_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.439868+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.446265+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.446386+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.446541+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.446657+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.446931+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.gate_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.448822+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.455322+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.455442+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.455586+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.455698+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.455939+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.up_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.457837+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.464237+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.464356+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.464513+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.464625+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.464873+0000 | compress_modules | INFO - Quantizing model.layers.15.mlp.down_proj.default_lora_latent_mapping using 2000 samples
+2026-12-16T18:46:17.466799+0000 | quantize_weight | WARNING - Failed to invert hessian due to numerical instability. Consider increasing GPTQModifier.dampening_frac, increasing the number of calibration samples, or shuffling the calibration dataset. Falling back to round-to-nearest for this module.
+2026-12-16T18:46:17.473210+0000 | compress | METRIC - time 0.01s
+2026-12-16T18:46:17.473329+0000 | compress | METRIC - error 0.00
+2026-12-16T18:46:17.473479+0000 | compress | METRIC - GPU 0 | usage: 8.63% | total memory: 102 GB
+2026-12-16T18:46:17.473593+0000 | compress | METRIC - Compressed module size: 0.001155 MB
+2026-12-16T18:46:17.775717+0000 | finalize | INFO - Compression lifecycle finalized for 2 modifiers
+2026-12-16T18:46:17.991230+0000 | post_process | WARNING - Optimized model is not saved. To save, please provide`output_dir` as input arg.Ex. `oneshot(..., output_dir=...)`
+2026-12-16T18:46:18.028037+0000 | reset | INFO - Compression lifecycle reset
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-Guard-3-1B - will assume that the vocabulary was not modified.
+  warnings.warn(
+[quantise] 4-bit: 7,168 params -> 26,560 bits after Brotli
+2026-12-16T18:46:19.064154+0000 | reset | INFO - Compression lifecycle reset
+2026-12-16T18:46:22.180006+0000 | get_model_compressor | INFO - skip_sparsity_compression_stats set to True. Skipping sparsity compression statistic calculations. No sparsity compressor will be applied.
+Compressing model: 0it [00:00, ?it/s]Compressing model: 0it [00:00, ?it/s]
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/utils/inference.py:47: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  if isinstance(obj, torch.Tensor) and obj.is_cuda:
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(EngineCore_DP0 pid=50270)[0;0m /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:192: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(EngineCore_DP0 pid=50270)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(EngineCore_DP0 pid=50270)[0;0m   warnings.warn(
+[0;36m(EngineCore_DP0 pid=50270)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=50270)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.64it/s]
+[0;36m(EngineCore_DP0 pid=50270)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.64it/s]
+[0;36m(EngineCore_DP0 pid=50270)[0;0m 
+[0;36m(EngineCore_DP0 pid=50270)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:02, 21.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 23.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 24.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 26.31it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 26.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 26.14it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 26.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:01, 26.50it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 26.67it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 26.67it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 26.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 26.11it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 25.66it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 25.83it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 25.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:01<00:00, 26.58it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 26.38it/s]
+[0;36m(EngineCore_DP0 pid=50270)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 4/51 [00:00<00:01, 34.99it/s]Capturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:01, 35.82it/s]Capturing CUDA graphs (decode, FULL):  24%|██▎       | 12/51 [00:00<00:01, 36.56it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 16/51 [00:00<00:00, 37.02it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 36.57it/s]Capturing CUDA graphs (decode, FULL):  47%|████▋     | 24/51 [00:00<00:00, 36.64it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 36.78it/s]Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 32/51 [00:00<00:00, 37.10it/s]Capturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:00<00:00, 37.38it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:01<00:00, 37.55it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▋ | 44/51 [00:01<00:00, 37.63it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:01<00:00, 37.82it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 37.30it/s]
+Adding requests:   0%|          | 0/3925 [00:00<?, ?it/s]Adding requests:   2%|▏         | 84/3925 [00:00<00:04, 839.62it/s]Adding requests:   4%|▍         | 170/3925 [00:00<00:04, 848.89it/s]Adding requests:   7%|▋         | 258/3925 [00:00<00:04, 862.10it/s]Adding requests:   9%|▉         | 345/3925 [00:00<00:04, 859.55it/s]Adding requests:  11%|█         | 432/3925 [00:00<00:04, 858.80it/s]Adding requests:  13%|█▎        | 519/3925 [00:00<00:03, 859.99it/s]Adding requests:  15%|█▌        | 606/3925 [00:00<00:03, 858.66it/s]Adding requests:  18%|█▊        | 699/3925 [00:00<00:03, 879.49it/s]Adding requests:  20%|██        | 792/3925 [00:00<00:03, 894.97it/s]Adding requests:  23%|██▎       | 884/3925 [00:01<00:03, 902.29it/s]Adding requests:  25%|██▍       | 975/3925 [00:01<00:03, 894.23it/s]Adding requests:  27%|██▋       | 1069/3925 [00:01<00:03, 906.97it/s]Adding requests:  30%|██▉       | 1160/3925 [00:01<00:03, 904.29it/s]Adding requests:  32%|███▏      | 1253/3925 [00:01<00:02, 911.16it/s]Adding requests:  34%|███▍      | 1348/3925 [00:01<00:02, 920.78it/s]Adding requests:  37%|███▋      | 1445/3925 [00:01<00:02, 933.26it/s]Adding requests:  39%|███▉      | 1544/3925 [00:01<00:02, 948.11it/s]Adding requests:  42%|████▏     | 1639/3925 [00:01<00:02, 944.27it/s]Adding requests:  45%|████▍     | 1755/3925 [00:01<00:02, 1008.49it/s]Adding requests:  48%|████▊     | 1876/3925 [00:02<00:01, 1066.57it/s]Adding requests:  51%|█████     | 1997/3925 [00:02<00:01, 1107.35it/s]Adding requests:  54%|█████▎    | 2108/3925 [00:02<00:01, 1054.23it/s]Adding requests:  56%|█████▋    | 2214/3925 [00:02<00:01, 1020.41it/s]Adding requests:  59%|█████▉    | 2317/3925 [00:02<00:01, 1006.06it/s]Adding requests:  62%|██████▏   | 2418/3925 [00:02<00:01, 1007.02it/s]Adding requests:  64%|██████▍   | 2519/3925 [00:02<00:01, 1005.69it/s]Adding requests:  67%|██████▋   | 2627/3925 [00:02<00:01, 1025.84it/s]Adding requests:  70%|██████▉   | 2730/3925 [00:02<00:01, 1011.36it/s]Adding requests:  72%|███████▏  | 2832/3925 [00:02<00:01, 997.77it/s] Adding requests:  75%|███████▍  | 2932/3925 [00:03<00:01, 991.70it/s]Adding requests:  77%|███████▋  | 3032/3925 [00:03<00:00, 963.03it/s]Adding requests:  80%|███████▉  | 3129/3925 [00:03<00:00, 932.61it/s]Adding requests:  82%|████████▏ | 3226/3925 [00:03<00:00, 940.21it/s]Adding requests:  85%|████████▍ | 3321/3925 [00:03<00:00, 939.15it/s]Adding requests:  87%|████████▋ | 3416/3925 [00:03<00:00, 934.98it/s]Adding requests:  90%|████████▉ | 3515/3925 [00:03<00:00, 949.60it/s]Adding requests:  92%|█████████▏| 3611/3925 [00:03<00:00, 951.27it/s]Adding requests:  94%|█████████▍| 3707/3925 [00:03<00:00, 940.60it/s]Adding requests:  97%|█████████▋| 3802/3925 [00:04<00:00, 930.26it/s]Adding requests:  99%|█████████▉| 3896/3925 [00:04<00:00, 933.10it/s]Adding requests: 100%|██████████| 3925/3925 [00:04<00:00, 948.42it/s]
+Processed prompts:   0%|          | 0/3925 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:  76%|███████▋  | 2994/3925 [00:00<00:00, 29934.46it/s, est. speed input: 9888967.16 toks/s, output: 59870.49 toks/s]Processed prompts: 100%|██████████| 3925/3925 [00:00<00:00, 29934.46it/s, est. speed input: 10229483.63 toks/s, output: 60796.78 toks/s]Processed prompts: 100%|██████████| 3925/3925 [00:00<00:00, 30354.78it/s, est. speed input: 10229483.63 toks/s, output: 60796.78 toks/s]
+[rank0]:[W1216 18:47:05.075024539 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[4-bit] |h| = 26565 bits | train risk 0.1080 | test risk 0.1797 | Catoni bound (beta=0.05) 1.0000
+2026-12-16T18:47:31.481308+0000 | reset | INFO - Compression lifecycle reset
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/src/utils/inference.py:47: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  if isinstance(obj, torch.Tensor) and obj.is_cuda:
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(EngineCore_DP0 pid=142175)[0;0m /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:192: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(EngineCore_DP0 pid=142175)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(EngineCore_DP0 pid=142175)[0;0m   warnings.warn(
+[0;36m(EngineCore_DP0 pid=142175)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=142175)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.71it/s]
+[0;36m(EngineCore_DP0 pid=142175)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.71it/s]
+[0;36m(EngineCore_DP0 pid=142175)[0;0m 
+[0;36m(EngineCore_DP0 pid=142175)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▏         | 1/51 [00:00<00:06,  8.06it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:02, 17.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:02, 21.12it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|█▉        | 10/51 [00:00<00:01, 22.89it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 13/51 [00:00<00:01, 24.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|███▏      | 16/51 [00:00<00:01, 25.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:01, 24.85it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 22/51 [00:00<00:01, 25.24it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  49%|████▉     | 25/51 [00:01<00:01, 25.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:00, 25.23it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:01<00:00, 25.33it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:01<00:00, 24.85it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 37/51 [00:01<00:00, 24.73it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|███████▊  | 40/51 [00:01<00:00, 24.29it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:01<00:00, 24.62it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|█████████ | 46/51 [00:01<00:00, 24.69it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:02<00:00, 25.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 24.42it/s]
+[0;36m(EngineCore_DP0 pid=142175)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 4/51 [00:00<00:01, 32.48it/s]Capturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:01, 33.39it/s]Capturing CUDA graphs (decode, FULL):  24%|██▎       | 12/51 [00:00<00:01, 33.99it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 16/51 [00:00<00:01, 34.34it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 34.13it/s]Capturing CUDA graphs (decode, FULL):  47%|████▋     | 24/51 [00:00<00:00, 34.01it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 34.10it/s]Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 32/51 [00:00<00:00, 34.31it/s]Capturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:01<00:00, 34.56it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:01<00:00, 34.62it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▋ | 44/51 [00:01<00:00, 34.82it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:01<00:00, 35.46it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 34.76it/s]
+Adding requests:   0%|          | 0/3925 [00:00<?, ?it/s]Adding requests:   2%|▏         | 86/3925 [00:00<00:04, 853.72it/s]Adding requests:   4%|▍         | 173/3925 [00:00<00:04, 862.31it/s]Adding requests:   7%|▋         | 261/3925 [00:00<00:04, 867.55it/s]Adding requests:   9%|▉         | 348/3925 [00:00<00:04, 864.56it/s]Adding requests:  11%|█         | 435/3925 [00:00<00:04, 863.19it/s]Adding requests:  13%|█▎        | 523/3925 [00:00<00:03, 867.45it/s]Adding requests:  16%|█▌        | 610/3925 [00:00<00:03, 865.58it/s]Adding requests:  18%|█▊        | 703/3925 [00:00<00:03, 885.46it/s]Adding requests:  20%|██        | 796/3925 [00:00<00:03, 899.04it/s]Adding requests:  23%|██▎       | 890/3925 [00:01<00:03, 908.07it/s]Adding requests:  25%|██▍       | 981/3925 [00:01<00:03, 903.03it/s]Adding requests:  27%|██▋       | 1077/3925 [00:01<00:03, 918.46it/s]Adding requests:  30%|██▉       | 1169/3925 [00:01<00:03, 910.74it/s]Adding requests:  32%|███▏      | 1262/3925 [00:01<00:02, 916.27it/s]Adding requests:  35%|███▍      | 1355/3925 [00:01<00:02, 920.23it/s]Adding requests:  37%|███▋      | 1451/3925 [00:01<00:02, 930.59it/s]Adding requests:  39%|███▉      | 1549/3925 [00:01<00:02, 944.72it/s]Adding requests:  42%|████▏     | 1644/3925 [00:01<00:02, 937.03it/s]Adding requests:  45%|████▍     | 1760/3925 [00:01<00:02, 1003.23it/s]Adding requests:  48%|████▊     | 1880/3925 [00:02<00:01, 1060.31it/s]Adding requests:  51%|█████     | 2001/3925 [00:02<00:01, 1102.96it/s]Adding requests:  54%|█████▍    | 2112/3925 [00:02<00:01, 1049.18it/s]Adding requests:  57%|█████▋    | 2218/3925 [00:02<00:01, 1020.03it/s]Adding requests:  59%|█████▉    | 2321/3925 [00:02<00:01, 1007.37it/s]Adding requests:  62%|██████▏   | 2423/3925 [00:02<00:01, 1008.32it/s]Adding requests:  64%|██████▍   | 2525/3925 [00:02<00:01, 1011.21it/s]Adding requests:  67%|██████▋   | 2633/3925 [00:02<00:01, 1030.45it/s]Adding requests:  70%|██████▉   | 2737/3925 [00:02<00:01, 1015.57it/s]Adding requests:  72%|███████▏  | 2839/3925 [00:02<00:01, 999.04it/s] Adding requests:  75%|███████▍  | 2940/3925 [00:03<00:00, 994.39it/s]Adding requests:  77%|███████▋  | 3040/3925 [00:03<00:00, 958.34it/s]Adding requests:  80%|███████▉  | 3137/3925 [00:03<00:00, 921.54it/s]Adding requests:  82%|████████▏ | 3231/3925 [00:03<00:00, 924.19it/s]Adding requests:  85%|████████▍ | 3324/3925 [00:03<00:00, 925.63it/s]Adding requests:  87%|████████▋ | 3417/3925 [00:03<00:00, 923.87it/s]Adding requests:  90%|████████▉ | 3515/3925 [00:03<00:00, 937.55it/s]Adding requests:  92%|█████████▏| 3611/3925 [00:03<00:00, 940.18it/s]Adding requests:  94%|█████████▍| 3706/3925 [00:03<00:00, 934.12it/s]Adding requests:  97%|█████████▋| 3800/3925 [00:04<00:00, 922.12it/s]Adding requests:  99%|█████████▉| 3895/3925 [00:04<00:00, 930.24it/s]Adding requests: 100%|██████████| 3925/3925 [00:04<00:00, 947.56it/s]
+Processed prompts:   0%|          | 0/3925 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:  79%|███████▉  | 3104/3925 [00:00<00:00, 30940.08it/s, est. speed input: 10285724.09 toks/s, output: 61881.77 toks/s]Processed prompts: 100%|██████████| 3925/3925 [00:00<00:00, 30940.08it/s, est. speed input: 10605468.66 toks/s, output: 63031.79 toks/s]Processed prompts: 100%|██████████| 3925/3925 [00:00<00:00, 31468.60it/s, est. speed input: 10605468.66 toks/s, output: 63031.79 toks/s]
+[rank0]:[W1216 18:48:18.196575620 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[unquantised] train risk 0.1070 | test risk 0.1766
+Job finished at Wed Dec 16 18:48:21 UTC 2026

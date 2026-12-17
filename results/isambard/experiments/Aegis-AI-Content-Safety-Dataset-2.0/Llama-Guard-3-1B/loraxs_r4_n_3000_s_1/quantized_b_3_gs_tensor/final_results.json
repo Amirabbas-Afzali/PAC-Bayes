@@ -48,5 +48,9 @@
         }
     },
     "test_risk": 0.20363636363636364,
-    "n_test": 1925
+    "n_test": 1925,
+    "unquantised": {
+        "train_risk": 0.173,
+        "test_risk": 0.19844155844155845
+    }
 }
