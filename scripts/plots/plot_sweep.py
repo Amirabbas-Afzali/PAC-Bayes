@@ -19,7 +19,6 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 
 sys.path.insert(0, "src")
 from preference.occam import occam_bound  # noqa: E402
@@ -140,8 +139,7 @@ axes[0, 0].set_ylabel("Certified bound", color=INK)
 axes[1, 0].set_ylabel("Held-out error", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in METHODS]
 h += [Line2D([], [], color=INK2, lw=1.5, ls=(0, (6, 2, 1, 2)), label="Trained adapter (bottom)"),
-      Line2D([], [], color=INK, lw=1.5, ls=(0, (5, 3)), label="π_ref (bottom)"),
-      Patch(color=INK2, alpha=0.2, label="Range over 3 seeds")]
+      Line2D([], [], color=INK, lw=1.5, ls=(0, (5, 3)), label="π_ref (bottom)")]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.9))
