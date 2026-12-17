@@ -3,6 +3,7 @@
 
     python scripts/plots/plot_sweep_certified.py <model dir> <out.png>
 """
+import glob
 import json
 import sys
 
@@ -26,10 +27,15 @@ CERT = ("cert", "Behavioural code (τ = 0.05), with certified loss (2,000 unlabe
         (0, (5, 2)))
 JOINT = ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled prompts)", "#6b3410",
          (0, (5, 2)))
-ROWS = [[PLAIN, CERT], [PLAIN, JOINT]]  # top: same bound +- certified loss; bottom: vs B + D
+LAMB = ("lamb", "Lamb et al.", "#9a9a9a", "-")
+ROWS = [[LAMB, PLAIN, CERT], [LAMB, PLAIN, JOINT]]  # top: same bound +- certified loss; bottom: vs B + D
 
 
 def value(r, n, s, kind):
+    if kind == "lamb":
+        ss = f"_ss{s - 1}" if s > 1 else ""
+        fs = glob.glob(f"{ROOT}/loraxs_r{r}_n_{n}{ss}_s_{s}/quantized_b_*/final_results.json")
+        return min(json.load(open(f))["pac_bayes"]["bounds"]["Catoni"] for f in fs) if fs else None
     try:
         p = json.load(open(f"{ROOT}/sweep/loraxs_r{r}_n_{n}_e6_s_{s}/preserve.json"))
     except FileNotFoundError:
@@ -60,7 +66,7 @@ for i, lines in enumerate(ROWS):
             ok = ~np.isnan(st[:, 0])
             ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.15, lw=0, zorder=2)
             ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
-        ax.set_ylim(0.2, 0.9)
+        ax.set_ylim(0.2, 1.02)
         if i == 0:
             ax.set_title(f"LoRA-XS r = {r}", loc="left", fontsize=11.5, color=INK)
         else:
@@ -74,8 +80,8 @@ for i, lines in enumerate(ROWS):
             ax.spines[sp].set_visible(False)
     axes[i, 0].set_ylabel("Certified bound", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
-     for _, l, c, ls in (PLAIN, CERT, JOINT)]
+     for _, l, c, ls in (LAMB, PLAIN, CERT, JOINT)]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=1, frameon=False, fontsize=10,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.9))
+fig.tight_layout(rect=(0, 0, 1, 0.88))
 fig.savefig(OUT, dpi=160, facecolor="white")
