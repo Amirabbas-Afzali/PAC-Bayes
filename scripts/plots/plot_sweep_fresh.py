@@ -31,7 +31,7 @@ SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 TOP = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
        ("plain", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
-       ("cert", "Behavioural code (τ = 0.05), with certified loss", "#a55f12", (0, (5, 2)))]
+       ("cert", "Behavioural code (τ = 0.05), with certified loss", "#5b3ab0", (0, (5, 2)))]
 MS = (500, 1000, 2000)  # fresh unlabelled prompts; colour = m (colour bar)
 CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("m", ["#c4b5ec", "#6a4bc4", "#2a124f"])
 MNORM = matplotlib.colors.LogNorm(vmin=400, vmax=2500)
