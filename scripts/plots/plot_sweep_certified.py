@@ -21,9 +21,12 @@ RS = (2, 4)
 NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
 SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
-LINES = [("plain", "Behavioural code (τ = 0.05)", "#f2a541", "-"),
-         ("cert", "Behavioural code (τ = 0.05), with certified loss (2,000 unlabelled prompts)", "#a55f12",
-          (0, (5, 2)))]
+PLAIN = ("plain", "Behavioural code (τ = 0.05)", "#f2a541", "-")
+CERT = ("cert", "Behavioural code (τ = 0.05), with certified loss (2,000 unlabelled prompts)", "#a55f12",
+        (0, (5, 2)))
+JOINT = ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled prompts)", "#6b3410",
+         (0, (5, 2)))
+ROWS = [[PLAIN, CERT], [PLAIN, JOINT]]  # top: same bound +- certified loss; bottom: vs B + D
 
 
 def value(r, n, s, kind):
@@ -35,38 +38,44 @@ def value(r, n, s, kind):
     if not t:
         return None
     t = t[0]
-    return occam_bound(t["train_risk"], p["n"], t["code"], 0.05) if kind == "plain" else t["B"]
+    if kind == "plain":
+        return occam_bound(t["train_risk"], p["n"], t["code"], 0.05)
+    return t["B"] if kind == "cert" else t["B"] + t["D"][str(p["m"])]["D"]
 
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
-fig, axes = plt.subplots(1, len(RS), figsize=(11.8, 4.7), sharey=True)
+fig, axes = plt.subplots(2, len(RS), figsize=(11.8, 8.6), sharey=True, sharex=True)
 x = np.array(NS)
-for j, r in enumerate(RS):
-    ax = axes[j]
-    ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
-    for kind, _, col, ls in LINES:
-        st = []
-        for n in NS:
-            v = [y for y in (value(r, n, s, kind) for s in SEEDS) if y is not None]
-            st.append((np.mean(v), min(v), max(v)) if v else (np.nan,) * 3)
-        st = np.array(st)
-        ok = ~np.isnan(st[:, 0])
-        ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.15, lw=0, zorder=2)
-        ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
-    ax.set_ylim(0.2, 0.8)
-    ax.set_title(f"LoRA-XS r = {r}", loc="left", fontsize=11.5, color=INK)
-    ax.set_xscale("log")
-    ax.set_xticks(NS)
-    ax.set_xticklabels(["1k", "2k", "3k", "4k", "8k", "12k", "16k", "20k", "25k"], fontsize=8.5)
-    ax.minorticks_off()
-    ax.set_xlabel("Training examples n")
-    ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
-    for sp in ("top", "right"):
-        ax.spines[sp].set_visible(False)
-axes[0].set_ylabel("Certified bound", color=INK)
-h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in LINES]
+for i, lines in enumerate(ROWS):
+    for j, r in enumerate(RS):
+        ax = axes[i, j]
+        ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
+        for kind, _, col, ls in lines:
+            st = []
+            for n in NS:
+                v = [y for y in (value(r, n, s, kind) for s in SEEDS) if y is not None]
+                st.append((np.mean(v), min(v), max(v)) if v else (np.nan,) * 3)
+            st = np.array(st)
+            ok = ~np.isnan(st[:, 0])
+            ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.15, lw=0, zorder=2)
+            ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
+        ax.set_ylim(0.2, 0.9)
+        if i == 0:
+            ax.set_title(f"LoRA-XS r = {r}", loc="left", fontsize=11.5, color=INK)
+        else:
+            ax.set_xlabel("Training examples n")
+        ax.set_xscale("log")
+        ax.set_xticks(NS)
+        ax.set_xticklabels(["1k", "2k", "3k", "4k", "8k", "12k", "16k", "20k", "25k"], fontsize=8.5)
+        ax.minorticks_off()
+        ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axes[i, 0].set_ylabel("Certified bound", color=INK)
+h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
+     for _, l, c, ls in (PLAIN, CERT, JOINT)]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=1, frameon=False, fontsize=10,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.86))
+fig.tight_layout(rect=(0, 0, 1, 0.9))
 fig.savefig(OUT, dpi=160, facecolor="white")
