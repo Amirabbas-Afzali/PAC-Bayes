@@ -27,8 +27,10 @@ CERT = ("cert", "Behavioural code (τ = 0.05), with certified loss (2,000 unlabe
         (0, (5, 2)))
 JOINT = ("joint", "Trained adapter, joint guarantee (τ = 0.05, 2,000 unlabelled prompts)", "#6b3410",
          (0, (5, 2)))
+JOPT = ("jopt", "Trained adapter, joint guarantee, rounding chosen by predicted B + D (2,000 unlabelled prompts)",
+        "#c0392b", "-")
 LAMB = ("lamb", "Lamb et al.", "#9a9a9a", "-")
-ROWS = [[LAMB, PLAIN, CERT], [LAMB, PLAIN, JOINT]]  # top: same bound +- certified loss; bottom: vs B + D
+ROWS = [[LAMB, PLAIN, CERT], [LAMB, PLAIN, JOINT, JOPT]]  # top: same bound +- certified loss; bottom: vs B + D
 
 
 def value(r, n, s, kind):
@@ -36,6 +38,13 @@ def value(r, n, s, kind):
         ss = f"_ss{s - 1}" if s > 1 else ""
         fs = glob.glob(f"{ROOT}/loraxs_r{r}_n_{n}{ss}_s_{s}/quantized_b_*/final_results.json")
         return min(json.load(open(f))["pac_bayes"]["bounds"]["Catoni"] for f in fs) if fs else None
+    if kind == "jopt":
+        try:
+            p = json.load(open(f"{ROOT}/sweep/loraxs_r{r}_n_{n}_e6_s_{s}/preserve_joint.json"))
+        except FileNotFoundError:
+            return None
+        t = p["results"][0]
+        return t["B"] + t["D"][str(p["m"])]["D"]
     try:
         p = json.load(open(f"{ROOT}/sweep/loraxs_r{r}_n_{n}_e6_s_{s}/preserve.json"))
     except FileNotFoundError:
@@ -80,8 +89,8 @@ for i, lines in enumerate(ROWS):
             ax.spines[sp].set_visible(False)
     axes[i, 0].set_ylabel("Certified bound", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
-     for _, l, c, ls in (LAMB, PLAIN, CERT, JOINT)]
+     for _, l, c, ls in (LAMB, PLAIN, CERT, JOINT, JOPT)]
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=1, frameon=False, fontsize=10,
            labelcolor=INK)
-fig.tight_layout(rect=(0, 0, 1, 0.88))
+fig.tight_layout(rect=(0, 0, 1, 0.86))
 fig.savefig(OUT, dpi=160, facecolor="white")
