@@ -398,7 +398,37 @@ def test_select_and_preserve_with_kappas(tmp_path, tok, monkeypatch, traj):
     assert any(a["code"]["total"] != b["code"]["total"] for a, b in zip(k0, k1))
     monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus", "joint",
                                       "--m", "100", "--ms_report", "5", "--max_heldout", "30",
-                                      "--select_name", "sk.json", "--out_name", "pk.json"])
+                                      "--select_name", "sk.json", "--out_name", "pk.json",
+                                      "--label_budgets", "all,2"])
     pv.main()
     r = json.loads((out / "pk.json").read_text())["results"][0]
     assert r["kappa"] in (0.0, 1.0) and 0 <= r["train_risk"] <= r["B"] <= 1
+    lab = r["labelled"]
+    assert lab["all"]["labels"] == lab["all"]["disagreements"] and lab["2"]["labels"] <= 2
+    assert lab["all"]["B_plus_gap"] == pytest.approx(r["B"] + lab["all"]["trained_minus_rounded"])
+
+
+def test_labelled_gap_covers_the_true_gap():
+    """Coverage check: the bound on R(w) - R(w_hat) and on R(w_hat) - R(w) holds in >= 1 - delta of
+    simulated draws, for all labels and for a random subset of the disagreements."""
+    sys.modules.pop("preserve_certify", None)
+    import preserve_certify as pv
+
+    rng = np.random.default_rng(0)
+    p, q, m, delta = 0.05, 0.55, 2000, 0.1
+    true_gap = p * (2 * q - 1)
+    miss = {"all": [0, 0], 30: [0, 0]}
+    for _ in range(400):
+        dis = rng.random(m) < p
+        w_wrong = np.zeros(m, bool)
+        w_wrong[dis] = rng.random(dis.sum()) < q
+        for b in miss:
+            g = pv.labelled_gap(dis, w_wrong, b, rng, delta)
+            miss[b][0] += g["trained_minus_rounded"] < true_gap
+            miss[b][1] += g["rounded_minus_trained"] < -true_gap
+            if b == 30:
+                assert g["labels"] == min(30, int(dis.sum()))
+    for b, (a, c) in miss.items():
+        assert a / 400 <= delta and c / 400 <= delta, (b, a, c)
+    g = pv.labelled_gap(np.zeros(10, bool), np.zeros(10, bool), "all", rng, delta)
+    assert g["labels"] == 0 and g["trained_minus_rounded"] >= 0   # no disagreement: tiny bound

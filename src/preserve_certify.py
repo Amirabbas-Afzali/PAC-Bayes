@@ -45,6 +45,11 @@ def parse_args():
     p.add_argument("--n_kl", type=int, default=256)
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--delta", type=float, default=0.05)
+    p.add_argument("--label_budgets", default="",
+                   help="Comma list, e.g. 'all,50,100': also bound R(w) - R(w_hat) with labels of the "
+                        "prompts where the two adapters disagree (all of them, or a uniformly random "
+                        "subset of that size fixed before any label is read). Empty = off.")
+    p.add_argument("--label_seed", type=int, default=0)
     p.add_argument("--select_name", default="select.json")
     p.add_argument("--out_name", default="preserve.json")
     return p.parse_args()
@@ -53,6 +58,35 @@ def parse_args():
 def kl_upper(rate: float, m: int, delta: float) -> float:
     """Upper confidence bound on a Bernoulli mean from m i.i.d. draws (kl / Chernoff)."""
     return occam_bound(rate, m, 0.0, delta)
+
+
+def kl_lower(rate: float, m: int, delta: float) -> float:
+    """Lower confidence bound on a Bernoulli mean from m i.i.d. draws (kl / Chernoff)."""
+    return 1.0 - kl_upper(1.0 - rate, m, delta)
+
+
+def labelled_gap(dis: np.ndarray, w_wrong: np.ndarray, budget, rng, delta: float) -> dict:
+    """Two-sided bound on the gap R(w) - R(w_hat) = p (2q - 1), p = P(disagree) and q = P(w wrong |
+    disagree): on a disagreement exactly one of the two binary verdicts is right. p comes from all m
+    fresh prompts (no labels); q from the labels of `budget` disagreeing prompts (all, or a uniformly
+    random subset of that size chosen from the unlabelled verdicts alone, before any label is read),
+    which are i.i.d. draws of the label given a disagreement. delta is split four ways (p and q, each
+    lower and upper, at delta / 4)."""
+    m = len(dis)
+    idx = np.flatnonzero(dis)
+    if budget != "all" and len(idx) > budget:
+        idx = np.sort(rng.choice(idx, size=budget, replace=False))
+    k = len(idx)
+    p_hat = float(dis.mean())
+    p_lo, p_hi = kl_lower(p_hat, m, delta / 4), kl_upper(p_hat, m, delta / 4)
+    q_hat = float(w_wrong[idx].mean()) if k else 0.5
+    q_lo = kl_lower(q_hat, k, delta / 4) if k else 0.0
+    q_hi = kl_upper(q_hat, k, delta / 4) if k else 1.0
+    a, b = 2 * q_hi - 1, 1 - 2 * q_lo        # sign decides which end of [p_lo, p_hi] is worst
+    return {"budget": budget, "labels": k, "disagreements": int(dis.sum()), "p_hat": p_hat,
+            "q_hat": q_hat, "q_lo": q_lo, "q_hi": q_hi,
+            "trained_minus_rounded": a * (p_hi if a > 0 else p_lo),   # R(w) - R(w_hat) <= this
+            "rounded_minus_trained": b * (p_hi if b > 0 else p_lo)}   # R(w_hat) - R(w) <= this
 
 
 def pick(rows, r_lin, tau, n=None, m=None, half=None):
@@ -95,8 +129,9 @@ def main():
     m = min(args.m, len(cand))
     rng = np.random.default_rng(args.fresh_seed)
     fresh = rng.permutation(cand)[:m].tolist()   # random order: prefixes are random subsets too
-    p_f, _ = pc.judge_prompts(pool.select(fresh), cfg["base_model"], cfg["dataset_name"])
+    p_f, y_f = pc.judge_prompts(pool.select(fresh), cfg["base_model"], cfg["dataset_name"])
     p_f = list(p_f)
+    unsafe_true = ~np.asarray(list(y_f), dtype=bool)  # read only through labelled_gap's budgets
     sorted_f, inv_f = pc.by_length(p_f)
     print(f"[data] fresh unlabelled prompts: {m} (of {len(cand)} available)")
 
@@ -128,6 +163,18 @@ def main():
                "kl_true": kl, "B": B, "D": D, "B_plus_D": B + Dm,
                "heldout_loss_vs_deployed": held - held_w,
                "pred_flip_cal": r.get("pred_flip_cal"), "pred_flip_S": r.get("pred_flip_S")}
+        budgets = [b if b == "all" else int(b) for b in args.label_budgets.split(",") if b]
+        if budgets:
+            w_wrong = unsafe_w != unsafe_true
+            lab = {}
+            for b in budgets:
+                g = labelled_gap(dis, w_wrong, b, np.random.default_rng(args.label_seed), half)
+                g["B_plus_gap"] = B + g["trained_minus_rounded"]   # R(w) <= this, w.p. >= 1 - delta
+                lab[str(b)] = g
+                print(f"  [labels {b}] {g['labels']} of {g['disagreements']} disagreements labelled | "
+                      f"q {g['q_hat']:.3f} | R(w) - R(w_hat) <= {g['trained_minus_rounded']:+.4f}, "
+                      f"R(w_hat) - R(w) <= {g['rounded_minus_trained']:+.4f} | R(w) <= {g['B_plus_gap']:.4f}")
+            row["labelled"] = lab
         results.append(row)
         print(f"[tau {tau}] g {r['gamma']} s {r['s']:.4f} nnz {row['nonzero']} | train {emp:.4f} "
               f"held-out {held:.4f} (vs deployed {held - held_w:+.4f}) | B {B:.4f} | disagreement "
