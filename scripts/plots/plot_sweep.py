@@ -148,3 +148,32 @@ fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=3, fram
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.92))
 fig.savefig(OUT, dpi=160, facecolor="white")
+
+# Variant: bounds only, with the joint guarantee for the trained adapter (argv[3] = "bounds_joint").
+if len(sys.argv) > 3 and sys.argv[3] == "bounds_joint":
+    out2 = OUT.replace(".png", "_bounds_joint.png")
+    fig, axes = plt.subplots(1, len(PLOT_RS), figsize=(5.4 * len(PLOT_RS) + 1, 4.9), sharey=True)
+    for j, r in enumerate(PLOT_RS):
+        ax = axes[j]
+        ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
+        for m, _, col, ls in METHODS:
+            st = stat(r, m)
+            ok = st[:, 3] > 0
+            ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.18, lw=0, zorder=2)
+            ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
+        ax.set_ylim(0.1, 1.02)
+        ax.set_title(f"LoRA-XS r = {r}", loc="left", fontsize=11.5, color=INK)
+        ax.set_xscale("log")
+        ax.set_xticks(NS)
+        ax.set_xticklabels(["1k", "2k", "3k", "4k", "8k", "12k", "16k", "20k", "25k"], fontsize=8.5)
+        ax.minorticks_off()
+        ax.set_xlabel("Training examples n")
+        ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axes[0].set_ylabel("Certified bound", color=INK)
+    h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in METHODS]
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, frameon=False, fontsize=9.8,
+               labelcolor=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.85))
+    fig.savefig(out2, dpi=160, facecolor="white")
