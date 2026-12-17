@@ -25,6 +25,7 @@ from preference.occam import occam_bound  # noqa: E402
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
 RS = (2, 4, 8)
+PLOT_RS = (2, 4)  # r = 8 left out of the figure for now (Fisher rank < u; see notes)
 NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
 SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
@@ -102,9 +103,9 @@ for r in RS:
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
-fig, axes = plt.subplots(2, 3, figsize=(16, 8.4), sharey="row", sharex=True)
+fig, axes = plt.subplots(2, len(PLOT_RS), figsize=(5.4 * len(PLOT_RS) + 1, 8.4), sharey="row", sharex=True)
 x = np.array(NS)
-for j, r in enumerate(RS):
+for j, r in enumerate(PLOT_RS):
     ax = axes[0, j]
     ax.axhspan(0.5, 1.05, color=SHADE, zorder=0)
     for m, _, col, ls in METHODS:
@@ -140,7 +141,7 @@ axes[1, 0].set_ylabel("Held-out error", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l) for _, l, c, ls in METHODS]
 h += [Line2D([], [], color=INK2, lw=1.5, ls=(0, (6, 2, 1, 2)), label="Trained adapter (bottom)"),
       Line2D([], [], color=INK, lw=1.5, ls=(0, (5, 3)), label="π_ref (bottom)")]
-fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.05, 1.0), ncol=3, frameon=False, fontsize=9.8,
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, frameon=False, fontsize=9.8,
            labelcolor=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.9))
 fig.savefig(OUT, dpi=160, facecolor="white")
