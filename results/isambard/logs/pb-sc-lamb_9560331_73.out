@@ -1,0 +1,13 @@
+Job 9561053 (pb-sc-lamb) started on nid010313 at Fri Dec 18 09:20:09 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+Lamb loraxs_r2, n = 8000, seed 2 (subsample seed 1) -> experiments/BeaverTails/Llama-Guard-3-1B/loraxs_r2_n_8000_ss1_s_2
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+[2026-12-18 09:20:24] WARNING load.py:818: Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 09:20:23 2026).
+[2026-12-18 09:20:24] WARNING cache.py:94: Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 09:20:23 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+[2026-12-18 09:20:24] WARNING load.py:818: Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 09:20:23 2026).
+[2026-12-18 09:20:24] WARNING cache.py:94: Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 09:20:23 2026).
+[2026-12-18 09:20:28] INFO modeling.py:987: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
