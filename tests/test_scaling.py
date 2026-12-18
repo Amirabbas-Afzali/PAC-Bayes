@@ -238,3 +238,17 @@ def test_compute_fisher_main_large_frame(tmp_path, tok, monkeypatch, adapter_typ
     m = Metric.load(str(out))
     assert not m.dense and m.u == F.shape[0] and len(m.phi) <= 24
     np.testing.assert_allclose(m.phi, phi[:len(m.phi)], rtol=1e-3, atol=1e-6 * phi[0])
+
+
+def test_token_budget_batches_give_the_same_gradients(tok):
+    from preference.coords import adapter_units
+    from preference.fisher import per_example_gradients, verdict_token_ids
+
+    model = build(adapter_type="lora_xs", rank=2, weight_tying=False)
+    units = adapter_units(model, False)
+    ps = sorted(prompts(9), key=len)
+    ps[-1] = ps[-1] + " w1" * 30  # one long prompt
+    ids = verdict_token_ids(tok)
+    G, l = per_example_gradients(model, units, tok, ps, *ids, batch_size=4)
+    G2, l2 = per_example_gradients(model, units, tok, ps, *ids, batch_size=4, max_batch_tokens=40)
+    assert np.allclose(l, l2, atol=1e-5) and np.allclose(G, G2, rtol=1e-4, atol=1e-6)

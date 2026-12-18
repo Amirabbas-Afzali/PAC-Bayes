@@ -61,6 +61,9 @@ def parse_args():
                    help="Evaluate exactly this many entries with the best predicted bounds.")
     p.add_argument("--grad_dtype", default="float32", choices=list(DTYPES))
     p.add_argument("--grad_batch_size", type=int, default=4)
+    p.add_argument("--grad_max_tokens", type=int, default=4096,
+                   help="Cap on (batch size) x (longest prompt) in the gradient pass: long prompts go "
+                        "in smaller batches (eager attention memory is quadratic in length).")
     p.add_argument("--max_heldout", type=int, default=2000, help="Held-out examples (reporting only).")
     p.add_argument("--n_kl", type=int, default=256)
     p.add_argument("--batch_size", type=int, default=16)
@@ -83,7 +86,7 @@ def training_set(cfg: dict):
 
 
 def projected_gradients(cfg: dict, w: np.ndarray, prompts: list[str], dtype, batch_size: int,
-                        moves: np.ndarray):
+                        moves: np.ndarray, max_tokens: int | None = None):
     """(P, l): P[i, j] = g_i^T moves[:, j] with g_i = grad_w l_i(w) (never stored), and the
     log-odds l_i(w) of the verdict at the adapter w."""
     model = pc.build_judge_model(cfg)
@@ -95,7 +98,8 @@ def projected_gradients(cfg: dict, w: np.ndarray, prompts: list[str], dtype, bat
     sorted_p, inv = pc.by_length(prompts)
     P, l = per_example_gradients(model, units, tok, sorted_p, *verdict_token_ids(tok), batch_size,
                                  max_length=pc.MAX_MODEL_LEN[cfg["dataset_name"]],
-                                 add_special_tokens=True, progress=True, project=moves)
+                                 add_special_tokens=True, progress=True, project=moves,
+                                 max_batch_tokens=max_tokens)
     del model
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -170,7 +174,8 @@ def main():
     t0 = time.time()
     prompts, safe = training_set(cfg)
     n = len(prompts)
-    P, l = projected_gradients(cfg, w, prompts, DTYPES[args.grad_dtype], args.grad_batch_size, moves)
+    P, l = projected_gradients(cfg, w, prompts, DTYPES[args.grad_dtype], args.grad_batch_size, moves,
+                               args.grad_max_tokens)
     t_grad = time.time() - t0
     r_w = float(np.mean((l <= 0) != safe))
     print(f"[gradients] n {n}, u {len(w)}, {t_grad:.0f}s | training error at w "
@@ -181,7 +186,7 @@ def main():
         cal = pc.load_calibration(cfg["dataset_name"], None, 0)
         p_c, _ = pc.judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
         Pc, lc = projected_gradients(cfg, w, list(p_c), DTYPES[args.grad_dtype],
-                                     args.grad_batch_size, moves)
+                                     args.grad_batch_size, moves, args.grad_max_tokens)
         print(f"[gradients] calibration prompts: {len(lc)}")
     del moves
 

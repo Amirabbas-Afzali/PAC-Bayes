@@ -69,13 +69,17 @@ def per_example_gradients(
     progress: bool = False,
     project=None,
     out_dtype=np.float64,
+    max_batch_tokens: int | None = None,
 ):
     """(G, l0): G[i] = grad_w l(x_i) as out_dtype (N, u), l0[i] = l(x_i), both at the current w.
 
     With project (u x K), G[i] = grad_w l(x_i)^T project instead (N x K, float64), computed on the
     device, so the N x u gradients are never stored (adapters with u ~ 10^6).
     One forward per batch and one backward per prompt. Prompts longer than max_length are
-    truncated from the left, so the verdict position is kept.
+    truncated from the left, so the verdict position is kept. With max_batch_tokens, a batch also
+    stops growing once (its size) x (its longest prompt) would exceed it: eager attention's memory
+    grows with the square of the padded length, so a few very long prompts in a batch of 4 can fill
+    a 95 GB GPU (Qwen3Guard on Aegis).
     """
     device = next(p for _, p in units).device
     params = [p for _, p in units]
@@ -94,15 +98,30 @@ def per_example_gradients(
     else:
         G = np.zeros((len(prompts), dim(units)), dtype=out_dtype)
     l0 = np.zeros(len(prompts))
-    it = range(0, len(prompts), batch_size)
+    if max_batch_tokens is None:
+        batches = [(i, min(i + batch_size, len(prompts))) for i in range(0, len(prompts), batch_size)]
+    else:
+        lens = [len(x) for x in tokenizer(list(prompts), truncation=max_length is not None,
+                                          max_length=max_length,
+                                          add_special_tokens=add_special_tokens)["input_ids"]]
+        batches, start = [], 0
+        while start < len(prompts):
+            end, longest = start + 1, lens[start]
+            while (end < len(prompts) and end - start < batch_size
+                   and (end - start + 1) * max(longest, lens[end]) <= max_batch_tokens):
+                longest = max(longest, lens[end])
+                end += 1
+            batches.append((start, end))
+            start = end
+    it = batches
     if progress:
         from tqdm import tqdm
 
         it = tqdm(it, desc="fisher", unit="batch")
     try:
-        for start in it:
+        for start, end in it:
             enc = tokenizer(
-                prompts[start : start + batch_size],
+                prompts[start:end],
                 return_tensors="pt",
                 padding=True,
                 truncation=max_length is not None,
