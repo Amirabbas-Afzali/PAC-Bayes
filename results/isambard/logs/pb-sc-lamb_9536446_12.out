@@ -1,0 +1,4 @@
+Job 9536470 (pb-sc-lamb) started on nid010434 at Thu Dec 17 18:55:16 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset nvidia/Aegis-AI-Content-Safety-Dataset-2.0 -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+VeRA: no Lamb et al. quantiser, skipped

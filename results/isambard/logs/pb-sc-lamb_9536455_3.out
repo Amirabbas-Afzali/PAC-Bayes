@@ -1,0 +1,4 @@
+Job 9536527 (pb-sc-lamb) started on nid011221 at Thu Dec 17 18:55:16 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model Qwen/Qwen3Guard-Gen-0.6B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Qwen3Guard-Gen-0.6B
+VeRA: no Lamb et al. quantiser, skipped
