@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+        "adapter_type": "tiny_lora",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": true,
+        "global_scale": true,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "n_train": 3000,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 2
+    },
+    "compression_details": {
+        "compressed_bits": 272,
+        "raw_stream_bits": 240,
+        "quant_bits": 2,
+        "total_params": 112,
+        "num_units": 28,
+        "num_scales": 1,
+        "max_quantisation_error": 0.080078125
+    },
+    "pac_bayes": {
+        "n": 3000,
+        "beta": 0.05,
+        "empirical_risk": 0.2673333333333333,
+        "hypothesis_bits": 242,
+        "kl_nats": 177.445678223346,
+        "bounds": {
+            "Catoni": 0.4369860675585397,
+            "McAllester": 0.4428405316926102,
+            "Lotfi": 0.4407506577739727,
+            "Thiemann": 0.5205992113824726,
+            "Rivasplata": 0.5205992113811716
+        }
+    },
+    "test_risk": 0.19012987012987012,
+    "n_test": 1925,
+    "unquantised": {
+        "train_risk": 0.15133333333333332,
+        "test_risk": 0.16363636363636364
+    }
+}

@@ -1,0 +1,83 @@
+{
+ "config": {
+  "traj_dir": "experiments/BeaverTails/Llama-Guard-3-1B/sweep/tinylora_u4_svdr4_tied_n_4000_e6_s_3",
+  "taus": "0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_damped.json",
+  "out_name": "preserve_damped.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "PKU-Alignment/BeaverTails",
+  "adapter_type": "tiny_lora",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": true,
+  "n_train": 4000,
+  "subsample_seed": 2,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 3,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/BeaverTails/Llama-Guard-3-1B/fisher/tinylora_u4_svdr4_tied_s_3",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "n": 4000,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.20725,
+  "heldout_risk": 0.217
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.5,
+   "damp": 0.1,
+   "s": 0.4216965034285822,
+   "nonzero": 2,
+   "nonzero_res": 0,
+   "code": 19.892299624301625,
+   "pred_train": 0.2395,
+   "train_risk": 0.317,
+   "heldout_risk": 0.3035,
+   "kl_true": 0.23436203532232186,
+   "B": 0.3688200789721978,
+   "D": {
+    "500": {
+     "disagreement": 0.214,
+     "D": 0.2664755423380355
+    },
+    "1000": {
+     "disagreement": 0.205,
+     "D": 0.24107430284035675
+    },
+    "2000": {
+     "disagreement": 0.2015,
+     "D": 0.22657880587291312
+    }
+   },
+   "B_plus_D": 0.5953988848451109,
+   "heldout_loss_vs_deployed": 0.0865,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.11125
+  }
+ ]
+}
