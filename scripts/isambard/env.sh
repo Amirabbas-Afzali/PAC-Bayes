@@ -16,6 +16,14 @@ export PATH="$HOME/.local/bin:$PATH"
 # Model weights and datasets: on project storage when there is one, else in home.
 export HF_HOME="${HF_HOME:-${PROJECTDIR:-$HOME}/hf_cache}"
 export UV_CACHE_DIR="${UV_CACHE_DIR:-${PROJECTDIR:-$HOME}/uv_cache}"
+# Everything else that caches (vLLM's compile cache, Triton, torch) off the small home quota too.
+if [[ -n "${PROJECTDIR:-}" ]]; then
+    export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$PROJECTDIR/cache}"
+    export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$XDG_CACHE_HOME/vllm}"
+    export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-$XDG_CACHE_HOME/triton}"
+    export TORCHINDUCTOR_CACHE_DIR="${TORCHINDUCTOR_CACHE_DIR:-$XDG_CACHE_HOME/torchinductor}"
+    mkdir -p "$XDG_CACHE_HOME"
+fi
 # Lamb et al.'s code queries the Hub when it loads tokenizers, so jobs run online by default.
 # For a gated model already in the cache and no HF_TOKEN, submit with HF_HUB_OFFLINE=1.
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-0}"
