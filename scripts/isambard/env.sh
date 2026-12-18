@@ -16,7 +16,9 @@ export PATH="$HOME/.local/bin:$PATH"
 # Model weights and datasets: on project storage when there is one, else in home.
 export HF_HOME="${HF_HOME:-${PROJECTDIR:-$HOME}/hf_cache}"
 export UV_CACHE_DIR="${UV_CACHE_DIR:-${PROJECTDIR:-$HOME}/uv_cache}"
-# Everything else that caches (vLLM's compile cache, Triton, torch) off the small home quota too.
+# vLLM's compile cache: every run merges a new model, so entries are never reused and it grew to
+# 100 GB in home. Off; the rest that caches (Triton, torch) off the small home quota too.
+export VLLM_DISABLE_COMPILE_CACHE=1
 if [[ -n "${PROJECTDIR:-}" ]]; then
     export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$PROJECTDIR/cache}"
     export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$XDG_CACHE_HOME/vllm}"
