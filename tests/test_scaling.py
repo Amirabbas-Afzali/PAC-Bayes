@@ -170,10 +170,26 @@ def test_large_frame_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type, 
                                       "--max_heldout", "30"])
     pv.main()
     p = json.loads((out / "preserve.json").read_text())
+    assert p["fisher_dir"] == sel["fisher_dir"] == res["fisher_dir"]
     for r in p["results"]:
         assert 0 <= r["train_risk"] <= r["B"] <= 1 and "damp" in r
         assert r["code"] == pytest.approx(
             [x for x in sel["rows"] if x["damp"] == r["damp"] and x["s"] == r["s"]][0]["code"]["total"])
+    # certify with another Fisher of the same frame (other calibration prompts): accepted, recorded
+    import shutil
+
+    other_f = tmp_path / "fisher_other"
+    shutil.copytree(res["fisher_dir"], other_f)
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout",
+                                      "30", "--gammas", "0.5", "--s_grid", "0.00001,0.001,0.1",
+                                      "--fisher_dir", str(other_f), "--out_name", "select_x.json"])
+    sc.main()
+    assert json.loads((out / "select_x.json").read_text())["fisher_dir"] == str(other_f)
+    meta = json.loads((other_f / "fisher_meta.json").read_text())
+    meta["config"]["rank"] = rank + 1
+    (other_f / "fisher_meta.json").write_text(json.dumps(meta))
+    with pytest.raises(SystemExit):
+        sc.main()
     # a frame rebuilt with another origin is refused
     other = build(adapter_type=adapter_type, rank=rank, weight_tying=False, seed=7)
     monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(other))

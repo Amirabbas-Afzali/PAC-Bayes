@@ -74,6 +74,9 @@ def parse_args():
                         "(unlabelled, never S) whose verdict flips relative to w (pred_flip_cal), from "
                         "one more gradient pass; used by preserve_certify --taus joint.")
     p.add_argument("--out_name", default="select.json")
+    p.add_argument("--fisher_dir", default=None,
+                   help="Certify with this Fisher (the prior) instead of the run's own, e.g. one from "
+                        "another dataset's calibration prompts for the same model, adapter and seed.")
     return p.parse_args()
 
 
@@ -104,6 +107,23 @@ def projected_gradients(cfg: dict, w: np.ndarray, prompts: list[str], dtype, bat
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return P[inv], l[inv]
+
+
+def check_fisher_frame(fisher_dir: str, cfg: dict) -> None:
+    """A Fisher from elsewhere must belong to the same frame: model, adapter, rank and seed (the
+    calibration prompts may differ: they only shape the prior)."""
+    with open(os.path.join(fisher_dir, "fisher_meta.json")) as f:
+        fc = json.load(f)["config"]
+    keys = ("base_model", "adapter_type", "rank", "seed")
+    if any(fc.get(k) != cfg.get(k) for k in keys) or (
+            cfg["adapter_type"] == "tiny_lora"
+            and any(fc.get(k) != cfg.get(k) for k in ("svd_rank", "weight_tying"))):
+        raise SystemExit(f"Fisher {fisher_dir} is for another frame: "
+                         f"{[fc.get(k) for k in keys]} vs {[cfg.get(k) for k in keys]}")
+    want, got = fc.get("origin_fp"), cfg.get("origin_fp")
+    if (want is None) != (got is None) or (
+            want is not None and not np.allclose(want, got, rtol=1e-5, atol=1e-6)):
+        raise SystemExit(f"Fisher {fisher_dir} was computed at another origin")
 
 
 def menu(gammas, damps, s_grid):
@@ -156,7 +176,9 @@ def main():
         traj = json.load(f)
     cfg = traj["config"]
     set_seed(cfg["seed"])
-    metric = Metric.load(traj["fisher_dir"])
+    fisher_dir = args.fisher_dir or traj["fisher_dir"]
+    check_fisher_frame(fisher_dir, cfg)
+    metric = Metric.load(fisher_dir)
     epoch, w = final_w(args.traj_dir)
     gammas = [float(g) for g in args.gammas.split(",")] if args.gammas else list(GAMMAS)
     damps = [float(c) for c in args.damps.split(",")] if args.damps else list(DAMPS)
@@ -218,6 +240,7 @@ def main():
 
     out = {"config": vars(args), "traj_config": cfg, "epoch": epoch, "u": len(w), "n": n,
            "n_heldout": n_h, "menu_size": K, "gammas": gammas, "damps": damps, "s_grid": s_grid,
+           "fisher_dir": fisher_dir,
            "metric": {"dense": metric.dense, "rank": int((metric.phi > 0).sum()),
                       "mean_eig": metric.mean_eig},
            "train_risk_at_w_linearisation": r_w,

@@ -109,7 +109,9 @@ def main():
     traj = json.load(open(os.path.join(d, "trajectory.json")))
     cfg = traj["config"]
     set_seed(cfg["seed"])
-    metric = Metric.load(traj["fisher_dir"])
+    with open(os.path.join(d, args.select_name)) as f:  # the Fisher the selection used
+        fisher_dir = json.load(f).get("fisher_dir") or traj["fisher_dir"]
+    metric = Metric.load(fisher_dir)
     _, w = final_w(d)
     sel = json.load(open(os.path.join(d, args.select_name)))
     K, n = sel["menu_size"], sel["n"]
@@ -181,7 +183,8 @@ def main():
               f"{D[str(m)]['disagreement']:.4f} -> D {Dm:.4f} (m {m}) | R(w) <= B + D = {B + Dm:.4f} "
               f"(deployed held-out {held_w:.4f})")
 
-    out = {"config": vars(args), "traj_config": cfg, "n": n, "m": m, "delta": args.delta,
+    out = {"config": vars(args), "traj_config": cfg, "fisher_dir": fisher_dir, "n": n, "m": m,
+           "delta": args.delta,
            "deployed": {"train_risk": emp_w, "heldout_risk": held_w}, "results": results}
     with open(os.path.join(d, args.out_name), "w") as f:
         json.dump(out, f, indent=1)
