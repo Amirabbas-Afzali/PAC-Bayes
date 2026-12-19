@@ -24,6 +24,10 @@ for ax, n in zip(axes, ("8000", "24984")):
         ax.plot(Ns, [r["train"][str(N)]["capture"] for N in Ns], "--", color=col, lw=1.6,
                 label=f"{label}, own training prompts")
     ax.set_xscale("log")
+    ticks = [250, 500, 1000, 2000, 4000, 8000, 16000]
+    ax.set_xticks(ticks, ["250", "500", "1k", "2k", "4k", "8k", "16k"])
+    ax.minorticks_off()
+    ax.axvline(2000, color="#999999", lw=1, ls=":", zorder=0)
     ax.set_title(f"Llama Guard 3 1B · BeaverTails · n = {int(n):,}", loc="left", fontsize=11, color=INK)
     ax.set_xlabel("Calibration prompts N")
     ax.grid(alpha=0.25)
