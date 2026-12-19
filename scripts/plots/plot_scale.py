@@ -99,7 +99,7 @@ for i, lines in enumerate((TOP, BOTTOM)):
                 continue
             ax.fill_between(x[ok], st[ok, 1], st[ok, 2], color=col, alpha=0.13, lw=0, zorder=2)
             ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
-        ax.set_ylim((0.2, 1.02) if i == 0 else (0.1, 0.7))
+        ax.set_ylim((0.1, 1.02) if i == 0 else (0.05, 0.7))
         if i == 0:
             ax.set_title(TITLES.get(r, r), loc="left", fontsize=11.5, color=INK)
         else:
