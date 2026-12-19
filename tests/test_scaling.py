@@ -268,3 +268,70 @@ def test_token_budget_batches_give_the_same_gradients(tok):
     G, l = per_example_gradients(model, units, tok, ps, *ids, batch_size=4)
     G2, l2 = per_example_gradients(model, units, tok, ps, *ids, batch_size=4, max_batch_tokens=40)
     assert np.allclose(l, l2, atol=1e-5) and np.allclose(G, G2, rtol=1e-4, atol=1e-6)
+
+
+def test_calibration_capture_core():
+    """capture(): exact against a direct projection; 1 once the calibration span is all of R^u."""
+    import calibration_capture as cc
+
+    rng = np.random.default_rng(0)
+    u, R = 30, 120
+    G = rng.standard_normal((R, u)) * np.linspace(2, 0.1, u)
+    w = rng.standard_normal(u)
+    l0 = rng.standard_normal(R)
+    safe = rng.random(R) < 0.5
+    cal, unseen, train = np.arange(0, 60), np.arange(60, 90), np.arange(90, 120)
+    g16, sc = (G / np.abs(G).max(1, keepdims=True)).astype(np.float16), np.abs(G).max(1)
+    M, A = cc.gram_and_moves(g16, sc, w[:, None], "cpu", col_chunk=7)
+    rel = lambda x, y: np.linalg.norm(x - y) / np.linalg.norm(y)  # noqa: E731  (float16 storage)
+    assert rel(M, G @ G.T) < 2e-3 and rel(A[:, 0], G @ w) < 2e-3
+    out = cc.capture(G @ G.T, G @ w, l0, safe, cal, {"unseen": unseen, "train": train}, [10, 20, 60])
+    for N in (10, 20):
+        Q, _ = np.linalg.qr(G[cal[:N]].T)
+        proj = G[unseen] @ (Q @ (Q.T @ w))
+        want = 1 - ((G[unseen] @ w - proj) ** 2).sum() / ((G[unseen] @ w) ** 2).sum()
+        assert out["unseen"][N]["capture"] == pytest.approx(want, abs=1e-8)
+        assert out["unseen"][N]["rank"] == N
+    assert out["train"][60]["capture"] == pytest.approx(1.0, abs=1e-8)  # N >= u: everything
+    assert out["train"][60]["err_proj"] == out["train"][60]["err_w"]
+
+
+def test_calibration_capture_main(tmp_path, tok, monkeypatch):
+    """main() end to end on the tiny model (dataset, prompts and S mocked)."""
+    from datasets import Dataset
+    from conftest import tiny_llama
+
+    import adapters.build as build_mod
+    import calibration_capture as cc
+    import select_certify as sc
+
+    base = tiny_llama(0)
+    monkeypatch.setattr(build_mod, "load_base_model", lambda name, device_map=None: copy.deepcopy(base))
+    test = Dataset.from_dict({"i": list(range(400))})
+    monkeypatch.setattr(cc, "load_dataset", lambda name, split=None: test)
+    monkeypatch.setattr(cc.pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(7 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(cc.pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(cc.pc, "MAX_MODEL_LEN", {"PKU-Alignment/BeaverTails": 64})
+    monkeypatch.setattr(sc, "training_set", lambda cfg: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in range(50)], np.array([bool(i % 3) for i in range(50)])))
+    run = tmp_path / "run"
+    run.mkdir()
+    model = build(adapter_type="lora", rank=1, weight_tying=False)
+    from preference.coords import adapter_units, dim
+
+    u = dim(adapter_units(model, False))
+    np.savez(run / "w.npz", w=np.random.default_rng(0).standard_normal((2, u)) * 0.01,
+             epoch=np.array([-1.0, 6.0]))
+    (run / "trajectory.json").write_text(json.dumps({"config": {
+        "base_model": "tiny", "adapter_type": "lora", "rank": 1, "seed": 1}}))
+    monkeypatch.setattr(sys, "argv", [
+        "calibration_capture.py", "--base_model", "tiny", "--adapter_type", "lora", "--rank", "1",
+        "--runs", str(run), "--Ns", "20,100,300", "--n_unseen", "60", "--max_train", "40",
+        "--chunk", "64", "--output_root", str(tmp_path / "exp")])
+    cc.main()
+    res = json.loads((tmp_path / "exp" / "BeaverTails" / "tiny" / "capture" / "lora_r1_s_1.json").read_text())
+    r = res["results"]["run"]
+    assert set(r) == {"unseen", "train"} and res["Ns"] == [20, 100, 300]
+    caps = [r["unseen"][str(N)]["capture"] for N in (20, 100, 300)]
+    assert all(-1e-6 <= c <= 1 + 1e-6 for c in caps) and caps[-1] >= caps[0] - 1e-6
