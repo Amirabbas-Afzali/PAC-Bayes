@@ -452,3 +452,47 @@ def test_small_dataset_path(tmp_path, tok, monkeypatch, traj):
     p = json.loads((out / "preserve.json").read_text())
     assert p["m"] == 25  # D's fresh prompts: the test split
     assert cal_seen and set(cal_seen) == {"other/Dataset"}
+
+
+def test_chain_rule_pilot_main(tmp_path, tok, monkeypatch):
+    """chain_rule_pilot on the tiny model: A/B split, A-gradients at (A0, B) are non-zero (unlike at
+    pi_ref), and the output has the capture curves."""
+    from datasets import Dataset
+    from conftest import tiny_llama
+
+    import adapters.build as build_mod
+    import chain_rule_pilot as cr
+    from preference.coords import adapter_units, dim, origin_fingerprint
+
+    base = tiny_llama(0)
+    monkeypatch.setattr(build_mod, "load_base_model", lambda name, device_map=None: copy.deepcopy(base))
+    model = build(adapter_type="lora", rank=1, weight_tying=False)
+    units = adapter_units(model, False)
+    a_idx, b_idx = cr.split_lora(units)
+    assert len(a_idx) + len(b_idx) == dim(units) and len(a_idx) and len(b_idx)
+    rng = np.random.default_rng(0)
+    w = rng.standard_normal(dim(units)) * 0.05
+    run = tmp_path / "run"
+    run.mkdir()
+    np.savez(run / "w.npz", w=np.stack([np.zeros_like(w), w]), epoch=np.array([-1.0, 6.0]))
+    (run / "trajectory.json").write_text(json.dumps({"config": {
+        "base_model": "tiny", "adapter_type": "lora", "rank": 1, "seed": 1, "svd_rank": 4,
+        "weight_tying": False, "dataset_name": "PKU-Alignment/BeaverTails",
+        "origin_fp": origin_fingerprint(units)}}))
+    monkeypatch.setattr(cr.pc, "build_adapter", lambda *a, **k: copy.deepcopy(model))
+    test = Dataset.from_dict({"i": list(range(300))})
+    monkeypatch.setattr(cr, "load_dataset", lambda name, split=None: test)
+    monkeypatch.setattr(cr.pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(7 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(cr.pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(cr.pc, "MAX_MODEL_LEN", {"PKU-Alignment/BeaverTails": 64})
+    monkeypatch.setattr(cr, "training_set", lambda cfg: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in range(50)], np.array([bool(i % 3) for i in range(50)])))
+    monkeypatch.setattr(sys, "argv", ["chain_rule_pilot.py", "--traj_dir", str(run), "--Ns", "20,200",
+                                      "--n_unseen", "40", "--max_train", "30", "--chunk", "64"])
+    cr.main()
+    out = json.loads((run / "chain_rule_pilot.json").read_text())
+    assert out["u_A"] == len(a_idx) and out["Ns"] == [20, 200]
+    r = out["results"]
+    assert all(0 <= r[s]["200"]["err_w"] <= 1 for s in ("unseen", "train"))
+    assert r["unseen"]["200"]["capture"] >= r["unseen"]["20"]["capture"] - 1e-6
