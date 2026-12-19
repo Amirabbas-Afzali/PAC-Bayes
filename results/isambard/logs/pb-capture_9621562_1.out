@@ -1,0 +1,129 @@
+Job 9621885 (pb-capture) started on nid010135 at Sat Dec 19 10:51:41 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+loraxs_r8: runs experiments/BeaverTails/Llama-Guard-3-1B/sweep/loraxs_r8_n_8000_e6_s_1 experiments/BeaverTails/Llama-Guard-3-1B/sweep/loraxs_r8_n_24984_e6_s_1
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [cal] 256/16000
+  [cal] 512/16000
+  [cal] 768/16000
+  [cal] 1024/16000
+  [cal] 1280/16000
+  [cal] 1536/16000
+  [cal] 1792/16000
+  [cal] 2048/16000
+  [cal] 2304/16000
+  [cal] 2560/16000
+  [cal] 2816/16000
+  [cal] 3072/16000
+  [cal] 3328/16000
+  [cal] 3584/16000
+  [cal] 3840/16000
+  [cal] 4096/16000
+  [cal] 4352/16000
+  [cal] 4608/16000
+  [cal] 4864/16000
+  [cal] 5120/16000
+  [cal] 5376/16000
+  [cal] 5632/16000
+  [cal] 5888/16000
+  [cal] 6144/16000
+  [cal] 6400/16000
+  [cal] 6656/16000
+  [cal] 6912/16000
+  [cal] 7168/16000
+  [cal] 7424/16000
+  [cal] 7680/16000
+  [cal] 7936/16000
+  [cal] 8192/16000
+  [cal] 8448/16000
+  [cal] 8704/16000
+  [cal] 8960/16000
+  [cal] 9216/16000
+  [cal] 9472/16000
+  [cal] 9728/16000
+  [cal] 9984/16000
+  [cal] 10240/16000
+  [cal] 10496/16000
+  [cal] 10752/16000
+  [cal] 11008/16000
+  [cal] 11264/16000
+  [cal] 11520/16000
+  [cal] 11776/16000
+  [cal] 12032/16000
+  [cal] 12288/16000
+  [cal] 12544/16000
+  [cal] 12800/16000
+  [cal] 13056/16000
+  [cal] 13312/16000
+  [cal] 13568/16000
+  [cal] 13824/16000
+  [cal] 14080/16000
+  [cal] 14336/16000
+  [cal] 14592/16000
+  [cal] 14848/16000
+  [cal] 15104/16000
+  [cal] 15360/16000
+  [cal] 15616/16000
+  [cal] 15872/16000
+  [cal] 16000/16000
+  [unseen] 256/1000
+  [unseen] 512/1000
+  [unseen] 768/1000
+  [unseen] 1000/1000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:loraxs_r8_n_8000_e6_s_1] 256/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 512/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 768/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 1024/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 1280/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 1536/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 1792/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 2048/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 2304/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 2560/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 2816/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 3072/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 3328/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 3584/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 3840/4000
+  [train:loraxs_r8_n_8000_e6_s_1] 4000/4000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:loraxs_r8_n_24984_e6_s_1] 256/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 512/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 768/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 1024/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 1280/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 1536/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 1792/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 2048/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 2304/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 2560/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 2816/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 3072/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 3328/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 3584/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 3840/4000
+  [train:loraxs_r8_n_24984_e6_s_1] 4000/4000
+[train:loraxs_r8_n_8000_e6_s_1] N    250 rank    175 | unseen capture 0.897 err proj 0.212 (w 0.203) | train capture 0.906 err proj 0.214 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N    500 rank    357 | unseen capture 0.957 err proj 0.204 (w 0.203) | train capture 0.956 err proj 0.197 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N   1000 rank    724 | unseen capture 0.982 err proj 0.202 (w 0.203) | train capture 0.980 err proj 0.195 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N   2000 rank   1469 | unseen capture 0.994 err proj 0.201 (w 0.203) | train capture 0.994 err proj 0.196 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N   4000 rank   2929 | unseen capture 0.999 err proj 0.202 (w 0.203) | train capture 0.998 err proj 0.193 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N   8000 rank   5754 | unseen capture 1.000 err proj 0.203 (w 0.203) | train capture 1.000 err proj 0.191 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_8000_e6_s_1] N  16000 rank   9676 | unseen capture 1.000 err proj 0.201 (w 0.203) | train capture 1.000 err proj 0.191 (w 0.191, ref 0.297)
+[train:loraxs_r8_n_24984_e6_s_1] N    250 rank    175 | unseen capture 0.802 err proj 0.213 (w 0.204) | train capture 0.806 err proj 0.220 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N    500 rank    357 | unseen capture 0.915 err proj 0.209 (w 0.204) | train capture 0.913 err proj 0.211 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N   1000 rank    724 | unseen capture 0.956 err proj 0.202 (w 0.204) | train capture 0.957 err proj 0.210 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N   2000 rank   1469 | unseen capture 0.989 err proj 0.203 (w 0.204) | train capture 0.989 err proj 0.203 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N   4000 rank   2929 | unseen capture 0.997 err proj 0.203 (w 0.204) | train capture 0.997 err proj 0.201 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N   8000 rank   5754 | unseen capture 1.000 err proj 0.207 (w 0.204) | train capture 1.000 err proj 0.200 (w 0.201, ref 0.292)
+[train:loraxs_r8_n_24984_e6_s_1] N  16000 rank   9676 | unseen capture 1.000 err proj 0.203 (w 0.204) | train capture 1.000 err proj 0.200 (w 0.201, ref 0.292)
+-> experiments/BeaverTails/Llama-Guard-3-1B/capture/loraxs_r8_s_1.json
+Job finished at Sat Dec 19 11:39:29 UTC 2026

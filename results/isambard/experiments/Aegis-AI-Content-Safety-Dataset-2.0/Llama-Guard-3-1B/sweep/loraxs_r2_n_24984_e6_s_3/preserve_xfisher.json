@@ -1,0 +1,83 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/loraxs_r2_n_24984_e6_s_3",
+  "taus": "0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_xfisher.json",
+  "out_name": "preserve_xfisher.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "lora_xs",
+  "rank": 2,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 24984,
+  "subsample_seed": 2,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 3,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r2_s_3",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments"
+ },
+ "fisher_dir": "experiments/BeaverTails/Llama-Guard-3-1B/fisher/loraxs_r2_s_3",
+ "n": 24984,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.18367755363432597,
+  "heldout_risk": 0.195
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.375,
+   "damp": 0.01,
+   "s": 0.01778279410038923,
+   "nonzero": 170,
+   "nonzero_res": 0,
+   "code": 496.4822537297321,
+   "pred_train": 0.19028178033941723,
+   "train_risk": 0.18904098623118795,
+   "heldout_risk": 0.1955,
+   "kl_true": 0.8649900805175268,
+   "B": 0.2750208483221714,
+   "D": {
+    "500": {
+     "disagreement": 0.038,
+     "D": 0.06586947603090268
+    },
+    "1000": {
+     "disagreement": 0.05,
+     "D": 0.07095643276593365
+    },
+    "2000": {
+     "disagreement": 0.0515,
+     "D": 0.06603491353922207
+    }
+   },
+   "B_plus_D": 0.34105576186139347,
+   "heldout_loss_vs_deployed": 0.0005000000000000004,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.043747998719180274
+  }
+ ]
+}

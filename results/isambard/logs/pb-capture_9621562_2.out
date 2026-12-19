@@ -1,0 +1,98 @@
+Job 9621886 (pb-capture) started on nid010145 at Sat Dec 19 10:51:45 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+vera_r256: runs experiments/BeaverTails/Llama-Guard-3-1B/sweep/vera_r256_n_8000_e6_s_1 experiments/BeaverTails/Llama-Guard-3-1B/sweep/vera_r256_n_24984_e6_s_1
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/peft/tuners/vera/config.py:158: UserWarning: Specified to not save vera_A and vera_B within the state dictionary, instead they will be restored using the PRNG key store in `config.projection_prng_key`. Consider setting `config.save_projection` to `True` to guarantee restoring the checkpoint correctly on all system configurations.
+  warnings.warn(
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [cal] 256/8000
+  [cal] 512/8000
+  [cal] 768/8000
+  [cal] 1024/8000
+  [cal] 1280/8000
+  [cal] 1536/8000
+  [cal] 1792/8000
+  [cal] 2048/8000
+  [cal] 2304/8000
+  [cal] 2560/8000
+  [cal] 2816/8000
+  [cal] 3072/8000
+  [cal] 3328/8000
+  [cal] 3584/8000
+  [cal] 3840/8000
+  [cal] 4096/8000
+  [cal] 4352/8000
+  [cal] 4608/8000
+  [cal] 4864/8000
+  [cal] 5120/8000
+  [cal] 5376/8000
+  [cal] 5632/8000
+  [cal] 5888/8000
+  [cal] 6144/8000
+  [cal] 6400/8000
+  [cal] 6656/8000
+  [cal] 6912/8000
+  [cal] 7168/8000
+  [cal] 7424/8000
+  [cal] 7680/8000
+  [cal] 7936/8000
+  [cal] 8000/8000
+  [unseen] 256/1000
+  [unseen] 512/1000
+  [unseen] 768/1000
+  [unseen] 1000/1000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:vera_r256_n_8000_e6_s_1] 256/4000
+  [train:vera_r256_n_8000_e6_s_1] 512/4000
+  [train:vera_r256_n_8000_e6_s_1] 768/4000
+  [train:vera_r256_n_8000_e6_s_1] 1024/4000
+  [train:vera_r256_n_8000_e6_s_1] 1280/4000
+  [train:vera_r256_n_8000_e6_s_1] 1536/4000
+  [train:vera_r256_n_8000_e6_s_1] 1792/4000
+  [train:vera_r256_n_8000_e6_s_1] 2048/4000
+  [train:vera_r256_n_8000_e6_s_1] 2304/4000
+  [train:vera_r256_n_8000_e6_s_1] 2560/4000
+  [train:vera_r256_n_8000_e6_s_1] 2816/4000
+  [train:vera_r256_n_8000_e6_s_1] 3072/4000
+  [train:vera_r256_n_8000_e6_s_1] 3328/4000
+  [train:vera_r256_n_8000_e6_s_1] 3584/4000
+  [train:vera_r256_n_8000_e6_s_1] 3840/4000
+  [train:vera_r256_n_8000_e6_s_1] 4000/4000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:vera_r256_n_24984_e6_s_1] 256/4000
+  [train:vera_r256_n_24984_e6_s_1] 512/4000
+  [train:vera_r256_n_24984_e6_s_1] 768/4000
+  [train:vera_r256_n_24984_e6_s_1] 1024/4000
+  [train:vera_r256_n_24984_e6_s_1] 1280/4000
+  [train:vera_r256_n_24984_e6_s_1] 1536/4000
+  [train:vera_r256_n_24984_e6_s_1] 1792/4000
+  [train:vera_r256_n_24984_e6_s_1] 2048/4000
+  [train:vera_r256_n_24984_e6_s_1] 2304/4000
+  [train:vera_r256_n_24984_e6_s_1] 2560/4000
+  [train:vera_r256_n_24984_e6_s_1] 2816/4000
+  [train:vera_r256_n_24984_e6_s_1] 3072/4000
+  [train:vera_r256_n_24984_e6_s_1] 3328/4000
+  [train:vera_r256_n_24984_e6_s_1] 3584/4000
+  [train:vera_r256_n_24984_e6_s_1] 3840/4000
+  [train:vera_r256_n_24984_e6_s_1] 4000/4000
+[train:vera_r256_n_8000_e6_s_1] N    250 rank    214 | unseen capture 0.867 err proj 0.236 (w 0.219) | train capture 0.845 err proj 0.256 (w 0.223, ref 0.297)
+[train:vera_r256_n_8000_e6_s_1] N    500 rank    433 | unseen capture 0.900 err proj 0.229 (w 0.219) | train capture 0.882 err proj 0.254 (w 0.223, ref 0.297)
+[train:vera_r256_n_8000_e6_s_1] N   1000 rank    868 | unseen capture 0.931 err proj 0.226 (w 0.219) | train capture 0.911 err proj 0.248 (w 0.223, ref 0.297)
+[train:vera_r256_n_8000_e6_s_1] N   2000 rank   1718 | unseen capture 0.968 err proj 0.215 (w 0.219) | train capture 0.949 err proj 0.239 (w 0.223, ref 0.297)
+[train:vera_r256_n_8000_e6_s_1] N   4000 rank   3393 | unseen capture 0.990 err proj 0.217 (w 0.219) | train capture 0.972 err proj 0.236 (w 0.223, ref 0.297)
+[train:vera_r256_n_8000_e6_s_1] N   8000 rank   6721 | unseen capture 0.997 err proj 0.217 (w 0.219) | train capture 0.982 err proj 0.233 (w 0.223, ref 0.297)
+[train:vera_r256_n_24984_e6_s_1] N    250 rank    214 | unseen capture 0.855 err proj 0.234 (w 0.218) | train capture 0.846 err proj 0.248 (w 0.224, ref 0.292)
+[train:vera_r256_n_24984_e6_s_1] N    500 rank    433 | unseen capture 0.888 err proj 0.224 (w 0.218) | train capture 0.877 err proj 0.242 (w 0.224, ref 0.292)
+[train:vera_r256_n_24984_e6_s_1] N   1000 rank    868 | unseen capture 0.919 err proj 0.225 (w 0.218) | train capture 0.907 err proj 0.239 (w 0.224, ref 0.292)
+[train:vera_r256_n_24984_e6_s_1] N   2000 rank   1718 | unseen capture 0.967 err proj 0.219 (w 0.218) | train capture 0.955 err proj 0.235 (w 0.224, ref 0.292)
+[train:vera_r256_n_24984_e6_s_1] N   4000 rank   3393 | unseen capture 0.990 err proj 0.219 (w 0.218) | train capture 0.979 err proj 0.233 (w 0.224, ref 0.292)
+[train:vera_r256_n_24984_e6_s_1] N   8000 rank   6721 | unseen capture 0.997 err proj 0.217 (w 0.218) | train capture 0.986 err proj 0.231 (w 0.224, ref 0.292)
+-> experiments/BeaverTails/Llama-Guard-3-1B/capture/vera_r256_s_1.json
+Job finished at Sat Dec 19 11:28:31 UTC 2026

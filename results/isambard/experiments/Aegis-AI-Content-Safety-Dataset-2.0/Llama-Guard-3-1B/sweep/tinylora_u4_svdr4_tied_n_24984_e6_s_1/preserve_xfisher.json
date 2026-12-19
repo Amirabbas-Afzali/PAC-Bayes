@@ -1,0 +1,84 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/tinylora_u4_svdr4_tied_n_24984_e6_s_1",
+  "taus": "0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_xfisher.json",
+  "out_name": "preserve_xfisher.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "tiny_lora",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": true,
+  "n_train": 24984,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/tinylora_u4_svdr4_tied_s_1",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/BeaverTails/Llama-Guard-3-1B/fisher/tinylora_u4_svdr4_tied_s_1",
+ "n": 24984,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.24751841178354148,
+  "heldout_risk": 0.2545
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.375,
+   "damp": 0.001,
+   "s": 0.05623413251903491,
+   "nonzero": 39,
+   "nonzero_res": 0,
+   "code": 108.41376370711455,
+   "pred_train": 0.2457572846621838,
+   "train_risk": 0.28970541146333656,
+   "heldout_risk": 0.292,
+   "kl_true": 0.4088669675100385,
+   "B": 0.3338453955853481,
+   "D": {
+    "500": {
+     "disagreement": 0.172,
+     "D": 0.22094005679436302
+    },
+    "1000": {
+     "disagreement": 0.188,
+     "D": 0.22304636857905283
+    },
+    "2000": {
+     "disagreement": 0.1765,
+     "D": 0.20043543913306838
+    }
+   },
+   "B_plus_D": 0.5342808347184165,
+   "heldout_loss_vs_deployed": 0.03749999999999998,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.0947006083893692
+  }
+ ]
+}

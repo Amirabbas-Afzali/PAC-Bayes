@@ -1,0 +1,96 @@
+Job 9621562 (pb-capture) started on nid010844 at Sat Dec 19 10:52:01 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+lora_r1: runs experiments/BeaverTails/Llama-Guard-3-1B/sweep/lora_r1_n_8000_e6_s_1 experiments/BeaverTails/Llama-Guard-3-1B/sweep/lora_r1_n_24984_e6_s_1
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [cal] 256/8000
+  [cal] 512/8000
+  [cal] 768/8000
+  [cal] 1024/8000
+  [cal] 1280/8000
+  [cal] 1536/8000
+  [cal] 1792/8000
+  [cal] 2048/8000
+  [cal] 2304/8000
+  [cal] 2560/8000
+  [cal] 2816/8000
+  [cal] 3072/8000
+  [cal] 3328/8000
+  [cal] 3584/8000
+  [cal] 3840/8000
+  [cal] 4096/8000
+  [cal] 4352/8000
+  [cal] 4608/8000
+  [cal] 4864/8000
+  [cal] 5120/8000
+  [cal] 5376/8000
+  [cal] 5632/8000
+  [cal] 5888/8000
+  [cal] 6144/8000
+  [cal] 6400/8000
+  [cal] 6656/8000
+  [cal] 6912/8000
+  [cal] 7168/8000
+  [cal] 7424/8000
+  [cal] 7680/8000
+  [cal] 7936/8000
+  [cal] 8000/8000
+  [unseen] 256/1000
+  [unseen] 512/1000
+  [unseen] 768/1000
+  [unseen] 1000/1000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:lora_r1_n_8000_e6_s_1] 256/4000
+  [train:lora_r1_n_8000_e6_s_1] 512/4000
+  [train:lora_r1_n_8000_e6_s_1] 768/4000
+  [train:lora_r1_n_8000_e6_s_1] 1024/4000
+  [train:lora_r1_n_8000_e6_s_1] 1280/4000
+  [train:lora_r1_n_8000_e6_s_1] 1536/4000
+  [train:lora_r1_n_8000_e6_s_1] 1792/4000
+  [train:lora_r1_n_8000_e6_s_1] 2048/4000
+  [train:lora_r1_n_8000_e6_s_1] 2304/4000
+  [train:lora_r1_n_8000_e6_s_1] 2560/4000
+  [train:lora_r1_n_8000_e6_s_1] 2816/4000
+  [train:lora_r1_n_8000_e6_s_1] 3072/4000
+  [train:lora_r1_n_8000_e6_s_1] 3328/4000
+  [train:lora_r1_n_8000_e6_s_1] 3584/4000
+  [train:lora_r1_n_8000_e6_s_1] 3840/4000
+  [train:lora_r1_n_8000_e6_s_1] 4000/4000
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [train:lora_r1_n_24984_e6_s_1] 256/4000
+  [train:lora_r1_n_24984_e6_s_1] 512/4000
+  [train:lora_r1_n_24984_e6_s_1] 768/4000
+  [train:lora_r1_n_24984_e6_s_1] 1024/4000
+  [train:lora_r1_n_24984_e6_s_1] 1280/4000
+  [train:lora_r1_n_24984_e6_s_1] 1536/4000
+  [train:lora_r1_n_24984_e6_s_1] 1792/4000
+  [train:lora_r1_n_24984_e6_s_1] 2048/4000
+  [train:lora_r1_n_24984_e6_s_1] 2304/4000
+  [train:lora_r1_n_24984_e6_s_1] 2560/4000
+  [train:lora_r1_n_24984_e6_s_1] 2816/4000
+  [train:lora_r1_n_24984_e6_s_1] 3072/4000
+  [train:lora_r1_n_24984_e6_s_1] 3328/4000
+  [train:lora_r1_n_24984_e6_s_1] 3584/4000
+  [train:lora_r1_n_24984_e6_s_1] 3840/4000
+  [train:lora_r1_n_24984_e6_s_1] 4000/4000
+[train:lora_r1_n_8000_e6_s_1] N    250 rank    208 | unseen capture 0.852 err proj 0.257 (w 0.243) | train capture 0.853 err proj 0.272 (w 0.257, ref 0.297)
+[train:lora_r1_n_8000_e6_s_1] N    500 rank    428 | unseen capture 0.886 err proj 0.259 (w 0.243) | train capture 0.884 err proj 0.270 (w 0.257, ref 0.297)
+[train:lora_r1_n_8000_e6_s_1] N   1000 rank    862 | unseen capture 0.922 err proj 0.254 (w 0.243) | train capture 0.920 err proj 0.267 (w 0.257, ref 0.297)
+[train:lora_r1_n_8000_e6_s_1] N   2000 rank   1708 | unseen capture 0.964 err proj 0.249 (w 0.243) | train capture 0.956 err proj 0.264 (w 0.257, ref 0.297)
+[train:lora_r1_n_8000_e6_s_1] N   4000 rank   3381 | unseen capture 0.984 err proj 0.246 (w 0.243) | train capture 0.975 err proj 0.262 (w 0.257, ref 0.297)
+[train:lora_r1_n_8000_e6_s_1] N   8000 rank   6703 | unseen capture 0.993 err proj 0.243 (w 0.243) | train capture 0.984 err proj 0.259 (w 0.257, ref 0.297)
+[train:lora_r1_n_24984_e6_s_1] N    250 rank    208 | unseen capture 0.844 err proj 0.255 (w 0.245) | train capture 0.837 err proj 0.262 (w 0.249, ref 0.292)
+[train:lora_r1_n_24984_e6_s_1] N    500 rank    428 | unseen capture 0.892 err proj 0.255 (w 0.245) | train capture 0.885 err proj 0.260 (w 0.249, ref 0.292)
+[train:lora_r1_n_24984_e6_s_1] N   1000 rank    862 | unseen capture 0.929 err proj 0.250 (w 0.245) | train capture 0.921 err proj 0.257 (w 0.249, ref 0.292)
+[train:lora_r1_n_24984_e6_s_1] N   2000 rank   1708 | unseen capture 0.961 err proj 0.248 (w 0.245) | train capture 0.952 err proj 0.254 (w 0.249, ref 0.292)
+[train:lora_r1_n_24984_e6_s_1] N   4000 rank   3381 | unseen capture 0.981 err proj 0.250 (w 0.245) | train capture 0.970 err proj 0.253 (w 0.249, ref 0.292)
+[train:lora_r1_n_24984_e6_s_1] N   8000 rank   6703 | unseen capture 0.990 err proj 0.246 (w 0.245) | train capture 0.980 err proj 0.252 (w 0.249, ref 0.292)
+-> experiments/BeaverTails/Llama-Guard-3-1B/capture/lora_r1_s_1.json
+Job finished at Sat Dec 19 11:24:09 UTC 2026
