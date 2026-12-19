@@ -335,3 +335,77 @@ def test_calibration_capture_main(tmp_path, tok, monkeypatch):
     assert set(r) == {"unseen", "train"} and res["Ns"] == [20, 100, 300]
     caps = [r["unseen"][str(N)]["capture"] for N in (20, 100, 300)]
     assert all(-1e-6 <= c <= 1 + 1e-6 for c in caps) and caps[-1] >= caps[0] - 1e-6
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_frame_projection(adapter_type, rank):
+    """An update already in a LoRA-XS frame is recovered exactly by projecting onto that frame; a
+    LoRA / VeRA update keeps a share in (0, 1) and the projection is the least-squares fit."""
+    import frame_projection as fp
+    from preference.coords import adapter_units, set_w
+
+    xs = build(adapter_type="lora_xs", rank=4, weight_tying=False, dtype=torch.float32)
+    ux = adapter_units(xs, False)
+    set_w(ux, torch.randn(sum(p.numel() for _, p in ux), dtype=torch.float64))
+    d_in = fp.deltas(xs)
+    same = build(adapter_type="lora_xs", rank=4, weight_tying=False, dtype=torch.float32)
+    assert fp.project_onto_frame(d_in, same)["frob_share"] == pytest.approx(1.0, abs=1e-6)
+    got = fp.deltas(same)
+    assert all(torch.allclose(got[k], d_in[k], atol=1e-5 * float(d_in[k].abs().max())) for k in d_in)
+
+    src = build(adapter_type=adapter_type, rank=rank, weight_tying=False, dtype=torch.float32)
+    units = adapter_units(src, False)
+    set_w(units, torch.randn(sum(p.numel() for _, p in units), dtype=torch.float64) * 0.1)
+    dW = fp.deltas(src)
+    assert len(dW) == 21 and all(float(v.abs().max()) > 0 for v in dW.values())
+    low = build(adapter_type="lora_xs", rank=2, weight_tying=False, dtype=torch.float32)
+    share = fp.project_onto_frame(dW, low)["frob_share"]
+    assert 0 < share < 1
+    # least squares: perturbing any latent map can only increase the residual
+    got = fp.deltas(low)
+    res = sum(float(((got[k] - dW[k]) ** 2).sum()) for k in dW)
+    mod = [m for _, m in low.named_modules() if hasattr(m, "default_lora_latent_mapping")][0]
+    with torch.no_grad():
+        mod.default_lora_latent_mapping.weight.add_(1e-3)
+    got2 = fp.deltas(low)
+    assert sum(float(((got2[k] - dW[k]) ** 2).sum()) for k in dW) >= res - 1e-9
+
+
+def test_frame_projection_main(tmp_path, tok, monkeypatch, traj):
+    """main() on a LoRA trajectory: projections onto r = 2 and 4 frames, evaluated and saved."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type="lora", rank=1, dense_max=50)
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    for m in ("project_certify", "select_certify", "frame_projection"):
+        sys.modules.pop(m, None)
+    import frame_projection as fp
+    import project_certify as pc
+
+    def fake_build(base_model, adapter_type, lora_rank, alpha, seed, u=None, tying=False, **kw):
+        if adapter_type == "lora":
+            return copy.deepcopy(base)
+        return build(adapter_type=adapter_type, rank=lora_rank, weight_tying=False, dtype=torch.float32)
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(pc, "build_adapter", fake_build)
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 212))}))
+    monkeypatch.setattr(sys, "argv", ["frame_projection.py", "--traj_dir", str(out), "--ranks", "2,4",
+                                      "--max_heldout", "30"])
+    fp.main()
+    p = json.loads((out / "projection.json").read_text())
+    for r in ("2", "4"):
+        q = p["projections"][r]
+        assert 0 < q["frob_share"] <= 1 and 0 <= q["train_risk"] <= 1 and q["modules"] == 21
+        assert np.load(out / f"projected_loraxs_r{r}.npz")["w"].shape == (q["u"],)
+    assert p["projections"]["4"]["frob_share"] >= p["projections"]["2"]["frob_share"] - 1e-9
