@@ -409,3 +409,46 @@ def test_frame_projection_main(tmp_path, tok, monkeypatch, traj):
         assert 0 < q["frob_share"] <= 1 and 0 <= q["train_risk"] <= 1 and q["modules"] == 21
         assert np.load(out / f"projected_loraxs_r{r}.npz")["w"].shape == (q["u"],)
     assert p["projections"]["4"]["frob_share"] >= p["projections"]["2"]["frob_share"] - 1e-9
+
+
+def test_small_dataset_path(tmp_path, tok, monkeypatch, traj):
+    """--heldout_source test and --cal_dataset: held-out error and D's fresh prompts come from the
+    test split, KL prompts from another dataset; certified with a Fisher of the same frame."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type="lora_xs", rank=2,
+                          extra=["--heldout_source", "test", "--cal_dataset", "other/Dataset"])
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    assert res["config"]["heldout_source"] == "test" and res["config"]["cal_dataset"] == "other/Dataset"
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    for m in ("project_certify", "select_certify", "preserve_certify"):
+        sys.modules.pop(m, None)
+    import preserve_certify as pv
+    import project_certify as pc
+    import select_certify as sc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    cal_seen = []
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    test = Dataset.from_dict({"i": list(range(100, 125))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, test))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration", lambda name, n, seed: (
+        cal_seen.append(name), Dataset.from_dict({"i": list(range(200, 212))}))[1])
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    monkeypatch.setattr(sys, "argv", ["select_certify.py", "--traj_dir", str(out), "--max_heldout",
+                                      "30", "--gammas", "0.5", "--s_grid", "0.001,0.1"])
+    sc.main()
+    sel = json.loads((out / "select.json").read_text())
+    assert sel["n_heldout"] == 25  # the whole test split
+    monkeypatch.setattr(sys, "argv", ["preserve_certify.py", "--traj_dir", str(out), "--taus", "0.05",
+                                      "--m", "1000", "--ms_report", "10", "--max_heldout", "30"])
+    pv.main()
+    p = json.loads((out / "preserve.json").read_text())
+    assert p["m"] == 25  # D's fresh prompts: the test split
+    assert cal_seen and set(cal_seen) == {"other/Dataset"}

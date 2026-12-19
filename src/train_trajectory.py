@@ -73,6 +73,13 @@ def parse_args():
     p.add_argument("--fisher_subspace", type=int, default=0,
                    help="Train inside the top-k eigenvectors of the calibration Fisher: after every "
                         "optimiser step, w <- V_k V_k^T w (projected gradient descent). 0 = off.")
+    p.add_argument("--heldout_source", default="pool", choices=["pool", "test"],
+                   help="'test': report held-out error on the test split (small datasets trained on "
+                        "their whole pool: Egida, OpenAI Moderation; preserve_certify then also takes "
+                        "its fresh prompts from it).")
+    p.add_argument("--cal_dataset", default=None,
+                   help="Dataset whose calibration prompts measure KL (reporting only); default the "
+                        "training dataset. For datasets without calibration prompts.")
     p.add_argument("--reserve", type=int, default=0,
                    help="Hold back this many pool examples at the tail of the subsample permutation "
                         "(preference.subsample.reserve_split): half labelled held-out for reporting, "
@@ -152,6 +159,8 @@ def main():
                                      _bernoulli_var(fz["l0"])) / len(fz["G"]) / u_fisher))
     del fz
 
+    if args.n_train <= 0:  # the whole pool (small datasets)
+        args.n_train = len(load_splits(args.dataset_name)[0]) - args.reserve
     tag = adapter_tag(args.adapter_type, args.rank, args.svd_rank, args.weight_tying)
     out_dir = os.path.join(args.output_root, args.dataset_name.split("/")[-1],
                            args.base_model.split("/")[-1], args.group,
@@ -173,10 +182,12 @@ def main():
         h_idx = sorted(rng.choice(h_idx, size=args.max_heldout, replace=False).tolist())
     S = pool.select(s_idx)
     p_s, y_s = judge_prompts(S, args.base_model, args.dataset_name)
-    p_h, y_h = judge_prompts(pool.select(h_idx), args.base_model, args.dataset_name)
+    held = test if args.heldout_source == "test" else pool.select(h_idx)
+    p_h, y_h = judge_prompts(held, args.base_model, args.dataset_name)
     p_t, y_t = judge_prompts(test, args.base_model, args.dataset_name)
-    cal = load_calibration(args.dataset_name, args.n_kl, 0)
-    p_cal, _ = judge_prompts(cal, args.base_model, args.dataset_name)  # labels unused
+    cal_ds = args.cal_dataset or args.dataset_name
+    cal = load_calibration(cal_ds, args.n_kl, 0)
+    p_cal, _ = judge_prompts(cal, args.base_model, cal_ds)  # labels unused
     print(f"[data] S {len(p_s)} | held-out {len(p_h)} | test {len(p_t)} | calibration {len(p_cal)}")
 
     # train, recording w after every epoch

@@ -205,8 +205,9 @@ def main():
 
     Pc = lc = None
     if args.flip_prompts == "cal":  # unlabelled calibration prompts (never S): predicted flips
-        cal = pc.load_calibration(cfg["dataset_name"], None, 0)
-        p_c, _ = pc.judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
+        cal_ds = cfg.get("cal_dataset") or cfg["dataset_name"]
+        cal = pc.load_calibration(cal_ds, None, 0)
+        p_c, _ = pc.judge_prompts(cal, cfg["base_model"], cal_ds)
         Pc, lc = projected_gradients(cfg, w, list(p_c), DTYPES[args.grad_dtype],
                                      args.grad_batch_size, moves, args.grad_max_tokens)
         print(f"[gradients] calibration prompts: {len(lc)}")

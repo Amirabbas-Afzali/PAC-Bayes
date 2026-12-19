@@ -126,13 +126,21 @@ def setup_evaluation(cfg: dict, u: int, max_heldout: int, n_kl: int, batch_size:
     held-out pool examples; KL is measured on n_kl calibration prompts.
     """
     # the same S as the trajectory; held-out: a seeded random subset of the trajectory's held-out set
-    pool, _ = load_splits(cfg["dataset_name"])
+    pool, test = load_splits(cfg["dataset_name"])
     s_idx = subsample_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
-    h_idx = reporting_heldout(cfg, len(pool), max_heldout)
     p_s, y_s = judge_prompts(pool.select(s_idx), cfg["base_model"], cfg["dataset_name"])
-    p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
-    cal = load_calibration(cfg["dataset_name"], n_kl, 0)
-    p_c, _ = judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])
+    if cfg.get("heldout_source") == "test":  # small datasets trained on their whole pool
+        h_ds = test
+        if max_heldout and max_heldout < len(test):
+            h_ds = test.select(sorted(np.random.default_rng(54321).choice(
+                len(test), size=max_heldout, replace=False).tolist()))
+        p_h, y_h = judge_prompts(h_ds, cfg["base_model"], cfg["dataset_name"])
+    else:
+        h_idx = reporting_heldout(cfg, len(pool), max_heldout)
+        p_h, y_h = judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
+    cal_ds = cfg.get("cal_dataset") or cfg["dataset_name"]
+    cal = load_calibration(cal_ds, n_kl, 0)
+    p_c, _ = judge_prompts(cal, cfg["base_model"], cal_ds)
     prompts = p_s + p_h
     safe = np.array(list(y_s) + list(y_h), dtype=bool)
     cut = len(p_s)

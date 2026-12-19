@@ -119,8 +119,10 @@ def main():
     half = args.delta / 2
 
     # fresh unlabelled prompts: pool examples outside S and outside the reporting held-out set
-    pool, _ = pc.load_splits(cfg["dataset_name"])
-    if cfg.get("reserve"):  # n-sweep: the reserve's second half, shared by every n
+    pool, test = pc.load_splits(cfg["dataset_name"])
+    if cfg.get("heldout_source") == "test":  # small datasets: the test split, unlabelled for D
+        pool, cand = test, list(range(len(test)))
+    elif cfg.get("reserve"):  # n-sweep: the reserve's second half, shared by every n
         cand = pc.reserve_split(len(pool), cfg["reserve"], cfg["subsample_seed"])[1]
     else:
         out_s = pc.heldout_indices(len(pool), cfg["n_train"], cfg["subsample_seed"])
