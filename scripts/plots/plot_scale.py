@@ -86,8 +86,15 @@ def value(r, n, s, kind):
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
-fig, axes = plt.subplots(2, len(RS), figsize=(1.0 + 5.4 * len(RS), 8.4), sharex=True,
-                         sharey="row", squeeze=False)
+# up to 2 adapters: one column each (bounds on top, held-out below); more: one row per adapter
+TALL = len(RS) > 2
+if TALL:
+    fig, axes_ = plt.subplots(len(RS), 2, figsize=(12.8, 1.4 + 3.5 * len(RS)), sharex=True,
+                              sharey="col", squeeze=False)
+    axes = axes_.T  # axes[i, j]: i = bound / held-out, j = adapter
+else:
+    fig, axes = plt.subplots(2, len(RS), figsize=(1.0 + 5.4 * len(RS), 8.4), sharex=True,
+                             sharey="row", squeeze=False)
 x = np.array(NS)
 for i, lines in enumerate((TOP, BOTTOM)):
     for j, r in enumerate(RS):
@@ -109,8 +116,11 @@ for i, lines in enumerate((TOP, BOTTOM)):
         if i == 0:
             ax.set_title(f"{MODEL} · {DATASET} · {TITLES.get(r, r)}", loc="left", fontsize=11.5,
                          color=INK)
-        else:
+        if (not TALL and i == 1) or (TALL and j == len(RS) - 1):
             ax.set_xlabel("Training examples n")
+        if TALL:
+            ax.set_ylabel("Certified bound" if i == 0 else "Held-out error / upper bound",
+                          color=INK, fontsize=9.5)
         ax.set_xscale("log")
         ax.set_xticks(NS)
         ax.set_xticklabels(["1k", "2k", "3k", "4k", "8k", "12k", "16k", "20k", "25k"], fontsize=8.5)
@@ -118,18 +128,21 @@ for i, lines in enumerate((TOP, BOTTOM)):
         ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
-axes[0, 0].set_ylabel("Certified bound", color=INK)
-axes[1, 0].set_ylabel("Held-out error / upper bound", color=INK)
+if not TALL:
+    axes[0, 0].set_ylabel("Certified bound", color=INK)
+    axes[1, 0].set_ylabel("Held-out error / upper bound", color=INK)
 h = [Line2D([], [], color=c, lw=2.2, ls=ls, marker="o", ms=4, mec="white", label=l)
      for _, l, c, ls in TOP + BOTTOM if not _.startswith("D")]
 h.insert(3, Line2D([], [], color=CMAP(MNORM(1000)), lw=2.2, marker="o", ms=4, mec="white",
                    label="Behavioural code (τ = 0.05), test-error upper bound"))
 fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.07, 1.0), ncol=2, frameon=False, fontsize=9.6,
            labelcolor=INK)
-W = fig.get_figwidth()
-fig.tight_layout(rect=(0, 0, 1 - 1.1 / W, 0.87))
+W, H = fig.get_figwidth(), fig.get_figheight()
+fig.tight_layout(rect=(0, 0, 1 - 1.1 / W, 1 - 1.25 / H))
 pos = axes[1, -1].get_position()
-cax = fig.add_axes([pos.x1 + 0.2 / W, pos.y0, 0.13 / W, pos.height])
+top = axes[1, 0].get_position()
+cax = (fig.add_axes([pos.x1 + 0.2 / W, pos.y0, 0.13 / W, top.y1 - pos.y0]) if TALL
+       else fig.add_axes([pos.x1 + 0.2 / W, pos.y0, 0.13 / W, pos.height]))
 cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=MNORM, cmap=CMAP), cax=cax)
 cb.set_ticks(list(MS)); cb.set_ticklabels([f"{m:,}" for m in MS]); cb.minorticks_off()
 cb.set_label("Unlabelled prompts", color=INK2)
