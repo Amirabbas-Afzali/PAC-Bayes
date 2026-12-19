@@ -13,6 +13,7 @@ Bottom: the certified loss D (kl bound on the disagreement rate at delta/2) for 
 against the trained adapter. Mean over 3 seeds; bands: min to max.
 """
 import glob
+import os
 import json
 import sys
 
@@ -33,6 +34,9 @@ ORDER = ("loraxs_r2", "loraxs_r4", "loraxs_r8", "tinylora_u4_svdr4_tied", "vera_
 TITLES = {"loraxs_r2": "LoRA-XS r = 2", "loraxs_r4": "LoRA-XS r = 4", "loraxs_r8": "LoRA-XS r = 8",
           "tinylora_u4_svdr4_tied": "TinyLoRA u = 4", "vera_r256": "VeRA r = 256", "lora_r1": "LoRA r = 1"}
 PRESERVE = sys.argv[4] if len(sys.argv) > 4 else "preserve_damped.json"
+DATASET = {"Aegis-AI-Content-Safety-Dataset-2.0": "Aegis 2.0"}.get(
+    os.path.basename(os.path.dirname(os.path.normpath(ROOT))),
+    os.path.basename(os.path.dirname(os.path.normpath(ROOT))))
 if len(sys.argv) > 3 and sys.argv[3]:
     RS = tuple(sys.argv[3].split(","))
 else:
@@ -101,7 +105,7 @@ for i, lines in enumerate((TOP, BOTTOM)):
             ax.plot(x[ok], st[ok, 0], color=col, lw=2.2, ls=ls, marker="o", ms=4, mec="white", zorder=3)
         ax.set_ylim((0.1, 1.02) if i == 0 else (0.05, 0.7))
         if i == 0:
-            ax.set_title(TITLES.get(r, r), loc="left", fontsize=11.5, color=INK)
+            ax.set_title(f"{DATASET} · {TITLES.get(r, r)}", loc="left", fontsize=11.5, color=INK)
         else:
             ax.set_xlabel("Training examples n")
         ax.set_xscale("log")
