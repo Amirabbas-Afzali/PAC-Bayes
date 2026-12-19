@@ -36,7 +36,8 @@ if [[ ! -f "$TD/w.npz" || ! -f "$TD/trajectory.json" ]]; then
 fi
 if [[ ! -f "$TD/select_damped.json" ]]; then
     uv run python src/select_certify.py --traj_dir "$TD" --exact_top 1 --grad_dtype float32 \
-        --grad_batch_size 4 --max_heldout 2000 --n_kl 256 --batch_size 16 \
+        --grad_batch_size 4 --grad_max_tokens "${GRAD_MAX_TOKENS:-4096}" \
+        --max_heldout 2000 --n_kl 256 --batch_size 16 \
         --out_name select_damped.json
 fi
 if [[ ! -f "$TD/preserve_damped.json" ]]; then

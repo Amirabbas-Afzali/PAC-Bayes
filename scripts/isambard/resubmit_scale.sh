@@ -12,6 +12,7 @@ mkdir -p logs
 S=scripts/isambard
 export ADAPTERS="${ADAPTERS:-loraxs:2 loraxs:4 loraxs:8 tinylora:4 vera:256 lora:1}"
 export VERA_LR="${VERA_LR:-4e-3}"
+export GRAD_MAX_TOKENS="${GRAD_MAX_TOKENS:-4096}"
 LIMIT="${LIMIT:-95}"; THROTTLE="${THROTTLE:-20}"; TIME="${TIME:-24:00:00}"
 EVERY="${EVERY:-900}"; MAX_TRIES="${MAX_TRIES:-3}"
 TRIES=logs/feed_tries.txt; touch "$TRIES"
@@ -19,11 +20,14 @@ SETTINGS=("meta-llama/Llama-Guard-3-1B nvidia/Aegis-AI-Content-Safety-Dataset-2.
           "Qwen/Qwen3Guard-Gen-0.6B nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
           "meta-llama/Llama-Guard-3-1B PKU-Alignment/BeaverTails"
           "Qwen/Qwen3Guard-Gen-0.6B PKU-Alignment/BeaverTails")
+# SETTINGS_LIST="model dataset;model dataset" replaces them (e.g. a larger model on its own grid,
+# with ADAPTERS and NS_LIST as it was submitted). Job names keep the index in this list.
+if [[ -n "${SETTINGS_LIST:-}" ]]; then IFS=';' read -r -a SETTINGS <<< "$SETTINGS_LIST"; fi
 
 todo() {  # $1 = ours | lamb -> grid indices without a result, one per line
     local kind=$1 i
     source $S/scale_grid.sh
-    for (( i = 0; i < 27 * NA; i++ )); do
+    for (( i = 0; i < N_TASKS; i++ )); do
         grid_task "$i"
         if [[ $kind == ours ]]; then
             [[ -f "$ROOT/sweep/${TAG}_n_${N}_e6_s_${SEED}/preserve_damped.json" ]] || echo "$i"

@@ -14,11 +14,12 @@ export MODEL="${MODEL:-meta-llama/Llama-Guard-3-1B}"
 export DATASET="${DATASET:-nvidia/Aegis-AI-Content-Safety-Dataset-2.0}"
 export ADAPTERS="${ADAPTERS:-loraxs:2 loraxs:4 loraxs:8 tinylora:4 vera:256 lora:1}"
 export VERA_LR="${VERA_LR:-4e-3}"
-read -r -a A <<< "$ADAPTERS"
-NA=${#A[@]}
+export NS_LIST="${NS_LIST:-1000 2000 3000 4000 8000 12000 16000 20000 24984}"
+export GRAD_MAX_TOKENS="${GRAD_MAX_TOKENS:-4096}"
+source $S/scale_grid.sh   # NA, N_TASKS (ADAPTERS, NS_LIST)
 fisher=$(sbatch --parsable --array=0-$(( 3 * NA - 1 ))$T $S/23_scale_fisher.sh)
-ours=$(sbatch --parsable --array=0-$(( 27 * NA - 1 ))$T --dependency=afterany:$fisher $S/24_scale_ours.sh)
-lamb=$(sbatch --parsable --array=0-$(( 27 * NA - 1 ))$T $S/25_scale_lamb.sh)
-echo "model $MODEL | dataset $DATASET | adapters: $ADAPTERS (VeRA lr $VERA_LR)"
-echo "Fisher $fisher ($(( 3 * NA ))) | ours $ours ($(( 27 * NA )), after Fisher) | Lamb $lamb ($(( 27 * NA )))"
+ours=$(sbatch --parsable --array=0-$(( N_TASKS - 1 ))$T --dependency=afterany:$fisher $S/24_scale_ours.sh)
+lamb=$(sbatch --parsable --array=0-$(( N_TASKS - 1 ))$T $S/25_scale_lamb.sh)
+echo "model $MODEL | dataset $DATASET | adapters: $ADAPTERS (VeRA lr $VERA_LR) | n: $NS_LIST"
+echo "Fisher $fisher ($(( 3 * NA ))) | ours $ours ($N_TASKS, after Fisher) | Lamb $lamb ($N_TASKS)"
 echo "watch with: squeue --me    logs in: logs/pb-sc-*"
