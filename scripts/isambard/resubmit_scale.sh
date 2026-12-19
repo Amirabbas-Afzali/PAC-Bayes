@@ -6,7 +6,8 @@
 #   one round:          HF_HUB_OFFLINE=1 bash scripts/isambard/resubmit_scale.sh
 #   keep feeding (tmux): HF_HUB_OFFLINE=1 bash scripts/isambard/resubmit_scale.sh --loop
 # Env: LIMIT (default 95 jobs in the queue), THROTTLE (20 running per array), TIME (24:00:00),
-# EVERY (seconds between rounds, 900), MAX_TRIES (3), ADAPTERS, VERA_LR.
+# EVERY (seconds between rounds, 900), MAX_TRIES (3), ADAPTERS, VERA_LR, SETTINGS_LIST, NS_LIST,
+# GRAD_MAX_TOKENS, FEED_TAG (own job names / retry log for another set of settings).
 cd "$(dirname "$0")/../.."
 mkdir -p logs
 S=scripts/isambard
@@ -15,7 +16,9 @@ export VERA_LR="${VERA_LR:-4e-3}"
 export GRAD_MAX_TOKENS="${GRAD_MAX_TOKENS:-4096}"
 LIMIT="${LIMIT:-95}"; THROTTLE="${THROTTLE:-20}"; TIME="${TIME:-24:00:00}"
 EVERY="${EVERY:-900}"; MAX_TRIES="${MAX_TRIES:-3}"
-TRIES=logs/feed_tries.txt; touch "$TRIES"
+# FEED_TAG: separate job names and retry log for a feeder of other settings (e.g. FEED_TAG=4b)
+TAGP="${FEED_TAG:+$FEED_TAG-}"
+TRIES="logs/feed_tries${FEED_TAG:+_$FEED_TAG}.txt"; touch "$TRIES"
 SETTINGS=("meta-llama/Llama-Guard-3-1B nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
           "Qwen/Qwen3Guard-Gen-0.6B nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
           "meta-llama/Llama-Guard-3-1B PKU-Alignment/BeaverTails"
@@ -42,7 +45,7 @@ todo() {  # $1 = ours | lamb -> grid indices without a result, one per line
 
 job_setting() {  # $1 = array job id, $2 = ours | lamb -> setting index from its log, or "?"
     local log line i
-    log=$(ls logs/pb-sc-"$2"_"$1"_*.out logs/pbsc-"$2"-*_"$1"_*.out 2>/dev/null | head -1)
+    log=$(ls logs/pb-sc-"$2"_"$1"_*.out logs/pbsc-*"$2"-*_"$1"_*.out 2>/dev/null | head -1)
     line=$( [[ -n "$log" ]] && grep -m1 "^model .*, dataset " "$log")
     for i in "${!SETTINGS[@]}"; do
         read -r m d <<< "${SETTINGS[$i]}"
@@ -56,7 +59,7 @@ queued() {  # $1 = ours | lamb, $2 = setting index -> its array task ids in the 
             # their logs); "BLOCK" if an old array's setting cannot be told yet (nothing logged)
     squeue --me -h -r -o "%j %F %K" 2>/dev/null | while read -r jn F K; do
         [[ "$K" =~ ^[0-9]+$ ]] || continue
-        if [[ "$jn" == "pbsc-$1-$2" ]]; then echo "$K"
+        if [[ "$jn" == "pbsc-$TAGP$1-$2" ]]; then echo "$K"
         elif [[ "$jn" == "pb-sc-$1" ]]; then
             st=$(job_setting "$F" "$1")
             if [[ "$st" == "$2" ]]; then echo "$K"; elif [[ "$st" == "?" ]]; then echo BLOCK; fi
@@ -76,7 +79,7 @@ round() {  # submit what fits; prints a summary; returns 0 if anything is still 
         export MODEL DATASET
         ROOT="experiments/${DATASET##*/}/${MODEL##*/}"
         for kind in ours lamb; do
-            name="pbsc-$kind-$s"
+            name="pbsc-$TAGP$kind-$s"
             q=$(queued "$kind" "$s")
             if grep -q BLOCK <<< "$q"; then
                 echo "  $ROOT $kind: an old-named array has not logged its setting yet, wait"
