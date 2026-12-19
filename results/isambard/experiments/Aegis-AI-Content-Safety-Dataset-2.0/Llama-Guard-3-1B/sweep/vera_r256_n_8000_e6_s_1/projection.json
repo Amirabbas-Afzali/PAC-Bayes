@@ -1,0 +1,39 @@
+{
+ "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/vera_r256_n_8000_e6_s_1",
+ "source": {
+  "adapter_type": "vera",
+  "rank": 256,
+  "seed": 1,
+  "n_train": 8000
+ },
+ "projections": {
+  "8": {
+   "frob_share": 6.122255757805866e-06,
+   "modules": 112,
+   "u": 7168,
+   "train_risk": 0.44475,
+   "heldout_risk": 0.43,
+   "kl_true": 0.00025616873109707164
+  },
+  "16": {
+   "frob_share": 2.4596156171249082e-05,
+   "modules": 112,
+   "u": 28672,
+   "train_risk": 0.446125,
+   "heldout_risk": 0.431,
+   "kl_true": 0.0002794202395692742
+  },
+  "32": {
+   "frob_share": 9.870600040396287e-05,
+   "modules": 112,
+   "u": 114688,
+   "train_risk": 0.446,
+   "heldout_risk": 0.4315,
+   "kl_true": 0.0003633059694002545
+  }
+ },
+ "trained": {
+  "train_risk": 0.005125,
+  "heldout_risk": 0.1055
+ }
+}

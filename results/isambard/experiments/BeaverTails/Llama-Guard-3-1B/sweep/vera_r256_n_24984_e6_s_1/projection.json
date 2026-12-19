@@ -1,0 +1,39 @@
+{
+ "traj_dir": "experiments/BeaverTails/Llama-Guard-3-1B/sweep/vera_r256_n_24984_e6_s_1",
+ "source": {
+  "adapter_type": "vera",
+  "rank": 256,
+  "seed": 1,
+  "n_train": 24984
+ },
+ "projections": {
+  "8": {
+   "frob_share": 6.518280881121892e-06,
+   "modules": 112,
+   "u": 7168,
+   "train_risk": 0.2953089977585655,
+   "heldout_risk": 0.2995,
+   "kl_true": 0.00013529574731644008
+  },
+  "16": {
+   "frob_share": 2.574982402907462e-05,
+   "modules": 112,
+   "u": 28672,
+   "train_risk": 0.2951488952929875,
+   "heldout_risk": 0.2995,
+   "kl_true": 0.00018953008313738357
+  },
+  "32": {
+   "frob_share": 0.00010284091629940407,
+   "modules": 112,
+   "u": 114688,
+   "train_risk": 0.295268972142171,
+   "heldout_risk": 0.2975,
+   "kl_true": 0.0001695495766673131
+  }
+ },
+ "trained": {
+  "train_risk": 0.0393852065321806,
+  "heldout_risk": 0.1665
+ }
+}

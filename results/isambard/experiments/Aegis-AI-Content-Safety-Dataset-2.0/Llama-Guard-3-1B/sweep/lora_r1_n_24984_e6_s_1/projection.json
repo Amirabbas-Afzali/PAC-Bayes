@@ -1,0 +1,39 @@
+{
+ "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/lora_r1_n_24984_e6_s_1",
+ "source": {
+  "adapter_type": "lora",
+  "rank": 1,
+  "seed": 1,
+  "n_train": 24984
+ },
+ "projections": {
+  "8": {
+   "frob_share": 2.1664615812288442e-05,
+   "modules": 112,
+   "u": 7168,
+   "train_risk": 0.4340778097982709,
+   "heldout_risk": 0.4315,
+   "kl_true": 0.00036858194037695294
+  },
+  "16": {
+   "frob_share": 6.825456580623649e-05,
+   "modules": 112,
+   "u": 28672,
+   "train_risk": 0.43343739993595903,
+   "heldout_risk": 0.4285,
+   "kl_true": 0.000387623278687072
+  },
+  "32": {
+   "frob_share": 0.00024453122625818285,
+   "modules": 112,
+   "u": 114688,
+   "train_risk": 0.433597502401537,
+   "heldout_risk": 0.429,
+   "kl_true": 0.00036044021427089775
+  }
+ },
+ "trained": {
+  "train_risk": 0.004562920268972142,
+  "heldout_risk": 0.104
+ }
+}

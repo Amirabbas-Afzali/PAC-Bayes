@@ -1,0 +1,39 @@
+{
+ "traj_dir": "experiments/BeaverTails/Llama-Guard-3-1B/sweep/lora_r1_n_8000_e6_s_1",
+ "source": {
+  "adapter_type": "lora",
+  "rank": 1,
+  "seed": 1,
+  "n_train": 8000
+ },
+ "projections": {
+  "8": {
+   "frob_share": 2.3878389321745626e-05,
+   "modules": 112,
+   "u": 7168,
+   "train_risk": 0.294625,
+   "heldout_risk": 0.2975,
+   "kl_true": 0.00023048238457464484
+  },
+  "16": {
+   "frob_share": 6.968463843404142e-05,
+   "modules": 112,
+   "u": 28672,
+   "train_risk": 0.29425,
+   "heldout_risk": 0.3005,
+   "kl_true": 0.00023603993684209254
+  },
+  "32": {
+   "frob_share": 0.00024090486946230728,
+   "modules": 112,
+   "u": 114688,
+   "train_risk": 0.294375,
+   "heldout_risk": 0.2975,
+   "kl_true": 0.00021522689489225064
+  }
+ },
+ "trained": {
+  "train_risk": 0.00725,
+  "heldout_risk": 0.187
+ }
+}
