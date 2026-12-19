@@ -133,3 +133,9 @@ Using the latest cached version of the dataset since PKU-Alignment/BeaverTails c
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 11:59:27 2026).
 Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Fri Dec 18 11:59:27 2026).
+[data] fresh unlabelled prompts: 2000 (of 2000 available)
+[data] S 20000 | held-out 2000 | calibration 256
+[deployed w] train 0.1515 held-out 0.1695
+[tau 0.05] g 0.5 c 0 s 1.3335 nnz 1 | train 0.2555 held-out 0.2535 (vs deployed +0.0840) | B 0.2730 | disagreement 0.1895 -> D 0.2140 (m 2000) | R(w) <= B + D = 0.4870 (deployed held-out 0.1695)
+[done] -> experiments/BeaverTails/Llama-Guard-3-1B/sweep/loraxs_r8_n_20000_e6_s_1/preserve_damped.json
+Job finished at Fri Dec 18 13:33:57 UTC 2026

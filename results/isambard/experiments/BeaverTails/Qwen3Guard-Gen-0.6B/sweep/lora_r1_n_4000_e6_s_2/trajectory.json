@@ -1,0 +1,74 @@
+{
+  "config": {
+    "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "dataset_name": "PKU-Alignment/BeaverTails",
+    "adapter_type": "lora",
+    "rank": 1,
+    "svd_rank": 4,
+    "weight_tying": false,
+    "n_train": 4000,
+    "subsample_seed": 1,
+    "train_epochs": 6,
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "seed": 2,
+    "bits": "4",
+    "every": 100,
+    "max_heldout": null,
+    "n_kl": 512,
+    "delta": 0.05,
+    "fisher_dir": "experiments/BeaverTails/Qwen3Guard-Gen-0.6B/fisher/lora_r1_s_2",
+    "fisher_subspace": 0,
+    "reserve": 4000,
+    "group": "sweep",
+    "output_root": "./experiments",
+    "origin_fp": [
+      -2.2354810815304518,
+      65.443759962404,
+      0.32861804962158203
+    ]
+  },
+  "fisher_dir": "experiments/BeaverTails/Qwen3Guard-Gen-0.6B/fisher/lora_r1_s_2",
+  "mean_eig": 1.0455077755406266e-05,
+  "rows": [
+    {
+      "epoch": -1.0,
+      "bits": 4,
+      "kl_true": 0.0,
+      "train_risk": 0.1735,
+      "heldout_risk": 0.175,
+      "test_risk": 0.17475146724158583,
+      "n": 4000,
+      "n_heldout": 2000,
+      "n_test": 33396,
+      "w_norm_unquantised": 0.0,
+      "codes": {}
+    },
+    {
+      "epoch": 0.0,
+      "bits": 4,
+      "kl_true": 0.0,
+      "train_risk": 0.1735,
+      "heldout_risk": 0.175,
+      "test_risk": 0.17475146724158583,
+      "n": 4000,
+      "n_heldout": 2000,
+      "n_test": 33396,
+      "w_norm_unquantised": 0.0,
+      "codes": {}
+    },
+    {
+      "epoch": 6.0,
+      "bits": 4,
+      "kl_true": 0.3923918332452351,
+      "train_risk": 0.00475,
+      "heldout_risk": 0.166,
+      "test_risk": 0.17445203018325547,
+      "n": 4000,
+      "n_heldout": 2000,
+      "n_test": 33396,
+      "w_norm_unquantised": 20.764624338705936,
+      "codes": {}
+    }
+  ]
+}

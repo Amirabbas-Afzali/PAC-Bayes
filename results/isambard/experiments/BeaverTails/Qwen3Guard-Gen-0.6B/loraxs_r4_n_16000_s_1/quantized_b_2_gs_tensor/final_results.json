@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "PKU-Alignment/BeaverTails",
+        "adapter_type": "lora_xs",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": false,
+        "global_scale": false,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "n_train": 16000,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 2
+    },
+    "compression_details": {
+        "compressed_bits": 7416,
+        "raw_stream_bits": 9408,
+        "quant_bits": 2,
+        "total_params": 3136,
+        "num_units": 196,
+        "num_scales": 196,
+        "max_quantisation_error": 0.1744384765625
+    },
+    "pac_bayes": {
+        "n": 16000,
+        "beta": 0.05,
+        "empirical_risk": 0.152625,
+        "hypothesis_bits": 7418,
+        "kl_nats": 5154.935581824313,
+        "bounds": {
+            "Catoni": 0.5386344093696762,
+            "McAllester": 0.554306200471477,
+            "Lotfi": 0.554103957811687,
+            "Thiemann": 0.9254708341889974,
+            "Rivasplata": 0.9254708341881969
+        }
+    },
+    "test_risk": 0.15867169720924662,
+    "n_test": 33396,
+    "unquantised": {
+        "train_risk": 0.1523125,
+        "test_risk": 0.15885135944424483
+    }
+}

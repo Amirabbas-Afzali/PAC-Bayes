@@ -56,6 +56,19 @@
       "n_test": 33396,
       "w_norm_unquantised": 0.0,
       "codes": {}
+    },
+    {
+      "epoch": 6.0,
+      "bits": 4,
+      "kl_true": 1.2837057205169242,
+      "train_risk": 0.02215,
+      "heldout_risk": 0.17,
+      "test_risk": 0.17307461971493593,
+      "n": 20000,
+      "n_heldout": 2000,
+      "n_test": 33396,
+      "w_norm_unquantised": 38.6828618565142,
+      "codes": {}
     }
   ]
 }
