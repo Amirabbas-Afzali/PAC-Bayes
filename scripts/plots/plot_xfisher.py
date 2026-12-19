@@ -18,6 +18,8 @@ SETTINGS = [("Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B", "Llama Guar
 ADAPTERS = [("loraxs_r2", "LoRA-XS r = 2", "o"), ("loraxs_r4", "LoRA-XS r = 4", "s"),
             ("loraxs_r8", "LoRA-XS r = 8", "^"), ("tinylora_u4_svdr4_tied", "TinyLoRA u = 4", "D")]
 INK = "#333333"
+# left out of the figure: (setting root, adapter tag)
+SKIP = {("Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B", "loraxs_r8")}
 
 
 def pick(path):
@@ -28,6 +30,8 @@ def pick(path):
 fig, ax = plt.subplots(figsize=(6.6, 6.2))
 for root, sname, col in SETTINGS:
     for tag, _, mk in ADAPTERS:
+        if (root, tag) in SKIP:
+            continue
         for n in (1000, 4000, 24984):
             for s in (1, 2, 3):
                 d = f"{E}/{root}/sweep/{tag}_n_{n}_e6_s_{s}"
