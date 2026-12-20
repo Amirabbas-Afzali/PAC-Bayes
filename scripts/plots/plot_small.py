@@ -20,6 +20,7 @@ PANELS = [("Egida", "Llama-Guard-3-1B", "Llama Guard 3 1B · Egida"),
 ADAPTERS = [("loraxs_r2", "LoRA-XS\nr = 2"), ("loraxs_r4", "LoRA-XS\nr = 4"),
             ("loraxs_r8", "LoRA-XS\nr = 8"), ("tinylora_u4_svdr4_tied", "TinyLoRA\nu = 4")]
 GREY, PURPLE, YELLOW, LIGHT, INK, DARK = "#9a9a9a", "#5b3ab0", "#f2a541", "#f9d8a6", "#333333", "#555555"
+SHADE = "#ececec"
 
 
 def collect(ds, model, tag):
@@ -60,6 +61,7 @@ x = np.arange(len(ADAPTERS))
 for j, (ds, model, title) in enumerate(PANELS):
     data = [collect(ds, model, t) for t, _ in ADAPTERS]
     ax = axes[0, j]
+    ax.axhspan(0.5, 1.05, color=SHADE, zorder=0, label="Vacuous (≥ 0.5)")
     w = 0.26
     bars(ax, x - w, [d["lamb"] for d in data], w, GREY, "Lamb et al.")
     bars(ax, x, [d["aegis"] for d in data], w, YELLOW, "Behavioural code (τ = 0.05), calibration prompts from Aegis")
@@ -84,7 +86,7 @@ axes[1, 0].set_ylabel("Held-out error / upper bound")
 fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=4.5)
 h0, l0 = axes[0, 0].get_legend_handles_labels()
 h1, l1 = axes[1, 0].get_legend_handles_labels()
-fig.legend(h0, l0, loc="upper center", ncol=3, frameon=False, fontsize=9.5)
+fig.legend(h0, l0, loc="upper center", ncol=4, frameon=False, fontsize=9.5)
 top = axes[1, 0].get_position().y1
 fig.legend(h1, l1, loc="lower center", bbox_to_anchor=(0.5, top + 0.005), ncol=4, frameon=False,
            fontsize=9.5)
