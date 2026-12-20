@@ -36,12 +36,10 @@ for n, lab, col, mk in NS:
                    textcoords="offset points", fontsize=8.5, color=INK2)
     ref = [x for x in json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/trajectory.json"))["rows"]
            if x["epoch"] == -1][0]["heldout_risk"]
-    for tag, name, m2 in (("loraxs_r2", "LoRA-XS r = 2", "^"), ("loraxs_r8", "LoRA-XS r = 8", "v"),
-                          ("lora_r1", "LoRA r = 1, behavioural code", "x")):
-        p = json.load(open(f"{BASE}/{tag}_n_{n}_e6_s_1/preserve_damped.json"))
-        r = [x for x in p["results"] if x["tau"] == 0.05][0]
-        b.scatter(r["heldout_risk"], min(r["B"], 1.0), marker=m2, s=45, facecolor="none" if m2 != "x" else col,
-                  edgecolor=col, color=col, lw=1.4, zorder=3, label=f"{name}, {lab}")
+    p = json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/preserve_damped.json"))
+    r = [x for x in p["results"] if x["tau"] == 0.05][0]
+    b.scatter(r["heldout_risk"], min(r["B"], 1.0), marker="x", s=45, color=col, lw=1.4, zorder=3,
+              label=f"LoRA r = 1, behavioural code, {lab}")
 a.axhline(0.0, color="none")
 a.set_xscale("log")
 a.set_xlabel("Code length (nats)")
