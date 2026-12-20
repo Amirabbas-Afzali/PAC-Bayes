@@ -554,3 +554,41 @@ def test_chain_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type
     assert fr and all("heldout_risk" in pt and set(pt["D"]) == {"5", "10"} for pt in fr)
     lq = [r for r in q["results"] if r["tau"] == 1.0][0]
     assert lq["heldout_risk"] == pytest.approx(loose["heldout_risk"]) and lq["B"] == pytest.approx(loose["B"])
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_chain_diagnose_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type, rank):
+    """chain_diagnose: the seven models, their disagreement with the trained adapter and errors; the
+    trained adapter agrees with itself and the projections keep at most all of each block."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type=adapter_type, rank=rank,
+                          dense_max=50, extra=["--reserve", "20", "--group", "sweep"], group="sweep")
+    out, base = seen["out"], seen["base"]
+    for m in ("project_certify", "select_certify", "preserve_certify", "chain_certify", "chain_diagnose"):
+        sys.modules.pop(m, None)
+    import chain_diagnose as cd
+    import project_certify as pc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 230))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    sv = np.load(out / "w.npz")
+    np.savez(out / "w.npz", w=sv["w"] * 400, epoch=sv["epoch"])
+    monkeypatch.setattr(sys, "argv", ["chain_diagnose.py", "--traj_dir", str(out), "--m", "10",
+                                      "--max_heldout", "30"])
+    cd.main()
+    p = json.loads((out / "chain_diagnose.json").read_text())
+    rows = p["models"]
+    assert set(rows) == {"pi_ref", "B_A0", "PB_A0", "PB_A", "B_P2A", "PB_P2A", "trained"}
+    assert rows["trained"]["dis_cal"] == 0 and rows["trained"]["dis_fresh"] == 0
+    assert all(0 <= r[k] <= 1 for r in rows.values() for k in r)
+    assert 0 <= p["share1_sq_norm"] <= 1 + 1e-6
+    assert 0 <= p["stage2_at_w1"]["share_sq_norm"] <= 1 + 1e-6
