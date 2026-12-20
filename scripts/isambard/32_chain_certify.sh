@@ -7,6 +7,7 @@
 #   HF_HUB_OFFLINE=1 sbatch scripts/isambard/32_chain_certify.sh
 # DATASET=<HF name> runs the same on another dataset (its own calibration prompts and Fisher), e.g. Aegis:
 #   DATASET=nvidia/Aegis-AI-Content-Safety-Dataset-2.0 ... sbatch scripts/isambard/32_chain_certify.sh
+# ADAPTER=<run tag> (default lora_r1) picks the adapter, e.g. ADAPTER=vera_r256.
 
 #SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-chaincert
@@ -20,7 +21,7 @@
 export MODEL=meta-llama/Llama-Guard-3-1B DATASET="${DATASET:-PKU-Alignment/BeaverTails}"
 source scripts/isambard/env.sh
 NS=(8000 24984)
-TD="$ROOT/sweep/lora_r1_n_${NS[$SLURM_ARRAY_TASK_ID]}_e6_s_1"
+TD="$ROOT/sweep/${ADAPTER:-lora_r1}_n_${NS[$SLURM_ARRAY_TASK_ID]}_e6_s_1"
 [[ -f "$TD/w.npz" ]] || { echo "No run at $TD" >&2; exit 1; }
 # TAUS / EXTRA / OUT override the defaults, e.g. the tau sweep with every frontier point evaluated:
 #   TAUS=0.1,0.12,0.15,0.17,0.2,0.3 EXTRA=--eval_frontier OUT=chain_certify_sweep.json sbatch ...
