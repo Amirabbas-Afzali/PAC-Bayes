@@ -1,48 +1,71 @@
-"""Chain-rule certificate for LoRA r = 1 (Llama Guard 3 1B, BeaverTails, seed 1).
-Certified bound against held-out error, with the behavioural-code certificate and the trained adapter.
+"""Chain-rule certificate for LoRA r = 1 (Llama Guard 3 1B, seed 1), one panel per dataset:
+certified bound against held-out error. With chain_certify_sweep.json (--eval_frontier) the whole
+trade-off curve is drawn and the tau picks are marked on it; otherwise only the tau picks.
+Crosses: the behavioural code (tau = 0.05). Dashed: trained LoRA; dotted: pi_ref.
 
     python scripts/plots/plot_chain_certify.py <experiments dir> <out.png>
 """
 import json
+import os
 import sys
 
 import matplotlib.pyplot as plt
-import numpy as np
 
 E, OUT = sys.argv[1], sys.argv[2]
-BASE = f"{E}/BeaverTails/Llama-Guard-3-1B/sweep"
+SETS = [("BeaverTails", "BeaverTails"), ("Aegis-AI-Content-Safety-Dataset-2.0", "Aegis 2.0")]
 NS = [(8000, "n = 8k", "#f2a541", "o"), (24984, "n = 25k", "#5b3ab0", "s")]
 INK, INK2, SHADE = "#191919", "#666666", "#ececec"
 
-fig, b = plt.subplots(figsize=(7.6, 4.3))
-for n, lab, col, mk in NS:
-    d = json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/chain_certify.json"))
-    for r in d["results"]:
-        if "B" not in r:
+
+def load(run):
+    for name in ("chain_certify_sweep.json", "chain_certify.json"):
+        if os.path.exists(f"{run}/{name}"):
+            return json.load(open(f"{run}/{name}"))
+    return None
+
+
+panels = [(ds, lab) for ds, lab in SETS
+          if any(load(f"{E}/{ds}/Llama-Guard-3-1B/sweep/lora_r1_n_{n}_e6_s_1") for n, *_ in NS)]
+fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels) + 2.6, 4.3), squeeze=False)
+for ax, (ds, dlab) in zip(axes[0], panels):
+    base = f"{E}/{ds}/Llama-Guard-3-1B/sweep"
+    ref = None
+    for n, lab, col, mk in NS:
+        run = f"{base}/lora_r1_n_{n}_e6_s_1"
+        d = load(run)
+        if d is None:
             continue
-        b.scatter(r["heldout_risk"], r["B"], color=col, marker=mk, s=60, zorder=3,
-                  label=f"LoRA r = 1, chain-rule code, {lab}" if r["tau"] == 0.15 else None)
-        b.annotate(f"τ = {r['tau']:g}", (r["heldout_risk"], r["B"]), xytext=(6, 4),
-                   textcoords="offset points", fontsize=8.5, color=INK2)
-    ref = [x for x in json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/trajectory.json"))["rows"]
-           if x["epoch"] == -1][0]["heldout_risk"]
-    b.axvline(d["trained"]["heldout_risk"], color=col, ls="--", lw=1.3,
-              label=f"Trained LoRA r = 1, held-out error, {lab}")
-    p = json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/preserve_damped.json"))
-    r = [x for x in p["results"] if x["tau"] == 0.05][0]
-    b.scatter(r["heldout_risk"], min(r["B"], 1.0), marker="x", s=45, color=col, lw=1.4, zorder=3,
-              label=f"LoRA r = 1, behavioural code, {lab}")
-b.axhspan(0.5, 1.04, color=SHADE, zorder=0)
-b.axvline(ref, color=INK, ls=":", lw=1.2, label="π_ref, held-out error")
-b.set_ylim(0.2, 1.04)
-b.set_xlim(0.15, 0.31)
-b.set_xlabel("Held-out error")
-b.set_ylabel("Certified bound")
-b.legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.5))
-for ax in (b,):
+        fr = sorted([p for p in d["points"] if "heldout_risk" in p], key=lambda p: p["dis_cal"])
+        if fr:
+            ax.plot([p["heldout_risk"] for p in fr], [p["B"] for p in fr], color=col, lw=1.2, alpha=0.6,
+                    marker=mk, ms=3.5, mfc="white", label=f"LoRA r = 1, chain-rule code, {lab}")
+        seen = {}
+        for r in d["results"]:
+            if "B" not in r:
+                continue
+            key = (round(r["heldout_risk"], 4), round(r["B"], 4))
+            seen.setdefault(key, []).append(f"{r['tau']:g}")
+        for k, ((h, b), taus) in enumerate(seen.items()):
+            ax.scatter(h, b, color=col, marker=mk, s=60, zorder=3,
+                       label=None if fr or k else f"LoRA r = 1, chain-rule code, {lab}")
+            ax.annotate("τ = " + ", ".join(taus), (h, b), xytext=(6, 4), textcoords="offset points",
+                        fontsize=8, color=INK2)
+        ax.axvline(d["trained"]["heldout_risk"], color=col, ls="--", lw=1.3,
+                   label=f"Trained LoRA r = 1, held-out error, {lab}")
+        p = json.load(open(f"{run}/preserve_damped.json"))
+        r = [x for x in p["results"] if x["tau"] == 0.05][0]
+        ax.scatter(r["heldout_risk"], min(r["B"], 1.0), marker="x", s=45, color=col, lw=1.4, zorder=3,
+                   label=f"LoRA r = 1, behavioural code, {lab}")
+        ref = [x for x in json.load(open(f"{run}/trajectory.json"))["rows"] if x["epoch"] == -1][0]["heldout_risk"]
+    ax.axhspan(0.5, 1.04, color=SHADE, zorder=0)
+    ax.axvline(ref, color=INK, ls=":", lw=1.2, label="π_ref, held-out error")
+    ax.set_ylim(0.2, 1.04)
+    ax.set_xlabel("Held-out error")
     ax.grid(alpha=0.25)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-b.set_title("Llama Guard 3 1B · BeaverTails · LoRA r = 1", loc="left", fontsize=11, color=INK)
+    ax.set_title(f"Llama Guard 3 1B · {dlab} · LoRA r = 1", loc="left", fontsize=11, color=INK)
+axes[0, 0].set_ylabel("Certified bound")
+axes[0, -1].legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.5))
 fig.tight_layout()
 fig.savefig(OUT, dpi=150, bbox_inches="tight")
