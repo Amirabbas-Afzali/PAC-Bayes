@@ -110,14 +110,14 @@ def coarsest_within(feasible, n_grid):  # (kept for reference; the frontier sear
     return lo
 
 
-def a_fisher(cfg, w_stage1, two_idx, prompts, args):
-    """Calibration gradients of the verdict w.r.t. the stage-2 block at the model w_stage1 (stage 2
-    at its origin) and the metric they define."""
+def a_fisher(cfg, w_stage1, two_idx, prompts, args, which="second"):
+    """Calibration gradients of the verdict w.r.t. one block (default: the stage-2 block) at the
+    model w_stage1 and the metric they define. two_idx: that block's coordinates (size check)."""
     model = pc.build_judge_model(cfg).to(torch.float32).eval()
     units = adapter_units(model, cfg["weight_tying"])
     pc.check_origin(units, cfg)
     set_w(units, torch.tensor(w_stage1))
-    sub = [(n, p) for n, p in units if any(k in n for k in SECOND)]
+    sub = [(n, p) for n, p in units if any(k in n for k in SECOND) == (which == "second")]
     tok = pc.load_tokenizer(cfg["base_model"], fix_mistral_regex=True)
     sorted_p, _ = pc.by_length(prompts)
     G, l0 = per_example_gradients(model, sub, tok, sorted_p, *verdict_token_ids(tok),
@@ -128,7 +128,7 @@ def a_fisher(cfg, w_stage1, two_idx, prompts, args):
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     if G.shape[1] != len(two_idx):
-        raise SystemExit("stage-2 block size mismatch")
+        raise SystemExit(f"{which} block size mismatch")
     return Metric.from_gradients(G, l0)  # row order is irrelevant to F
 
 
@@ -276,7 +276,8 @@ def main():
             held, D, m_f = held_and_D(wv)
         res = {"tau": tau, **pt, "heldout_risk": held, "D": D,
                "test_error_upper": trained["heldout_risk"] + D[str(m_f)]["D"]}
-        np.save(os.path.join(args.traj_dir, f"chain_w_hat_tau{tau}.npy"), wv)
+        stem = "chain" if args.out_name == "chain_certify.json" else args.out_name.removesuffix(".json")
+        np.save(os.path.join(args.traj_dir, f"{stem}_w_hat_tau{tau}.npy"), wv)
         print(f"[tau {tau}] B {pt['B']:.3f} (train {pt['train_risk']:.3f}, code {pt['code']:.0f} "
               f"nats) | held-out {held:.3f} (trained {trained['heldout_risk']:.3f}) | D "
               f"{D[str(m_f)]['D']:.3f} on {m_f} fresh prompts", flush=True)

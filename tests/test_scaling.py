@@ -592,3 +592,48 @@ def test_chain_diagnose_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_typ
     assert all(0 <= r[k] <= 1 for r in rows.values() for k in r)
     assert 0 <= p["share1_sq_norm"] <= 1 + 1e-6
     assert 0 <= p["stage2_at_w1"]["share_sq_norm"] <= 1 + 1e-6
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_chain3_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type, rank):
+    """chain3_certify: three stages, a code that pays three menus, certificates per tau, and the
+    a_fisher block switch (first block at a non-zero B)."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type=adapter_type, rank=rank,
+                          dense_max=50, extra=["--reserve", "20", "--group", "sweep"], group="sweep")
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    for m in ("project_certify", "select_certify", "preserve_certify", "chain_certify", "chain3_certify"):
+        sys.modules.pop(m, None)
+    import chain3_certify as c3
+    import project_certify as pc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 230))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    sv = np.load(out / "w.npz")
+    np.savez(out / "w.npz", w=sv["w"] * 400, epoch=sv["epoch"])
+    monkeypatch.setattr(sys, "argv", ["chain3_certify.py", "--traj_dir", str(out), "--taus", "0.0,1.0",
+                                      "--s1_index", "0", "--s2_index", "0,16", "--s3_index", "0,32",
+                                      "--m", "10", "--ms_report", "5", "--max_heldout", "30",
+                                      "--eval_frontier"])
+    c3.main()
+    p = json.loads((out / "chain3_certify.json").read_text())
+    assert p["K"] == 495 and len(p["results"]) == 2
+    pts = p["points"]
+    assert pts and all(pt["code"] == pytest.approx(pt["code1"] + pt["code2"] + pt["code3"]) for pt in pts)
+    assert all(pt["code"] >= 3 * math.log(495) for pt in pts)
+    assert all(0 <= pt["share3"] <= 1 + 1e-6 for pt in pts)
+    loose = [r for r in p["results"] if r["tau"] == 1.0][0]
+    assert 0 <= loose["train_risk"] <= loose["B"] <= 1 and set(loose["D"]) == {"5", "10"}
+    assert (out / "chain3_certify_w_hat_tau1.0.npy").exists()
