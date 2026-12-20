@@ -36,6 +36,8 @@ for n, lab, col, mk in NS:
                    textcoords="offset points", fontsize=8.5, color=INK2)
     ref = [x for x in json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/trajectory.json"))["rows"]
            if x["epoch"] == -1][0]["heldout_risk"]
+    b.axvline(d["trained"]["heldout_risk"], color=col, ls="--", lw=1.3,
+              label=f"Trained LoRA r = 1, held-out error, {lab}")
     p = json.load(open(f"{BASE}/lora_r1_n_{n}_e6_s_1/preserve_damped.json"))
     r = [x for x in p["results"] if x["tau"] == 0.05][0]
     b.scatter(r["heldout_risk"], min(r["B"], 1.0), marker="x", s=45, color=col, lw=1.4, zorder=3,
