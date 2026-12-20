@@ -1,0 +1,47 @@
+Job 9710310 (pb-chaincert) started on nid011034 at Sun Dec 20 21:56:57 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+[stage 1] u1 = 376832, u2 = 327680; Fisher rank 1987
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+[trained] train 0.007 held-out 0.188 | (A0, B) disagrees with it on 0.231 of calibration prompts, pi_ref on 0.263
+[stage 1] g 0.5 c 0 s 0.0003162: code 3989 nats, nnz 1197 | Fisher at (A0, B_hat): rank 1987, 217s
+   stage 2 g None s None: code 3996 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.5 s 0.00032: code 10299 nats (nnz 1674) | disagreement 0.153
+   stage 2 g 0.5 s 0.001: code 8096 nats (nnz 1261) | disagreement 0.154
+   stage 2 g 0.5 s 0.00316: code 6092 nats (nnz 707) | disagreement 0.155
+   stage 2 g 0.5 s 0.01: code 4823 nats (nnz 291) | disagreement 0.159
+   stage 2 g 0.5 s 0.03162: code 4202 nats (nnz 64) | disagreement 0.158
+   stage 2 g 0.5 s 0.1: code 4023 nats (nnz 6) | disagreement 0.156
+   stage 2 g 0.5 s 0.31623: code 4005 nats (nnz 3) | disagreement 0.168
+   stage 2 g 0.5 s 1.0: code 3996 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.5 s 3.16228: code 3996 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.25 s 0.00032: code 14068 nats (nnz 1956) | disagreement 0.155
+   stage 2 g 0.25 s 0.001: code 11781 nats (nnz 1895) | disagreement 0.153
+   stage 2 g 0.25 s 0.00316: code 9503 nats (nnz 1713) | disagreement 0.154
+   stage 2 g 0.25 s 0.01: code 7298 nats (nnz 1222) | disagreement 0.157
+   stage 2 g 0.25 s 0.03162: code 5323 nats (nnz 482) | disagreement 0.159
+   stage 2 g 0.25 s 0.1: code 4207 nats (nnz 60) | disagreement 0.151
+   stage 2 g 0.25 s 0.31623: code 4005 nats (nnz 3) | disagreement 0.134
+   stage 2 g 0.25 s 1.0: code 3996 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.25 s 3.16228: code 3996 nats (nnz 0) | disagreement 0.232
+[stage 1] g 0.5 c 0 s 0.001: code 2090 nats, nnz 690 | Fisher at (A0, B_hat): rank 1986, 216s
+   stage 2 g None s None: code 2096 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.5 s 0.00032: code 8098 nats (nnz 1631) | disagreement 0.161
+   stage 2 g 0.5 s 0.001: code 5915 nats (nnz 1181) | disagreement 0.162
+   stage 2 g 0.5 s 0.00316: code 3980 nats (nnz 645) | disagreement 0.162
+   stage 2 g 0.5 s 0.01: code 2819 nats (nnz 255) | disagreement 0.162
+   stage 2 g 0.5 s 0.03162: code 2285 nats (nnz 59) | disagreement 0.165
+   stage 2 g 0.5 s 0.1: code 2116 nats (nnz 5) | disagreement 0.165
+   stage 2 g 0.5 s 0.31623: code 2107 nats (nnz 4) | disagreement 0.174
+   stage 2 g 0.5 s 1.0: code 2097 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.5 s 3.16228: code 2097 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.25 s 0.00032: code 12003 nats (nnz 1951) | disagreement 0.161
