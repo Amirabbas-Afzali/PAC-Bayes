@@ -1,0 +1,82 @@
+{
+ "config": {
+  "traj_dir": "experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B/small/tinylora_u4_svdr4_tied_n_1344_e6_s_2",
+  "taus": "0.05",
+  "m": 100000,
+  "ms_report": "100",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_cal_beavertails.json",
+  "out_name": "preserve_cal_beavertails.json"
+ },
+ "traj_config": {
+  "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+  "dataset_name": "mmathys/openai-moderation-api-evaluation",
+  "adapter_type": "tiny_lora",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": true,
+  "n_train": 1344,
+  "subsample_seed": 1,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 2,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/fisher/tinylora_u4_svdr4_tied_s_2",
+  "fisher_subspace": 0,
+  "heldout_source": "test",
+  "cal_dataset": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "reserve": 0,
+  "group": "small",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/BeaverTails/Qwen3Guard-Gen-0.6B/fisher/tinylora_u4_svdr4_tied_s_2",
+ "n": 1344,
+ "m": 336,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.11458333333333333,
+  "heldout_risk": 0.1488095238095238
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.375,
+   "damp": 0.01,
+   "s": 0.1,
+   "nonzero": 4,
+   "nonzero_res": 0,
+   "code": 28.780237604220137,
+   "pred_train": 0.13020833333333334,
+   "train_risk": 0.13467261904761904,
+   "heldout_risk": 0.1636904761904762,
+   "kl_true": 0.033689516485065116,
+   "B": 0.22084208213621467,
+   "D": {
+    "100": {
+     "disagreement": 0.04,
+     "D": 0.11640438510163222
+    },
+    "336": {
+     "disagreement": 0.05357142857142857,
+     "D": 0.09354217278239829
+    }
+   },
+   "B_plus_D": 0.314384254918613,
+   "heldout_loss_vs_deployed": 0.014880952380952384,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.04092261904761905
+  }
+ ]
+}

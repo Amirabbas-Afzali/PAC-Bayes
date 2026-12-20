@@ -127,3 +127,9 @@ Using the latest cached version of the dataset since mmathys/openai-moderation-a
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/mmathys___openai-moderation-api-evaluation/default/0.0.0/84e5cf3bcd6acb3dfc70b6760451645872218a3e (last modified on Sun Dec 20 16:36:39 2026).
 Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+[data] fresh unlabelled prompts: 336 (of 336 available)
+[data] S 1344 | held-out 336 | calibration 256
+[deployed w] train 0.1146 held-out 0.1488
+[tau 0.05] g 0.375 c 0.01 s 0.1000 nnz 4 | train 0.1347 held-out 0.1637 (vs deployed +0.0149) | B 0.2208 | disagreement 0.0536 -> D 0.0935 (m 336) | R(w) <= B + D = 0.3144 (deployed held-out 0.1488)
+[done] -> experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B/small/tinylora_u4_svdr4_tied_n_1344_e6_s_2/preserve_cal_beavertails.json
+Job finished at Sun Dec 20 17:05:51 UTC 2026

@@ -121,3 +121,15 @@ Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_ca
 [data] S 1344 | held-out 336 | calibration 256
 [exact] g 0.375 c 0 s 0.1000 nnz 8 | train 0.1235 (predicted 0.1190) held-out 0.1488 | code 38.0 | bound 0.2192 (predicted 0.2137)
 [certificate] bound 0.2192 (train 0.1235, held-out 0.1488) | gradients 273s, exact 66s -> experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B/small/loraxs_r4_n_1344_e6_s_2/select_cal_beavertails.json
+Using the latest cached version of the dataset since mmathys/openai-moderation-api-evaluation couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/mmathys___openai-moderation-api-evaluation/default/0.0.0/84e5cf3bcd6acb3dfc70b6760451645872218a3e (last modified on Sun Dec 20 16:36:39 2026).
+Using the latest cached version of the dataset since mmathys/openai-moderation-api-evaluation couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/mmathys___openai-moderation-api-evaluation/default/0.0.0/84e5cf3bcd6acb3dfc70b6760451645872218a3e (last modified on Sun Dec 20 16:36:39 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+[data] fresh unlabelled prompts: 336 (of 336 available)
+[data] S 1344 | held-out 336 | calibration 256
+[deployed w] train 0.0908 held-out 0.1190
+[tau 0.05] g 0.375 c 0 s 0.1000 nnz 8 | train 0.1235 held-out 0.1488 (vs deployed +0.0298) | B 0.2201 | disagreement 0.0655 -> D 0.1085 (m 336) | R(w) <= B + D = 0.3286 (deployed held-out 0.1190)
+[done] -> experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B/small/loraxs_r4_n_1344_e6_s_2/preserve_cal_beavertails.json
+Job finished at Sun Dec 20 17:06:48 UTC 2026

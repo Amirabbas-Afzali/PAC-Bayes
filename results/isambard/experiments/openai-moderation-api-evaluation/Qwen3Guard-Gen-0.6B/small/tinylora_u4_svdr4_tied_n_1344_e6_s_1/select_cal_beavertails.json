@@ -104,8 +104,8 @@
  },
  "train_risk_at_w_linearisation": 0.11532738095238096,
  "seconds": {
-  "gradients": 268.2561821937561,
-  "exact": 61.051762104034424
+  "gradients": 276.36105370521545,
+  "exact": 61.43385148048401
  },
  "rows": [
   {
