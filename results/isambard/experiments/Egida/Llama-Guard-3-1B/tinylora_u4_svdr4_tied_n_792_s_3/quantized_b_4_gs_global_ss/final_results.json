@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "meta-llama/Llama-Guard-3-1B",
+        "dataset_name": "HPAI-BSC/Egida",
+        "adapter_type": "tiny_lora",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": true,
+        "global_scale": true,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 3,
+        "n_train": null,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 4
+    },
+    "compression_details": {
+        "compressed_bits": 304,
+        "raw_stream_bits": 272,
+        "quant_bits": 4,
+        "total_params": 64,
+        "num_units": 16,
+        "num_scales": 1,
+        "max_quantisation_error": 0.00732421875
+    },
+    "pac_bayes": {
+        "n": 792,
+        "beta": 0.05,
+        "empirical_risk": 0.1994949494949495,
+        "hypothesis_bits": 277,
+        "kl_nats": 202.39897672350403,
+        "bounds": {
+            "Catoni": 0.5537034792547012,
+            "McAllester": 0.5628473896676073,
+            "Lotfi": 0.559589904877668,
+            "Thiemann": 0.881965396460294,
+            "Rivasplata": 0.8819653964602929
+        }
+    },
+    "test_risk": 0.17346938775510204,
+    "n_test": 196,
+    "unquantised": {
+        "train_risk": 0.20075757575757575,
+        "test_risk": 0.17857142857142858
+    }
+}

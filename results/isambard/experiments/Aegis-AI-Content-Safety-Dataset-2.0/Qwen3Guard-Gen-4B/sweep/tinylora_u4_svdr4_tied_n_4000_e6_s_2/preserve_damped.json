@@ -1,0 +1,86 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/sweep/tinylora_u4_svdr4_tied_n_4000_e6_s_2",
+  "taus": "0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_damped.json",
+  "out_name": "preserve_damped.json"
+ },
+ "traj_config": {
+  "base_model": "Qwen/Qwen3Guard-Gen-4B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "tiny_lora",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": true,
+  "n_train": 4000,
+  "subsample_seed": 1,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 2,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/fisher/tinylora_u4_svdr4_tied_s_2",
+  "fisher_subspace": 0,
+  "heldout_source": "pool",
+  "cal_dataset": null,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/fisher/tinylora_u4_svdr4_tied_s_2",
+ "n": 4000,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.13875,
+  "heldout_risk": 0.15
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.25,
+   "damp": 0.0001,
+   "s": 0.07498942093324558,
+   "nonzero": 25,
+   "nonzero_res": 0,
+   "code": 91.00816730238425,
+   "pred_train": 0.15175,
+   "train_risk": 0.23675,
+   "heldout_risk": 0.238,
+   "kl_true": 1.1691381277605264,
+   "B": 0.33653506283856743,
+   "D": {
+    "500": {
+     "disagreement": 0.156,
+     "D": 0.20334661478713678
+    },
+    "1000": {
+     "disagreement": 0.149,
+     "D": 0.1812758649099214
+    },
+    "2000": {
+     "disagreement": 0.1505,
+     "D": 0.17306377930352984
+    }
+   },
+   "B_plus_D": 0.5095988421420973,
+   "heldout_loss_vs_deployed": 0.088,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.041
+  }
+ ]
+}

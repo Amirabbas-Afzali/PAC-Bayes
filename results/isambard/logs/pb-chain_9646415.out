@@ -1,0 +1,69 @@
+Job 9646415 (pb-chain) started on nid011023 at Sat Dec 19 22:28:40 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+[pilot] u = 704512: A 327680, B 376832; |a| 21.9, |B| 21.3
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+  [cal] 256/8000
+  [cal] 512/8000
+  [cal] 768/8000
+  [cal] 1024/8000
+  [cal] 1280/8000
+  [cal] 1536/8000
+  [cal] 1792/8000
+  [cal] 2048/8000
+  [cal] 2304/8000
+  [cal] 2560/8000
+  [cal] 2816/8000
+  [cal] 3072/8000
+  [cal] 3328/8000
+  [cal] 3584/8000
+  [cal] 3840/8000
+  [cal] 4096/8000
+  [cal] 4352/8000
+  [cal] 4608/8000
+  [cal] 4864/8000
+  [cal] 5120/8000
+  [cal] 5376/8000
+  [cal] 5632/8000
+  [cal] 5888/8000
+  [cal] 6144/8000
+  [cal] 6400/8000
+  [cal] 6656/8000
+  [cal] 6912/8000
+  [cal] 7168/8000
+  [cal] 7424/8000
+  [cal] 7680/8000
+  [cal] 7936/8000
+  [cal] 8000/8000
+  [unseen] 256/1000
+  [unseen] 512/1000
+  [unseen] 768/1000
+  [unseen] 1000/1000
+  [train] 256/4000
+  [train] 512/4000
+  [train] 768/4000
+  [train] 1024/4000
+  [train] 1280/4000
+  [train] 1536/4000
+  [train] 1792/4000
+  [train] 2048/4000
+  [train] 2304/4000
+  [train] 2560/4000
+  [train] 2816/4000
+  [train] 3072/4000
+  [train] 3328/4000
+  [train] 3584/4000
+  [train] 3840/4000
+  [train] 4000/4000
+[N   250] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.183 cap 0.878 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.162 cap 0.854 | actual train 0.007 held-out 0.187
+[N   500] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.178 cap 0.929 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.157 cap 0.904 | actual train 0.007 held-out 0.187
+[N  1000] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.175 cap 0.960 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.153 cap 0.936 | actual train 0.007 held-out 0.187
+[N  2000] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.179 cap 0.978 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.148 cap 0.961 | actual train 0.007 held-out 0.187
+[N  4000] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.176 cap 0.989 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.142 cap 0.975 | actual train 0.007 held-out 0.187
+[N  8000] unseen: (A0,B) 0.254 chain-lin 0.172 proj 0.176 cap 0.996 | train: (A0,B) 0.262 chain-lin 0.119 proj 0.138 cap 0.984 | actual train 0.007 held-out 0.187
+Job finished at Sat Dec 19 22:52:14 UTC 2026

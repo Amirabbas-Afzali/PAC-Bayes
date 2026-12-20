@@ -1,0 +1,3 @@
+Job 9646412 (pb-small) started on nid011181 at Sat Dec 19 22:17:52 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model Qwen/Qwen3Guard-Gen-0.6B, dataset mmathys/openai-moderation-api-evaluation -> experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B

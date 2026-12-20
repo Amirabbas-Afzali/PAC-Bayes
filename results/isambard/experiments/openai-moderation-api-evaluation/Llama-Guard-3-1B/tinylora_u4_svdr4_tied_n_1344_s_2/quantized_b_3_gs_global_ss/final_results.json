@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "meta-llama/Llama-Guard-3-1B",
+        "dataset_name": "mmathys/openai-moderation-api-evaluation",
+        "adapter_type": "tiny_lora",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": true,
+        "global_scale": true,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 2,
+        "n_train": null,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 3
+    },
+    "compression_details": {
+        "compressed_bits": 240,
+        "raw_stream_bits": 208,
+        "quant_bits": 3,
+        "total_params": 64,
+        "num_units": 16,
+        "num_scales": 1,
+        "max_quantisation_error": 0.02099609375
+    },
+    "pac_bayes": {
+        "n": 1344,
+        "beta": 0.05,
+        "empirical_risk": 0.13988095238095238,
+        "hypothesis_bits": 213,
+        "kl_nats": 157.34440998710758,
+        "bounds": {
+            "Catoni": 0.3602556040129813,
+            "McAllester": 0.38713241263527454,
+            "Lotfi": 0.3841151648561928,
+            "Thiemann": 0.483855983819541,
+            "Rivasplata": 0.48385598381899786
+        }
+    },
+    "test_risk": 0.19345238095238096,
+    "n_test": 336,
+    "unquantised": {
+        "train_risk": 0.13839285714285715,
+        "test_risk": 0.19345238095238096
+    }
+}

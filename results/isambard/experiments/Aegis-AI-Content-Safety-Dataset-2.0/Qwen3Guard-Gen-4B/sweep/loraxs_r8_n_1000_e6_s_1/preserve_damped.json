@@ -1,0 +1,86 @@
+{
+ "config": {
+  "traj_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/sweep/loraxs_r8_n_1000_e6_s_1",
+  "taus": "0.05",
+  "m": 2000,
+  "ms_report": "500,1000",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_damped.json",
+  "out_name": "preserve_damped.json"
+ },
+ "traj_config": {
+  "base_model": "Qwen/Qwen3Guard-Gen-4B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "lora_xs",
+  "rank": 8,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 1000,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/fisher/loraxs_r8_s_1",
+  "fisher_subspace": 0,
+  "heldout_source": "pool",
+  "cal_dataset": null,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-4B/fisher/loraxs_r8_s_1",
+ "n": 1000,
+ "m": 2000,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.075,
+  "heldout_risk": 0.1205
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.25,
+   "damp": 0.1,
+   "s": 0.023713737056616554,
+   "nonzero": 261,
+   "nonzero_res": 0,
+   "code": 966.1335349557662,
+   "pred_train": 0.128,
+   "train_risk": 0.14,
+   "heldout_risk": 0.1435,
+   "kl_true": 1.023256553340802,
+   "B": 0.78990495721946,
+   "D": {
+    "500": {
+     "disagreement": 0.048,
+     "D": 0.07847526840236244
+    },
+    "1000": {
+     "disagreement": 0.05,
+     "D": 0.07095643276593365
+    },
+    "2000": {
+     "disagreement": 0.0545,
+     "D": 0.06938995900235612
+    }
+   },
+   "B_plus_D": 0.8592949162218161,
+   "heldout_loss_vs_deployed": 0.022999999999999993,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.061
+  }
+ ]
+}

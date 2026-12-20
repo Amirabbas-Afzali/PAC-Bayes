@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "HPAI-BSC/Egida",
+        "adapter_type": "lora_xs",
+        "rank": 2,
+        "svd_rank": 4,
+        "weight_tying": false,
+        "global_scale": false,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 1,
+        "n_train": null,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 2
+    },
+    "compression_details": {
+        "compressed_bits": 4016,
+        "raw_stream_bits": 4704,
+        "quant_bits": 2,
+        "total_params": 784,
+        "num_units": 196,
+        "num_scales": 196,
+        "max_quantisation_error": 0.099365234375
+    },
+    "pac_bayes": {
+        "n": 792,
+        "beta": 0.05,
+        "empirical_risk": 0.15656565656565657,
+        "hypothesis_bits": 4018,
+        "kl_nats": 2797.5420207399393,
+        "bounds": {
+            "Catoni": 0.9910025406924591,
+            "McAllester": 1.0,
+            "Lotfi": 1.0,
+            "Thiemann": 1.0,
+            "Rivasplata": 1.0
+        }
+    },
+    "test_risk": 0.15306122448979592,
+    "n_test": 196,
+    "unquantised": {
+        "train_risk": 0.14898989898989898,
+        "test_risk": 0.14795918367346939
+    }
+}

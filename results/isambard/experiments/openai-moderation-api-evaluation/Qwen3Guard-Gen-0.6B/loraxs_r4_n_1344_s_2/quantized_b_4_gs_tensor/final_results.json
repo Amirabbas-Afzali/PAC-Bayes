@@ -1,0 +1,56 @@
+{
+    "config": {
+        "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+        "dataset_name": "mmathys/openai-moderation-api-evaluation",
+        "adapter_type": "lora_xs",
+        "rank": 4,
+        "svd_rank": 4,
+        "weight_tying": false,
+        "global_scale": false,
+        "quant_bits": [
+            2,
+            3,
+            4
+        ],
+        "train_epochs": 6,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 8,
+        "val_split_fraction": 0.0,
+        "beta": 0.05,
+        "seed": 2,
+        "n_train": null,
+        "subsample_seed": 0,
+        "output_root": "./experiments",
+        "current_quant_bits": 4
+    },
+    "compression_details": {
+        "compressed_bits": 14440,
+        "raw_stream_bits": 15680,
+        "quant_bits": 4,
+        "total_params": 3136,
+        "num_units": 196,
+        "num_scales": 196,
+        "max_quantisation_error": 0.0205078125
+    },
+    "pac_bayes": {
+        "n": 1344,
+        "beta": 0.05,
+        "empirical_risk": 0.0900297619047619,
+        "hypothesis_bits": 14445,
+        "kl_nats": 10026.373966799609,
+        "bounds": {
+            "Catoni": 0.9998038076353442,
+            "McAllester": 1.0,
+            "Lotfi": 1.0,
+            "Thiemann": 1.0,
+            "Rivasplata": 1.0
+        }
+    },
+    "test_risk": 0.12202380952380952,
+    "n_test": 336,
+    "unquantised": {
+        "train_risk": 0.09077380952380952,
+        "test_risk": 0.11904761904761904
+    }
+}

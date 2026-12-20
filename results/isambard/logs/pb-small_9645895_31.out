@@ -1,0 +1,3 @@
+Job 9646403 (pb-small) started on nid011066 at Sat Dec 19 22:17:49 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset mmathys/openai-moderation-api-evaluation -> experiments/openai-moderation-api-evaluation/Llama-Guard-3-1B
