@@ -33,7 +33,7 @@ FD_A="experiments/Aegis-AI-Content-Safety-Dataset-2.0/${MODEL##*/}/fisher/${TAG}
 FD_B="experiments/BeaverTails/${MODEL##*/}/fisher/${TAG}_s_${SEED}"
 for f in "$FD_A" "$FD_B"; do [[ -f "$f/fisher.npz" ]] || { echo "No Fisher at $f" >&2; exit 1; }; done
 
-TD=$(ls -d "$ROOT"/small/"${TAG}"_n_*_e6_s_"${SEED}" 2>/dev/null | head -1)
+TD=$(ls -d "$ROOT"/small/"${TAG}"_n_*_e6_s_"${SEED}" 2>/dev/null | head -1 || true)  # none yet on a fresh run (set -e)
 if [[ -z "$TD" || ! -f "$TD/w.npz" ]]; then
     uv run python src/train_trajectory.py --base_model "$MODEL" --dataset_name "$DATASET" \
         --adapter_type "$ATYPE" --rank "$R" "${AARGS[@]}" --n_train 0 --subsample_seed $(( SEED - 1 )) \
