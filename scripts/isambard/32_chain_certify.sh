@@ -5,6 +5,8 @@
 # one calibration Fisher per stage-1 resolution (6, at (A0, B_hat)) and forward passes.
 #   -> <run>/chain_certify.json, <run>/chain_w_hat_tau<tau>.npy
 #   HF_HUB_OFFLINE=1 sbatch scripts/isambard/32_chain_certify.sh
+# DATASET=<HF name> runs the same on another dataset (its own calibration prompts and Fisher), e.g. Aegis:
+#   DATASET=nvidia/Aegis-AI-Content-Safety-Dataset-2.0 ... sbatch scripts/isambard/32_chain_certify.sh
 
 #SBATCH --account=brics.u6aes
 #SBATCH --job-name=pb-chaincert
@@ -15,7 +17,7 @@
 #SBATCH --gpus=1
 #SBATCH --array=0-1
 
-export MODEL=meta-llama/Llama-Guard-3-1B DATASET=PKU-Alignment/BeaverTails
+export MODEL=meta-llama/Llama-Guard-3-1B DATASET="${DATASET:-PKU-Alignment/BeaverTails}"
 source scripts/isambard/env.sh
 NS=(8000 24984)
 TD="$ROOT/sweep/lora_r1_n_${NS[$SLURM_ARRAY_TASK_ID]}_e6_s_1"
