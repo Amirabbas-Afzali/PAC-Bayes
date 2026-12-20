@@ -45,12 +45,15 @@ for ax, (ds, dlab) in zip(axes[0], panels):
             if "B" not in r:
                 continue
             key = (round(r["heldout_risk"], 4), round(r["B"], 4))
-            seen.setdefault(key, []).append(f"{r['tau']:g}")
+            seen.setdefault(key, []).append(r["tau"])
         for k, ((h, b), taus) in enumerate(seen.items()):
             ax.scatter(h, b, color=col, marker=mk, s=60, zorder=3,
                        label=None if fr or k else f"{NAME}, chain-rule code, {lab}")
-            ax.annotate("τ = " + ", ".join(taus), (h, b), xytext=(6, 4), textcoords="offset points",
-                        fontsize=8, color=INK2)
+            all_t = sorted(r["tau"] for r in d["results"])
+            txt = (f"τ = {taus[0]:g}" if len(taus) == 1 else
+                   f"τ ≥ {min(taus):g}" if max(taus) == all_t[-1] else f"τ = {min(taus):g}–{max(taus):g}")
+            ax.annotate(txt, (h, b), xytext=(7, -12) if n == 8000 else (7, 5), textcoords="offset points",
+                        fontsize=8, color=col)
         ax.axvline(d["trained"]["heldout_risk"], color=col, ls="--", lw=1.3,
                    label=f"Trained {NAME}, held-out error, {lab}")
         p = json.load(open(f"{run}/preserve_damped.json"))
