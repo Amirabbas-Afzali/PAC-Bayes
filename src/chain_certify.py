@@ -65,6 +65,9 @@ def parse_args():
     p.add_argument("--m", type=int, default=2000, help="Fresh unlabelled prompts for D.")
     p.add_argument("--ms_report", default="500,1000")
     p.add_argument("--max_heldout", type=int, default=2000)
+    p.add_argument("--eval_frontier", action="store_true",
+                   help="also measure held-out error and D for every frontier point (reporting only)")
+    p.add_argument("--out_name", default="chain_certify.json")
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--grad_batch_size", type=int, default=4)
     p.add_argument("--grad_max_tokens", type=int, default=4096)
@@ -240,9 +243,23 @@ def main():
         print(f"[frontier] disagreement {pt['dis_cal']:.3f} code {pt['code']:.0f} | train "
               f"{pt['train_risk']:.3f} | B {pt['B']:.3f}", flush=True)
     out["points"] = [p for p, _ in points]
+    ref_f = sign(w, "fresh")
+
+    def held_and_D(wv):
+        dis_f = np.asarray(sign(wv, "fresh") != ref_f, np.float64)
+        D = {str(mm): {"disagreement": float(dis_f[:mm].mean()),
+                       "D": kl_upper(float(dis_f[:mm].mean()), mm, args.delta / 2)}
+             for mm in sorted({int(x) for x in args.ms_report.split(",")} | {len(dis_f)})}
+        return err(wv, "held", safe_h), D, len(dis_f)
+
+    if args.eval_frontier:  # reporting only: none of this enters any selection
+        for i in frontier:
+            pt, wv = points[i]
+            pt["heldout_risk"], pt["D"], m_f = held_and_D(wv)
+            print(f"[frontier eval] disagreement {pt['dis_cal']:.3f} B {pt['B']:.3f} | held-out "
+                  f"{pt['heldout_risk']:.3f} | D {pt['D'][str(m_f)]['D']:.3f}", flush=True)
 
     # ---- certificates: best bound within each cap; held-out error and D (fresh prompts, unused above)
-    ref_f = sign(w, "fresh")
     for tau in taus:
         ok = [i for i in frontier if points[i][0]["dis_cal"] <= tau]
         if not ok:
@@ -253,23 +270,22 @@ def main():
             continue
         i = min(ok, key=lambda k: points[k][0]["B"])
         pt, wv = points[i]
-        held = err(wv, "held", safe_h)
-        dis_f = np.asarray(sign(wv, "fresh") != ref_f, np.float64)
-        D = {str(mm): {"disagreement": float(dis_f[:mm].mean()),
-                       "D": kl_upper(float(dis_f[:mm].mean()), mm, args.delta / 2)}
-             for mm in sorted({int(x) for x in args.ms_report.split(",")} | {len(dis_f)})}
+        if "heldout_risk" in pt:
+            held, D, m_f = pt["heldout_risk"], pt["D"], len(ref_f)
+        else:
+            held, D, m_f = held_and_D(wv)
         res = {"tau": tau, **pt, "heldout_risk": held, "D": D,
-               "test_error_upper": trained["heldout_risk"] + D[str(len(dis_f))]["D"]}
+               "test_error_upper": trained["heldout_risk"] + D[str(m_f)]["D"]}
         np.save(os.path.join(args.traj_dir, f"chain_w_hat_tau{tau}.npy"), wv)
         print(f"[tau {tau}] B {pt['B']:.3f} (train {pt['train_risk']:.3f}, code {pt['code']:.0f} "
               f"nats) | held-out {held:.3f} (trained {trained['heldout_risk']:.3f}) | D "
-              f"{D[str(len(dis_f))]['D']:.3f} on {len(dis_f)} fresh prompts", flush=True)
+              f"{D[str(m_f)]['D']:.3f} on {m_f} fresh prompts", flush=True)
         out["results"].append(res)
 
     out["seconds"] = time.time() - t0
-    with open(os.path.join(args.traj_dir, "chain_certify.json"), "w") as f:
+    with open(os.path.join(args.traj_dir, args.out_name), "w") as f:
         json.dump(out, f, indent=1, default=float)
-    print(f"-> {os.path.join(args.traj_dir, 'chain_certify.json')} ({out['seconds'] / 60:.0f} min)")
+    print(f"-> {os.path.join(args.traj_dir, args.out_name)} ({out['seconds'] / 60:.0f} min)")
 
 
 if __name__ == "__main__":

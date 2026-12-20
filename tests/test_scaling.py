@@ -546,3 +546,11 @@ def test_chain_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type
     if adapter_type == "lora":  # stage 2 really coded A somewhere (B_hat non-zero)
         assert any(pt["gamma2"] is not None and pt["nonzero2"] > 0 for pt in p["points"])
     assert (out / "chain_w_hat_tau1.0.npy").exists()
+    # --eval_frontier: every frontier point gets held-out error and D; the tau picks reuse them
+    monkeypatch.setattr(sys, "argv", sys.argv + ["--eval_frontier", "--out_name", "sweep.json"])
+    cc.main()
+    q = json.loads((out / "sweep.json").read_text())
+    fr = [pt for pt in q["points"] if "B" in pt]
+    assert fr and all("heldout_risk" in pt and set(pt["D"]) == {"5", "10"} for pt in fr)
+    lq = [r for r in q["results"] if r["tau"] == 1.0][0]
+    assert lq["heldout_risk"] == pytest.approx(loose["heldout_risk"]) and lq["B"] == pytest.approx(loose["B"])
