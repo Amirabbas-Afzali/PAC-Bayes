@@ -12,10 +12,13 @@ fixed function of the decoded B_hat and the unlabelled calibration prompts, neve
 (3 x 5 x 33 entries each) are fixed in advance and the code pays ln K1 + ln K2.
 
 Selection (any rule may look at S and the calibration prompts; the fresh prompts of D are never
-used): stage 1 takes, for each (gamma, c), the coarsest resolution whose model (A0, B_hat)
-disagrees with (A0, B) on at most tau/2 of the calibration prompts, and keeps the shortest code;
-stage 2 does the same for the final model against the trained adapter (at most tau), and keeps the
-best bound. Each check is one exact forward pass over the calibration prompts (bisection over s).
+used). Stage 1 cannot be judged on its own: (A0, B) is itself close to pi_ref, since B acts through
+the random A0, so only the final model tells whether B_hat kept what A needs. So the script traces
+the trade-off: for a few stage-1 resolutions it computes the Fisher at (A0, B_hat) and a grid of
+stage-2 roundings, and records each final model's code and its disagreement with the trained
+adapter on the calibration prompts (one forward pass each); training error and the bound are
+computed for the frontier (shortest code at each disagreement), and for each cap tau the best bound
+among frontier points within it is certified.
 
 Certificate (delta split in two, as preserve_certify.py): B = kl-inverse Occam bound of the chosen
 adapter at delta/2, and its certified loss D against the trained adapter: kl upper bound on their
@@ -50,10 +53,15 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--traj_dir", required=True)
-    p.add_argument("--taus", default="0.05,0.1", help="Caps on disagreement with the trained adapter "
-                                                      "(calibration prompts).")
+    p.add_argument("--taus", default="0.05,0.1,0.15,0.2",
+                   help="Caps on disagreement with the trained adapter (calibration prompts).")
+    p.add_argument("--s1_index", type=lambda x: [int(i) for i in x.split(",")], default=[0, 4, 8, 12, 16, 20],
+                   help="Stage-1 resolutions searched (indices into S_GRID_FINE; one Fisher each).")
+    p.add_argument("--s2_index", type=lambda x: [int(i) for i in x.split(",")],
+                   default=[0, 4, 8, 12, 16, 20, 24, 28, 32], help="Stage-2 resolutions searched.")
     p.add_argument("--gammas", default="0.5,0.25", help="Metric powers searched (menu: all GAMMAS).")
-    p.add_argument("--damps", default="0,0.01", help="Dampings searched (menu: all DAMPS).")
+    p.add_argument("--damps", default="0", help="Stage-1 dampings searched (menu: all DAMPS; stage 2 "
+                                                 "undamped: the pilot's span already holds A's effect).")
     p.add_argument("--m", type=int, default=2000, help="Fresh unlabelled prompts for D.")
     p.add_argument("--ms_report", default="500,1000")
     p.add_argument("--max_heldout", type=int, default=2000)
@@ -84,7 +92,7 @@ class Signs:
         return self.judge.log_odds(np.asarray(w, np.float64), sorted_p)[inv] > 0
 
 
-def coarsest_within(feasible, n_grid):
+def coarsest_within(feasible, n_grid):  # (kept for reference; the frontier search replaced it)
     """Largest grid index j with feasible(j) (feasibility assumed to shrink as s grows), by
     bisection; None if even the finest resolution is infeasible."""
     if not feasible(0):
@@ -170,118 +178,91 @@ def main():
     trained = {"train_risk": err(w, "S", safe_s), "heldout_risk": err(w, "held", safe_h)}
     w1 = np.zeros_like(w)
     w1[one] = w[one]  # (A0, B): stage 1 exact, stage 2 at its origin
-    sign1_cal = sign(w1, "cal")
     print(f"[trained] train {trained['train_risk']:.3f} held-out {trained['heldout_risk']:.3f} | "
-          f"(A0, B): disagreement {np.mean(sign1_cal != ref_cal):.3f} with it on calibration", flush=True)
+          f"(A0, B) disagrees with it on {np.mean(sign(w1, 'cal') != ref_cal):.3f} of calibration "
+          f"prompts, pi_ref on {np.mean(sign(np.zeros_like(w), 'cal') != ref_cal):.3f}", flush=True)
     z1 = m1.project(w[one])
     out = {"config": vars(args), "traj_config": cfg, "n": n, "K1": K1, "K2": K2,
-           "trained": trained, "results": []}
-    cache2 = {}
+           "trained": trained, "points": [], "results": []}
 
+    # ---- the trade-off: stage-1 resolutions x stage-2 roundings, each final model's code and its
+    # disagreement with the trained adapter on the calibration prompts (one forward pass each)
+    points = []
+    for g1 in gammas[:1]:
+        for c1 in damps:
+            for j1 in args.s1_index:
+                s1 = S_GRID_FINE[j1]
+                q1, q1r, b_hat = m1.quantise(w[one], g1, c1, s1, z1)
+                code1 = code_length_damped(q1, q1r, s1, K1, cfg["seed"])
+                w1h = np.zeros_like(w)
+                w1h[one] = b_hat
+                t1 = time.time()
+                m2 = a_fisher(cfg, w1h, two, p_cal, args)
+                print(f"[stage 1] g {g1} c {c1:g} s {s1:.4g}: code {code1['total']:.0f} nats, nnz "
+                      f"{code1['nonzero']} | Fisher at (A0, B_hat): rank {len(m2.phi)}, "
+                      f"{time.time() - t1:.0f}s", flush=True)
+                cands = [(None, None, None, np.zeros(len(two)), None)]  # A = A0
+                if len(m2.phi):
+                    z2 = m2.project(w[two])
+                    for g2 in gammas:
+                        for j2 in args.s2_index:
+                            q2, q2r, a_hat = m2.quantise(w[two], g2, 0.0, S_GRID_FINE[j2], z2)
+                            cands.append((g2, 0.0, S_GRID_FINE[j2], a_hat, (q2, q2r)))
+                for g2, c2, s2, a_hat, qq in cands:
+                    wv = w1h.copy()
+                    wv[two] = a_hat
+                    dis = float(np.mean(sign(wv, "cal") != ref_cal))
+                    if qq is None:
+                        code2, nnz2 = math.log(K2), 0
+                    else:
+                        cl = code_length_damped(qq[0], qq[1], s2, K2, cfg["seed"])
+                        code2, nnz2 = cl["top_nats"] + cl["res_nats"] + math.log(K2), cl["nonzero"]
+                    pt = {"gamma1": g1, "damp1": c1, "s1": s1, "nonzero1": code1["nonzero"],
+                          "code1": code1["total"], "gamma2": g2, "damp2": c2, "s2": s2,
+                          "nonzero2": nnz2, "code2": code2, "code": code1["total"] + code2,
+                          "dis_cal": dis}
+                    points.append((pt, wv))
+                    print(f"   stage 2 g {g2} s {s2 if s2 is None else round(s2, 5)}: code "
+                          f"{pt['code']:.0f} nats (nnz {nnz2}) | disagreement {dis:.3f}", flush=True)
+                del m2
+
+    # training error and bound for the points on the frontier (lowest code at each disagreement)
+    order = sorted(range(len(points)), key=lambda i: (points[i][0]["dis_cal"], points[i][0]["code"]))
+    frontier, best_code = [], float("inf")
+    for i in order:
+        if points[i][0]["code"] < best_code:
+            frontier.append(i)
+            best_code = points[i][0]["code"]
+    for i in frontier:
+        pt, wv = points[i]
+        pt["train_risk"] = err(wv, "S", safe_s)
+        pt["B"] = occam_bound(pt["train_risk"], n, pt["code"], args.delta / 2)
+        print(f"[frontier] disagreement {pt['dis_cal']:.3f} code {pt['code']:.0f} | train "
+              f"{pt['train_risk']:.3f} | B {pt['B']:.3f}", flush=True)
+    out["points"] = [p for p, _ in points]
+
+    # ---- certificates: best bound within each cap; held-out error and D (fresh prompts, unused above)
+    ref_f = sign(w, "fresh")
     for tau in taus:
-        # ---- stage 1: B_hat close to B, shortest code
-        best1 = None
-        for g in gammas:
-            for c in damps:
-                memo = {}
-
-                def ok1(j, g=g, c=c, memo=memo):
-                    if j not in memo:
-                        q, qr, b_hat = m1.quantise(w[one], g, c, S_GRID_FINE[j], z1)
-                        wv = np.zeros_like(w)
-                        wv[one] = b_hat
-                        dis = float(np.mean(sign(wv, "cal") != sign1_cal))
-                        memo[j] = (dis <= tau / 2, dis, q, qr, b_hat)
-                    return memo[j][0]
-
-                j = coarsest_within(ok1, len(S_GRID_FINE))
-                if j is None:
-                    continue
-                _, dis, q, qr, b_hat = memo[j]
-                code = code_length_damped(q, qr, S_GRID_FINE[j], K1, cfg["seed"])
-                print(f"[tau {tau} stage 1] g {g} c {c:g} s {S_GRID_FINE[j]:.4f}: code "
-                      f"{code['total']:.0f} nats, nnz {code['nonzero']}, disagreement {dis:.3f}",
-                      flush=True)
-                if best1 is None or code["total"] < best1["code"]["total"]:
-                    best1 = {"gamma": g, "damp": c, "s": S_GRID_FINE[j], "code": code,
-                             "dis_stage1": dis, "b_hat": b_hat}
-        if best1 is None:
-            out["results"].append({"tau": tau, "status": "no stage-1 rounding within tau/2"})
+        ok = [i for i in frontier if points[i][0]["dis_cal"] <= tau]
+        if not ok:
+            out["results"].append({"tau": tau, "status": "no rounding within tau",
+                                   "min_disagreement": min(p["dis_cal"] for p, _ in points)})
+            print(f"[tau {tau}] none (smallest disagreement "
+                  f"{min(p['dis_cal'] for p, _ in points):.3f})", flush=True)
             continue
-
-        # ---- stage 2: the A-block in the Fisher at (A0, B_hat)
-        key = (best1["gamma"], best1["damp"], best1["s"])
-        w1h = np.zeros_like(w)
-        w1h[one] = best1["b_hat"]
-        if key not in cache2:
-            t1 = time.time()
-            cache2[key] = a_fisher(cfg, w1h, two, p_cal, args)
-            print(f"[stage 2] Fisher at (A0, B_hat): rank {len(cache2[key].phi)}, "
-                  f"{time.time() - t1:.0f}s", flush=True)
-        m2 = cache2[key]
-        best = None
-        if len(m2.phi) == 0:  # B_hat = 0: A has no effect again, stage 2 codes only "A = A0"
-            dis = float(np.mean(sign(w1h, "cal") != ref_cal))
-            if dis <= tau:
-                tr = err(w1h, "S", safe_s)
-                total = best1["code"]["total"] + math.log(K2)
-                best = {"gamma2": None, "damp2": None, "s2": None, "code_total": total,
-                        "code_stage1": best1["code"]["total"], "code_stage2": math.log(K2),
-                        "nonzero_stage2": 0, "train_risk": tr,
-                        "B": occam_bound(tr, n, total, args.delta / 2), "dis_cal": dis,
-                        "w_hat": w1h.copy()}
-        z2 = m2.project(w[two]) if len(m2.phi) else None
-        for g in (gammas if len(m2.phi) else []):
-            for c in damps:
-                memo = {}
-
-                def ok2(j, g=g, c=c, memo=memo):
-                    if j not in memo:
-                        q, qr, a_hat = m2.quantise(w[two], g, c, S_GRID_FINE[j], z2)
-                        wv = w1h.copy()
-                        wv[two] = a_hat
-                        dis = float(np.mean(sign(wv, "cal") != ref_cal))
-                        memo[j] = (dis <= tau, dis, q, qr, wv)
-                    return memo[j][0]
-
-                j = coarsest_within(ok2, len(S_GRID_FINE))
-                if j is None:
-                    print(f"[tau {tau} stage 2] g {g} c {c:g}: none within tau", flush=True)
-                    continue
-                _, dis, q, qr, wv = memo[j]
-                c2 = code_length_damped(q, qr, S_GRID_FINE[j], K2, cfg["seed"])
-                total = best1["code"]["total"] + c2["top_nats"] + c2["res_nats"] + math.log(K2)
-                tr = err(wv, "S", safe_s)
-                bound = occam_bound(tr, n, total, args.delta / 2)
-                print(f"[tau {tau} stage 2] g {g} c {c:g} s {S_GRID_FINE[j]:.4f}: code {total:.0f} "
-                      f"nats (stage 2 {c2['top_nats'] + c2['res_nats']:.0f}, nnz {c2['nonzero']}) | "
-                      f"train {tr:.3f} disagreement {dis:.3f} | B {bound:.3f}", flush=True)
-                if best is None or bound < best["B"]:
-                    best = {"gamma2": g, "damp2": c, "s2": S_GRID_FINE[j], "code_total": total,
-                            "code_stage1": best1["code"]["total"],
-                            "code_stage2": c2["top_nats"] + c2["res_nats"] + math.log(K2),
-                            "nonzero_stage2": c2["nonzero"], "train_risk": tr, "B": bound,
-                            "dis_cal": dis, "w_hat": wv}
-        if best is None:
-            out["results"].append({"tau": tau, "stage1": {k: v for k, v in best1.items()
-                                                          if k != "b_hat"},
-                                   "status": "no stage-2 rounding within tau"})
-            continue
-
-        # ---- report: held-out error, and D on the fresh prompts (never used above)
-        wv = best.pop("w_hat")
+        i = min(ok, key=lambda k: points[k][0]["B"])
+        pt, wv = points[i]
         held = err(wv, "held", safe_h)
-        dis_f = np.asarray(sign(wv, "fresh") != sign(w, "fresh"), np.float64)
+        dis_f = np.asarray(sign(wv, "fresh") != ref_f, np.float64)
         D = {str(mm): {"disagreement": float(dis_f[:mm].mean()),
                        "D": kl_upper(float(dis_f[:mm].mean()), mm, args.delta / 2)}
              for mm in sorted({int(x) for x in args.ms_report.split(",")} | {len(dis_f)})}
-        res = {"tau": tau, "stage1": {k: v for k, v in best1.items() if k != "b_hat"}, **best,
-               "heldout_risk": held, "D": D,
+        res = {"tau": tau, **pt, "heldout_risk": held, "D": D,
                "test_error_upper": trained["heldout_risk"] + D[str(len(dis_f))]["D"]}
         np.save(os.path.join(args.traj_dir, f"chain_w_hat_tau{tau}.npy"), wv)
-        print(f"[tau {tau}] B {best['B']:.3f} (train {best['train_risk']:.3f}, code "
-              f"{best['code_total']:.0f} nats = {best['code_stage1']:.0f} + {best['code_stage2']:.0f}) | "
-              f"held-out {held:.3f} (trained {trained['heldout_risk']:.3f}) | D "
+        print(f"[tau {tau}] B {pt['B']:.3f} (train {pt['train_risk']:.3f}, code {pt['code']:.0f} "
+              f"nats) | held-out {held:.3f} (trained {trained['heldout_risk']:.3f}) | D "
               f"{D[str(len(dis_f))]['D']:.3f} on {len(dis_f)} fresh prompts", flush=True)
         out["results"].append(res)
 

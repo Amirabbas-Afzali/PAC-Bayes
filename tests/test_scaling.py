@@ -529,18 +529,20 @@ def test_chain_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type
     sv = np.load(out / "w.npz")
     np.savez(out / "w.npz", w=sv["w"] * 400, epoch=sv["epoch"])
     monkeypatch.setattr(sys, "argv", ["chain_certify.py", "--traj_dir", str(out), "--taus", "0.0,0.5,1.0",
+                                      "--s1_index", "0,20", "--s2_index", "0,16,32",
                                       "--m", "10", "--ms_report", "5", "--max_heldout", "30"])
     cc.main()
     p = json.loads((out / "chain_certify.json").read_text())
-    tight = [r for r in p["results"] if r["tau"] == 0.0][0]
-    assert tight.get("status") == "no stage-2 rounding within tau" or tight["dis_cal"] == 0.0
     assert p["K1"] == p["K2"] == 495 and len(p["results"]) == 3
+    # 2 stage-1 resolutions x (A = A0, plus 2 gammas x 3 resolutions when the Fisher is non-empty)
+    assert 2 <= len(p["points"]) <= 2 * (1 + 2 * 3)
+    assert all(pt["code"] == pytest.approx(pt["code1"] + pt["code2"]) for pt in p["points"])
+    assert all(pt["code"] >= 2 * math.log(495) for pt in p["points"])
     loose = [r for r in p["results"] if r["tau"] == 1.0][0]  # tau = 1: always feasible
     assert loose["dis_cal"] <= 1.0 and 0 <= loose["train_risk"] <= loose["B"] <= 1
-    # stage 2 really coded the second block somewhere (B_hat non-zero, Fisher at (A0, B_hat))
-    if adapter_type == "lora":
-        assert any(r.get("gamma2") is not None and r["nonzero_stage2"] > 0 for r in p["results"])
-    assert loose["code_total"] >= 2 * math.log(495)
-    assert loose["code_total"] == pytest.approx(loose["code_stage1"] + loose["code_stage2"])
     assert set(loose["D"]) == {"5", "10"} and 0 <= loose["D"]["10"]["D"] <= 1
+    tight = [r for r in p["results"] if r["tau"] == 0.0][0]
+    assert tight.get("status") == "no rounding within tau" or tight["dis_cal"] == 0.0
+    if adapter_type == "lora":  # stage 2 really coded A somewhere (B_hat non-zero)
+        assert any(pt["gamma2"] is not None and pt["nonzero2"] > 0 for pt in p["points"])
     assert (out / "chain_w_hat_tau1.0.npy").exists()
