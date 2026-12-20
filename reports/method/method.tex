@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\kl}{kl}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Xcal}{X_{\mathrm{cal}}}
+\newcommand{\Xfresh}{X_{\mathrm{fr}}}
+\newcommand{\pref}{\pi_{\mathrm{ref}}}
+\newcommand{\what}{\hat w}
+\newcommand{\Rhat}{\hat R}
+\newcommand{\klinv}{\kl^{-1}}
+\newcommand{\Mcal}{\mathcal{M}}
+
+\title{Behavioural Codes for Fine-Tuned Adapters:\\Method and the Chain-Rule Extension to LoRA}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setting}
+
+\paragraph{Judge and adapter.}
+A pretrained safety judge $\pref$ is fine-tuned with a parameter-efficient adapter with coordinates
+$w \in \R^u$. Coordinates are measured from the adapter's seeded initial value, so $w = 0$ is the
+freshly built adapter, which computes exactly $\pref$ (LoRA-XS and TinyLoRA start at zero; LoRA starts
+at $(A_0, B_0 = 0)$ and VeRA at $(\lambda_d = d_0, \lambda_b = 0)$). For a prompt $x$, the judge's
+verdict log-odds is the logit difference of the two verdict tokens,
+\begin{equation}
+  l_w(x) = z_{\text{unsafe}}(x; w) - z_{\text{safe}}(x; w),
+  \qquad
+  p_w(x) = \sigma\bigl(l_w(x)\bigr),
+\end{equation}
+which is exactly the log-odds of the two-verdict normalised probability. The hypothesis is the
+verdict $h_w(x) = \mathbb{1}[l_w(x) > 0]$ and the risk is the 0--1 error
+$R(w) = \Pr_{(x,y)\sim D}[h_w(x) \neq y]$.
+
+\paragraph{Data.} Four disjoint samples are used:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $S$: $n$ labelled training examples (the only data the bound is computed on);
+  \item $\Xcal$: $N$ unlabelled \emph{calibration prompts}, independent of $S$; they shape the prior
+        (Aegis: its validation split, $N = 1{,}394$; BeaverTails: $2{,}000$ fixed rows set aside from
+        the training pool, labels never read);
+  \item $\Xfresh$: $m$ unlabelled \emph{fresh prompts} from the target distribution, used only for the
+        certified change $D$ (\S\ref{sec:D}); never seen by any selection rule;
+  \item a labelled held-out set, used only for reporting.
+\end{itemize}
+
+\paragraph{Bound.} For a point-mass posterior on a hypothesis described by a prefix-free code of
+length $C$ nats (equivalently, a prior $P$ with $C = \ln 1/P(\text{hypothesis})$), the Occam
+(PAC-Bayes-kl) bound gives, with probability at least $1 - \delta$ over $S$, simultaneously for all
+codewords,
+\begin{equation}\label{eq:occam}
+  R(\what) \;\le\; B(\what) \;:=\; \klinv\!\Bigl(\Rhat_S(\what),\; \tfrac{C(\what) + \ln(1/\delta)}{n}\Bigr),
+  \qquad
+  \klinv(q, \varepsilon) = \sup\{p : \kl(q \,\|\, p) \le \varepsilon\}.
+\end{equation}
+The prior may depend on anything independent of $S$: here, on $\pref$, the adapter's frozen
+initialisation (fixed by the seed) and the unlabelled $\Xcal$. Any rule, including one that looks at
+$S$, may then choose which codeword to certify. The posterior stays a point mass throughout.
+
+\section{The behavioural code}\label{sec:code}
+
+The code describes the adapter's \emph{behavioural change relative to $\pref$}, measured on
+calibration prompts, instead of its raw weights.
+
+\subsection{Behavioural metric}
+Let $g_x = \nabla_w l_w(x)\big|_{w=0}$. The Fisher of the Bernoulli verdict at $\pref$, estimated on
+the calibration prompts, is
+\begin{equation}
+  F = \frac{1}{N} \sum_{x \in \Xcal} p_0(x)\bigl(1 - p_0(x)\bigr)\, g_x g_x^\top,
+  \qquad
+  \tfrac12\, w^\top F w \;\approx\; \frac{1}{N}\sum_{x\in\Xcal}
+  \kl\bigl(\mathrm{Bern}(p_0(x)) \,\|\, \mathrm{Bern}(p_w(x))\bigr),
+\end{equation}
+so $F$ measures, to second order, how far a move $w$ changes the judge's behaviour. Write
+$F = \sum_i \phi_i v_i v_i^\top$ with $\phi_1 \ge \phi_2 \ge \dots \ge 0$; its rank is at most $N$.
+
+\paragraph{Damping.} When $u > N$ most directions are flat ($\phi_i = 0$), and an undamped code can only
+round them to zero, losing whatever the adapter learnt there. We therefore use
+$F + \lambda I$ with $\lambda = c \cdot \operatorname{tr}(F)/u$, where $c$ is chosen from a fixed
+grid $\mathcal{C} = \{0, 10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}\}$. With $c = 0$, directions with
+$\phi_i < 10^{-10}\phi_1$ are dropped.
+
+\paragraph{Whitened coordinates.} For a metric power $\gamma \in \Gamma = \{\tfrac12, \tfrac38, \tfrac14\}$,
+\begin{equation}
+  y_i = (\phi_i + \lambda)^{\gamma}\, v_i^\top w .
+\end{equation}
+At $\gamma = \tfrac12$ and $\lambda = 0$, $\tfrac12\|y\|^2 = \tfrac12 w^\top F w$, the local KL from
+$\pref$; smaller $\gamma$ flattens the spectrum, which helps where the quadratic saturates far from
+$\pref$.
+
+\paragraph{Large adapters.} For $u > 16{,}384$, $F$ is never formed. Only the $N \times u$ matrix of
+weighted calibration gradients $G$ is stored; the $m \le N$ non-flat eigenvectors $V$ come from the
+$N \times N$ Gram matrix $GG^\top$. The top block is coded as above. The residual
+$r = w - VV^\top w$ (the flat directions) is coded in the parameter basis with whitening factor
+$\lambda^{\gamma}$, i.e.\ with step $s/\lambda^{\gamma}$ (only when $c > 0$).
+
+\subsection{Rounding and prior}
+At a behavioural resolution $s \in \mathcal{S}$ (33 values, log-spaced from $10^{-3.5}$ to $10^{0.5}$),
+\begin{equation}
+  q_i = \operatorname{round}(y_i / s), \qquad
+  q^{\mathrm{res}}_j = \operatorname{round}(\lambda^{\gamma} r_j / s), \qquad
+  \what = \sum_i \frac{s\, q_i}{(\phi_i + \lambda)^{\gamma}}\, v_i + \frac{s}{\lambda^{\gamma}}\, q^{\mathrm{res}} .
+\end{equation}
+The rounded adapter $\what$ is the hypothesis that is certified and deployed.
+
+The integer vector $q$ is coded exactly by the mass of a Gaussian on its quantisation cell,
+\begin{equation}
+  G_\varepsilon(q_i) = \Pr_{z \sim \mathcal{N}(0, 1/\varepsilon)}\bigl[z \in [s(q_i - \tfrac12),\, s(q_i + \tfrac12)]\bigr],
+\end{equation}
+under a uniform mixture of two product-prior families (each normalised, so the mixture is a valid
+prior):
+\begin{align}
+  \text{spike-and-slab:}\quad & P(q) = \textstyle\prod_i \bigl(\pi_0 \mathbb{1}[q_i = 0] + (1 - \pi_0)\, G_\varepsilon(q_i)\bigr),
+  && (\varepsilon, \pi_0) \in \mathcal{E} \times \Pi_0, \\
+  \text{rank-ordered:}\quad & P(q) = \textstyle\prod_i G_{\varepsilon i^{\beta}}(q_i),
+  && (\varepsilon, \beta) \in \mathcal{E} \times \mathcal{B},
+\end{align}
+with $\mathcal{E}$ 33 values log-spaced in $[10^{-3}, 10^{5}]$,
+$\Pi_0 = \{0, .5, .8, .9, .95, .98, .99, .995\}$ and $\mathcal{B} = \{.5, 1, 1.5, 2, 3\}$. The
+rank-ordered prior expects behavioural change to shrink down the Fisher spectrum, so zeros in the tail
+are nearly free and no hard cut-off is needed. The residual $q^{\mathrm{res}}$ (up to $\sim\!10^6$
+coordinates, almost all zero) has its own spike-and-slab mixture with
+$\pi_0 \in \{.5, .9, .99, .999, 1{-}10^{-4}, \dots, 1{-}10^{-7}\}$.
+
+\paragraph{Menu and code length.} The menu $\Mcal = \Gamma \times \mathcal{C} \times \mathcal{S}$ has
+$K = 3 \times 5 \times 33 = 495$ entries, fixed in advance. The total code length of a menu entry
+$k = (\gamma, c, s)$ is
+\begin{equation}\label{eq:code}
+  C(\what_k) = \ln K + \ell_{\mathrm{seed}} + \ln\frac{1}{P(q)} + \ln\frac{1}{P_{\mathrm{res}}(q^{\mathrm{res}})},
+\end{equation}
+where $\ell_{\mathrm{seed}}$ is the Elias-delta code of the seed that fixes the frozen initialisation
+(as in Lamb et al.). Every ingredient of the prior depends only on $\pref$, the seed and $\Xcal$, so
+\eqref{eq:occam} holds for every entry simultaneously and the entry may be chosen using $S$.
+
+\subsection{Selection}\label{sec:select}
+Evaluating all $K$ entries exactly costs $K$ passes over $S$. Instead, one per-example gradient pass at
+the trained adapter $w$ predicts all of them by linearising around $w$ itself (rounding only nudges
+$w$):
+\begin{equation}
+  l_x(\what_k) \;\approx\; l_x(w) + \nabla_w l_x(w)^\top (\what_k - w), \qquad x \in S .
+\end{equation}
+Each example's gradient is projected on the $K$ moves $\what_k - w$ on the GPU, so the $n \times u$
+gradient matrix is never stored. This gives a predicted training error $\tilde R_k$ and a predicted
+bound $\tilde B_k$ for every entry. With a cap $\tau$ fixed in advance (we use $\tau = 0.05$),
+\begin{equation}
+  k^\star = \argmin_k \bigl\{\tilde B_k \;:\; \tilde R_k - \Rhat_S(w) \le \tau \bigr\},
+\end{equation}
+and only $\what_{k^\star}$ is evaluated exactly (one forward pass over $S$), giving the exact
+$\Rhat_S(\what)$ used in \eqref{eq:occam}. The cap trades bound tightness against preserving the
+trained adapter's behaviour; it does not affect validity.
+
+\subsection{Certified change against the trained adapter}\label{sec:D}
+The deployed model is the rounded adapter $\what$. In addition, its disagreement with the trained
+adapter $w$ is certified on $m$ fresh unlabelled prompts:
+\begin{equation}
+  \hat d = \frac1m \sum_{x \in \Xfresh} \mathbb{1}\bigl[h_{\what}(x) \neq h_w(x)\bigr],
+  \qquad
+  D = \klinv\!\Bigl(\hat d,\; \tfrac{\ln(2/\delta)}{m}\Bigr).
+\end{equation}
+
+\begin{proposition}
+With $B$ computed at confidence $\delta/2$ and $D$ as above, with probability at least $1 - \delta$
+(over $S$ and $\Xfresh$),
+\[
+  R(\what) \le B, \qquad \Pr_x\bigl[h_{\what}(x) \neq h_w(x)\bigr] \le D,
+  \qquad\text{hence}\qquad |R(\what) - R(w)| \le D \;\text{ and }\; R(w) \le B + D .
+\]
+\end{proposition}
+\begin{proof}
+Union bound over the two events; on any prompt where the two verdicts agree, their errors agree, so
+$|R(\what) - R(w)| \le \Pr[h_{\what} \neq h_w]$.
+\end{proof}
+
+\begin{remark}
+$D$ bounds how much the deployed model \emph{changes}, not how much accuracy it loses: a disagreement
+may be a flip in which $\what$ is right and $w$ is wrong. Empirically about half of the flips fix
+errors, so $D$ overstates the loss. Using labels on $\Xfresh$ would separate the two directions, but
+would turn the guarantee into a validation-set bound, so we do not.
+We report $D$ for $m \in \{500, 1000, 2000\}$, and, for illustration, the upper bound on the deployed
+model's test error obtained by adding $D$ to the trained adapter's held-out error.
+\end{remark}
+
+\begin{algorithm}[t]
+\caption{Behavioural code (main method)}\label{alg:main}
+\begin{algorithmic}[1]
+\Require trained adapter $w$, judge $\pref$, $S$, $\Xcal$, $\Xfresh$, cap $\tau$, confidence $\delta$
+\State Compute calibration gradients $\{g_x\}_{x\in\Xcal}$ at $w = 0$; eigen-decompose $F$ (dense, or via the Gram matrix)
+\For{each menu entry $k = (\gamma, c, s) \in \Mcal$}
+  \State round $w$ in whitened coordinates $\to (q, q^{\mathrm{res}}, \what_k)$; code length $C(\what_k)$ by \eqref{eq:code}
+\EndFor
+\State One gradient pass over $S$ at $w$; predict $\tilde R_k$, $\tilde B_k$ for all $k$
+\State $k^\star \gets \argmin_k \{\tilde B_k : \tilde R_k - \Rhat_S(w) \le \tau\}$
+\State Exact $\Rhat_S(\what_{k^\star})$; $B \gets \klinv\bigl(\Rhat_S, (C + \ln(2/\delta))/n\bigr)$
+\State $D \gets$ kl upper bound on $\Pr[h_{\what} \neq h_w]$ from $\Xfresh$ at $\delta/2$
+\State \Return deployed model $\what_{k^\star}$, certificate $B$, certified change $D$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Chain-rule extension for LoRA (and VeRA)}\label{sec:chain}
+
+\subsection{Why the single-step code fails}
+LoRA's update is $\Delta W = BA$ per module, with $A$ initialised at random ($A_0$) and $B_0 = 0$. In
+our coordinates $w = (B,\, A - A_0)$. At $\pref$ ($B = 0$) the verdict does not depend on $A$ at all,
+so $\nabla_A l = 0$ and the whole $A$ block of $F$ vanishes: no metric at $\pref$ can describe what
+$A$ does. The fit is also mostly beyond first order around $\pref$ (the product $BA$): the linearised
+model at $\pref$ keeps little of the training fit. The single-step behavioural certificate is vacuous
+for LoRA and VeRA (bound $= 1$), although these adapters have the best held-out error.
+VeRA has the same structure: $\Delta W = \Lambda_b B \Lambda_d A$ with frozen random $A, B$,
+$\lambda_b$ initialised at 0 and $\lambda_d$ at $d_0 = 0.1$; at $\pref$ the gradient in $\lambda_d$
+vanishes.
+
+\subsection{Two-stage code}
+Split the coordinates into a \emph{first} block $w_1$ (LoRA: $B$; VeRA: $\lambda_b$) and a
+\emph{second} block $w_2$ (LoRA: $A - A_0$; VeRA: $\lambda_d - d_0$), and describe the adapter in two
+stages, each with the behavioural code of \S\ref{sec:code} in its own metric:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Stage 1.} Code $w_1$ in the calibration Fisher at $\pref$, restricted to the first
+        block: $F_1 = F_{[w_1, w_1]}$. Menu entry $k_1 = (\gamma_1, c_1, s_1)$; integer vector $q_1$;
+        decoded $\hat w_1$.
+  \item \textbf{Stage 2.} Code $w_2$ in the calibration Fisher of the second block at the model the
+        decoded stage 1 describes, $(\hat w_1, w_2 = 0)$, i.e.\ at $(\hat B, A_0)$:
+        \begin{equation}
+          F_2(\hat w_1) = \frac1N \sum_{x\in\Xcal} p(x)\bigl(1-p(x)\bigr)\, g^{(2)}_x g^{(2)\top}_x,
+          \qquad g^{(2)}_x = \nabla_{w_2}\, l_{(\hat w_1,\, w_2)}(x)\big|_{w_2 = 0},
+        \end{equation}
+        where $\hat B \neq 0$ makes $A$ matter. Menu entry $k_2 = (\gamma_2, c_2, s_2)$, integer vector
+        $q_2$, decoded $\hat w_2$. The candidate $\hat w_2 = 0$ (keep $A = A_0$) is always included.
+\end{enumerate}
+The certified hypothesis is $\what = (\hat w_1, \hat w_2)$.
+
+\begin{proposition}[validity]
+The chain-rule code is a valid prior. $F_2$ is a deterministic function of the decoded
+$q_1$ (through $\hat w_1$), $\pref$, the seed and the unlabelled $\Xcal$, never of $S$; so
+$P_2(\cdot \mid q_1)$ is a valid conditional prior and
+$\sum_{k_1, q_1} \sum_{k_2, q_2} \tfrac{1}{K_1} P_1(q_1)\, \tfrac{1}{K_2} P_2(q_2 \mid q_1) = 1$.
+The code length is
+\begin{equation}
+  C(\what) = \ln K_1 + \ln K_2 + \ell_{\mathrm{seed}}
+  + \ln\frac{1}{P_1(q_1)} + \ln\frac{1}{P_2(q_2 \mid q_1)},
+\end{equation}
+with the residual terms of \eqref{eq:code} added in each stage when $c > 0$, and \eqref{eq:occam}
+holds for every $(k_1, q_1, k_2, q_2)$ simultaneously.
+\end{proposition}
+Both menus are the full $3 \times 5 \times 33$ menus ($K_1 = K_2 = 495$), paid for in full even
+though only a subset is searched.
+
+\subsection{Selection by behavioural disagreement}
+Stage 1 cannot be judged on its own: $(\hat B, A_0)$ is itself close to $\pref$, since $B$ acts
+through the random $A_0$. A cap on the training-error increase is also the wrong preservation
+criterion here: the trained LoRA's training error ($\approx 0.01$) is mostly memorisation that does
+not transfer, while the chain-rule linearisation keeps essentially all of its held-out behaviour.
+We therefore select on \emph{disagreement with the trained adapter on the calibration prompts},
+which uses no labels and none of $\Xfresh$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item For a few stage-1 resolutions $s_1$ (and $\gamma_1 = \tfrac12$, $c_1 = 0$): decode $\hat w_1$,
+        compute $F_2(\hat w_1)$ on $\Xcal$, and form the stage-2 candidates over a grid of
+        $(\gamma_2, s_2)$ with $c_2 = 0$, plus $\hat w_2 = 0$.
+  \item For every candidate final model, record its code length $C$ and its calibration
+        disagreement $d_{\mathrm{cal}} = \frac1N\sum_{x\in\Xcal}\mathbb{1}[h_{\what}(x) \neq h_w(x)]$
+        (one forward pass each).
+  \item Keep the \emph{frontier}: the candidates with the shortest code at each disagreement level.
+        Compute the exact training error and $B$ (at $\delta/2$) for the frontier points.
+  \item For a cap $\tau$ fixed in advance, certify
+        $\what^\star = \argmin \{B(\what) : \what \in \text{frontier},\ d_{\mathrm{cal}}(\what) \le \tau\}$.
+  \item Certify the change $D$ of $\what^\star$ against $w$ on $\Xfresh$ exactly as in \S\ref{sec:D}.
+\end{enumerate}
+Since every frontier point is a codeword of the same prior, any choice among them, including the
+cap and its use of $S$, leaves \eqref{eq:occam} valid.
+
+\begin{algorithm}[t]
+\caption{Chain-rule behavioural code (LoRA / VeRA)}\label{alg:chain}
+\begin{algorithmic}[1]
+\Require trained $w = (w_1, w_2)$, $\pref$, $S$, $\Xcal$, $\Xfresh$, cap $\tau$, $\delta$
+\State $F_1 \gets$ calibration Fisher at $\pref$, first block
+\For{each stage-1 resolution $s_1$}
+  \State round $w_1$ in $F_1$ $\to (q_1, \hat w_1)$
+  \State $F_2 \gets$ calibration Fisher of the second block at $(\hat w_1, 0)$
+  \For{$\hat w_2 = 0$ and each $(\gamma_2, s_2)$}
+     \State round $w_2$ in $F_2$ $\to (q_2, \hat w_2)$; $\what \gets (\hat w_1, \hat w_2)$
+     \State record $C(\what)$ and $d_{\mathrm{cal}}(\what)$
+  \EndFor
+\EndFor
+\State frontier $\gets$ shortest code at each $d_{\mathrm{cal}}$; exact $\Rhat_S$ and $B$ (at $\delta/2$) on it
+\State $\what^\star \gets \argmin\{B : d_{\mathrm{cal}} \le \tau\}$; $D$ from $\Xfresh$ at $\delta/2$
+\State \Return $\what^\star$, $B$, $D$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{remark}[what the experiments show so far]
+On Llama Guard 3 1B / BeaverTails (LoRA $r = 1$) the chain-rule code gives the first non-vacuous LoRA
+certificates (e.g.\ $n = 25$k, $\tau = 0.15$: $B = 0.38$, held-out error $0.193$ against $0.170$ for
+the trained adapter and $0.297$ for $\pref$). Two limitations: (i) calibration disagreement has a
+floor of $\approx 0.13$ even at the finest resolutions, because stage 1 can only describe $B$ within
+the span of the $N$ calibration gradients; (ii) stage 2 contributes little (the best points keep only
+a handful of $A$ coordinates), plausibly because the trained $A$ was learnt together with the trained
+$B$, not with $\hat B$.
+\end{remark}
+
+\section{Settings used}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Confidence & $\delta = 0.05$, split $\delta/2$ for $B$ and $\delta/2$ for $D$ \\
+Menu (each stage) & $\gamma \in \{\frac12, \frac38, \frac14\}$, $c \in \{0, 10^{-4}, \dots, 10^{-1}\}$, 33 resolutions; $K = 495$ \\
+Prior mixture & spike-and-slab ($33 \times 8$) and rank-ordered ($33 \times 5$) components \\
+Preservation cap & main: $\tau = 0.05$ on predicted training-error increase; \\
+                 & chain rule: $\tau$ on calibration disagreement \\
+Calibration prompts & Aegis: validation split ($N = 1{,}394$); BeaverTails: $N = 2{,}000$ held-out pool rows \\
+Fresh prompts & $m = 2{,}000$ from a fixed reserve outside $S$ (also $500, 1{,}000$ reported) \\
+Large adapters & $u > 16{,}384$: low-rank metric from calibration gradients; damped residual \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
