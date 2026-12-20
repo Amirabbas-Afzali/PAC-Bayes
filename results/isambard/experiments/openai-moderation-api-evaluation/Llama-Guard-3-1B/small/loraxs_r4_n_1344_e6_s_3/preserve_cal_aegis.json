@@ -1,0 +1,82 @@
+{
+ "config": {
+  "traj_dir": "experiments/openai-moderation-api-evaluation/Llama-Guard-3-1B/small/loraxs_r4_n_1344_e6_s_3",
+  "taus": "0.05",
+  "m": 100000,
+  "ms_report": "100",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_cal_aegis.json",
+  "out_name": "preserve_cal_aegis.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "mmathys/openai-moderation-api-evaluation",
+  "adapter_type": "lora_xs",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 1344,
+  "subsample_seed": 2,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 3,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_3",
+  "fisher_subspace": 0,
+  "heldout_source": "test",
+  "cal_dataset": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "reserve": 0,
+  "group": "small",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_3",
+ "n": 1344,
+ "m": 336,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.08258928571428571,
+  "heldout_risk": 0.13690476190476192
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.25,
+   "damp": 0.1,
+   "s": 0.07498942093324558,
+   "nonzero": 31,
+   "nonzero_res": 0,
+   "code": 118.82055802637406,
+   "pred_train": 0.11830357142857142,
+   "train_risk": 0.11458333333333333,
+   "heldout_risk": 0.12797619047619047,
+   "kl_true": 0.25855494023556247,
+   "B": 0.29240546270245693,
+   "D": {
+    "100": {
+     "disagreement": 0.06,
+     "D": 0.14607647120210457
+    },
+    "336": {
+     "disagreement": 0.02976190476190476,
+     "D": 0.06206377935964048
+    }
+   },
+   "B_plus_D": 0.3544692420620974,
+   "heldout_loss_vs_deployed": -0.008928571428571452,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.05133928571428571
+  }
+ ]
+}

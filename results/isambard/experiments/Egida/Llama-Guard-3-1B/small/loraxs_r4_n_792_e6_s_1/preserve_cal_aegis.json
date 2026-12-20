@@ -1,0 +1,82 @@
+{
+ "config": {
+  "traj_dir": "experiments/Egida/Llama-Guard-3-1B/small/loraxs_r4_n_792_e6_s_1",
+  "taus": "0.05",
+  "m": 100000,
+  "ms_report": "100",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_cal_aegis.json",
+  "out_name": "preserve_cal_aegis.json"
+ },
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "HPAI-BSC/Egida",
+  "adapter_type": "lora_xs",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 792,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_1",
+  "fisher_subspace": 0,
+  "heldout_source": "test",
+  "cal_dataset": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "reserve": 0,
+  "group": "small",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/loraxs_r4_s_1",
+ "n": 792,
+ "m": 196,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.17297979797979798,
+  "heldout_risk": 0.15306122448979592
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.5,
+   "damp": 0.0,
+   "s": 3.1622776601683795,
+   "nonzero": 0,
+   "nonzero_res": 0,
+   "code": 7.39334853499678,
+   "pred_train": 0.1893939393939394,
+   "train_risk": 0.23232323232323232,
+   "heldout_risk": 0.17857142857142858,
+   "kl_true": 0.0,
+   "B": 0.3075178323425378,
+   "D": {
+    "100": {
+     "disagreement": 0.08,
+     "D": 0.1738386176975473
+    },
+    "196": {
+     "disagreement": 0.061224489795918366,
+     "D": 0.11878074710723607
+    }
+   },
+   "B_plus_D": 0.4262985794497739,
+   "heldout_loss_vs_deployed": 0.025510204081632654,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.05808080808080808
+  }
+ ]
+}

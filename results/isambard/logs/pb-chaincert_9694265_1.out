@@ -1,0 +1,31 @@
+Job 9694265 (pb-chaincert) started on nid010336 at Sun Dec 20 16:32:54 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+[stage 1] u1 = 376832, u2 = 327680; Fisher rank 1987
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+[trained] train 0.026 held-out 0.170 | (A0, B): disagreement 0.233 with it on calibration
+[tau 0.05 stage 1] g 0.5 c 0 s 0.3162: code 12 nats, nnz 1, disagreement 0.024
+[tau 0.05 stage 1] g 0.5 c 0.01 s 0.3162: code 13 nats, nnz 1, disagreement 0.024
+[tau 0.05 stage 1] g 0.25 c 0 s 0.4217: code 12 nats, nnz 1, disagreement 0.023
+[tau 0.05 stage 1] g 0.25 c 0.01 s 0.4217: code 13 nats, nnz 1, disagreement 0.023
+[stage 2] Fisher at (A0, B_hat): rank 1971, 213s
+[tau 0.05 stage 2] g 0.5 c 0: none within tau
+[tau 0.05 stage 2] g 0.5 c 0.01: none within tau
+[tau 0.05 stage 2] g 0.25 c 0: none within tau
+[tau 0.05 stage 2] g 0.25 c 0.01: none within tau
+[tau 0.1 stage 1] g 0.5 c 0 s 3.1623: code 7 nats, nnz 0, disagreement 0.044
+[tau 0.1 stage 1] g 0.5 c 0.01 s 3.1623: code 8 nats, nnz 0, disagreement 0.044
+[tau 0.1 stage 1] g 0.25 c 0 s 3.1623: code 7 nats, nnz 0, disagreement 0.044
+[tau 0.1 stage 1] g 0.25 c 0.01 s 3.1623: code 8 nats, nnz 0, disagreement 0.044
+[stage 2] Fisher at (A0, B_hat): rank 0, 212s
+-> experiments/BeaverTails/Llama-Guard-3-1B/sweep/lora_r1_n_24984_e6_s_1/chain_certify.json (16 min)
+Job finished at Sun Dec 20 16:49:10 UTC 2026

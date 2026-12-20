@@ -1,0 +1,82 @@
+{
+ "config": {
+  "traj_dir": "experiments/openai-moderation-api-evaluation/Qwen3Guard-Gen-0.6B/small/loraxs_r4_n_1344_e6_s_1",
+  "taus": "0.05",
+  "m": 100000,
+  "ms_report": "100",
+  "fresh_seed": 777,
+  "max_heldout": 2000,
+  "n_kl": 256,
+  "batch_size": 16,
+  "delta": 0.05,
+  "label_budgets": "",
+  "label_seed": 0,
+  "select_name": "select_cal_aegis.json",
+  "out_name": "preserve_cal_aegis.json"
+ },
+ "traj_config": {
+  "base_model": "Qwen/Qwen3Guard-Gen-0.6B",
+  "dataset_name": "mmathys/openai-moderation-api-evaluation",
+  "adapter_type": "lora_xs",
+  "rank": 4,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 1344,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/fisher/loraxs_r4_s_1",
+  "fisher_subspace": 0,
+  "heldout_source": "test",
+  "cal_dataset": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "reserve": 0,
+  "group": "small",
+  "output_root": "./experiments",
+  "origin_fp": null
+ },
+ "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Qwen3Guard-Gen-0.6B/fisher/loraxs_r4_s_1",
+ "n": 1344,
+ "m": 336,
+ "delta": 0.05,
+ "deployed": {
+  "train_risk": 0.09151785714285714,
+  "heldout_risk": 0.11904761904761904
+ },
+ "results": [
+  {
+   "tau": 0.05,
+   "gamma": 0.5,
+   "damp": 0.0,
+   "s": 0.1333521432163324,
+   "nonzero": 4,
+   "nonzero_res": 0,
+   "code": 19.939707736974725,
+   "pred_train": 0.13541666666666666,
+   "train_risk": 0.14732142857142858,
+   "heldout_risk": 0.15773809523809523,
+   "kl_true": 0.17121699871316137,
+   "B": 0.22162527826899997,
+   "D": {
+    "100": {
+     "disagreement": 0.12,
+     "D": 0.22584472931273925
+    },
+    "336": {
+     "disagreement": 0.125,
+     "D": 0.179338384688549
+    }
+   },
+   "B_plus_D": 0.400963662957549,
+   "heldout_loss_vs_deployed": 0.03869047619047619,
+   "pred_flip_cal": null,
+   "pred_flip_S": 0.06919642857142858
+  }
+ ]
+}
