@@ -496,3 +496,51 @@ def test_chain_rule_pilot_main(tmp_path, tok, monkeypatch):
     r = out["results"]
     assert all(0 <= r[s]["200"]["err_w"] <= 1 for s in ("unseen", "train"))
     assert r["unseen"]["200"]["capture"] >= r["unseen"]["20"]["capture"] - 1e-6
+
+
+@pytest.mark.parametrize("adapter_type,rank", [("lora", 1), ("vera", 8)])
+def test_chain_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_type, rank):
+    """chain_certify on a LoRA / VeRA sweep run (large-frame Fisher, reserve): two-stage code, a
+    certificate per tau, D on the fresh prompts, and a code that pays both menus."""
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type=adapter_type, rank=rank,
+                          dense_max=50, extra=["--reserve", "20", "--group", "sweep"], group="sweep")
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].setdefault("max_heldout", None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    for m in ("project_certify", "select_certify", "preserve_certify", "chain_certify"):
+        sys.modules.pop(m, None)
+    import chain_certify as cc
+    import project_certify as pc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, None))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration",
+                        lambda name, n, seed: Dataset.from_dict({"i": list(range(200, 230))}))
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64})
+    # a larger update than the fixture's random walk, so that B_hat stays non-zero and stage 2 runs
+    sv = np.load(out / "w.npz")
+    np.savez(out / "w.npz", w=sv["w"] * 400, epoch=sv["epoch"])
+    monkeypatch.setattr(sys, "argv", ["chain_certify.py", "--traj_dir", str(out), "--taus", "0.0,0.5,1.0",
+                                      "--m", "10", "--ms_report", "5", "--max_heldout", "30"])
+    cc.main()
+    p = json.loads((out / "chain_certify.json").read_text())
+    tight = [r for r in p["results"] if r["tau"] == 0.0][0]
+    assert tight.get("status") == "no stage-2 rounding within tau" or tight["dis_cal"] == 0.0
+    assert p["K1"] == p["K2"] == 495 and len(p["results"]) == 3
+    loose = [r for r in p["results"] if r["tau"] == 1.0][0]  # tau = 1: always feasible
+    assert loose["dis_cal"] <= 1.0 and 0 <= loose["train_risk"] <= loose["B"] <= 1
+    # stage 2 really coded the second block somewhere (B_hat non-zero, Fisher at (A0, B_hat))
+    if adapter_type == "lora":
+        assert any(r.get("gamma2") is not None and r["nonzero_stage2"] > 0 for r in p["results"])
+    assert loose["code_total"] >= 2 * math.log(495)
+    assert loose["code_total"] == pytest.approx(loose["code_stage1"] + loose["code_stage2"])
+    assert set(loose["D"]) == {"5", "10"} and 0 <= loose["D"]["10"]["D"] <= 1
+    assert (out / "chain_w_hat_tau1.0.npy").exists()
