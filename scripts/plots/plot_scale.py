@@ -37,13 +37,16 @@ PRESERVE = sys.argv[4] if len(sys.argv) > 4 else "preserve_damped.json"
 DATASET = {"Aegis-AI-Content-Safety-Dataset-2.0": "Aegis 2.0"}.get(
     os.path.basename(os.path.dirname(os.path.normpath(ROOT))),
     os.path.basename(os.path.dirname(os.path.normpath(ROOT))))
-MODEL = {"Llama-Guard-3-1B": "Llama Guard 3 1B", "Qwen3Guard-Gen-0.6B": "Qwen3Guard 0.6B"}.get(
+MODEL = {"Llama-Guard-3-1B": "Llama Guard 3 1B", "Qwen3Guard-Gen-0.6B": "Qwen3Guard 0.6B",
+         "Qwen3Guard-Gen-4B": "Qwen3Guard 4B"}.get(
     os.path.basename(os.path.normpath(ROOT)), os.path.basename(os.path.normpath(ROOT)))
 if len(sys.argv) > 3 and sys.argv[3]:
     RS = tuple(sys.argv[3].split(","))
 else:
     RS = tuple(t for t in ORDER if glob.glob(f"{ROOT}/sweep/{t}_n_*_e6_s_*/{PRESERVE}"))
-NS = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
+NS_ALL = (1000, 2000, 3000, 4000, 8000, 12000, 16000, 20000, 24984)
+# only the n with at least one run of ours (a smaller grid, e.g. a larger model, keeps a tight axis)
+NS = tuple(n for n in NS_ALL if any(glob.glob(f"{ROOT}/sweep/{t}_n_{n}_e6_s_*/{PRESERVE}") for t in RS))
 SEEDS = (1, 2, 3)
 INK, INK2, GRID, AXIS, SHADE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f3f3f3"
 TOP = [("lamb", "Lamb et al.", "#9a9a9a", "-"),
@@ -123,7 +126,8 @@ for i, lines in enumerate((TOP, BOTTOM)):
                           color=INK, fontsize=9.5)
         ax.set_xscale("log")
         ax.set_xticks(NS)
-        ax.set_xticklabels(["1k", "2k", "3k", "4k", "8k", "12k", "16k", "20k", "25k"], fontsize=8.5)
+        ax.set_xlim(NS[0] / 1.12, NS[-1] * 1.12)
+        ax.set_xticklabels([f"{round(n / 1000)}k" for n in NS], fontsize=8.5)
         ax.minorticks_off()
         ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
         for sp in ("top", "right"):
