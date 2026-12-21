@@ -27,8 +27,17 @@ def curve(ax, d, col, mk, label):
         if len(fr) >= 3 and np.ptp(x) > 0:
             xs = np.linspace(x.min(), x.max(), 400)
             ys = np.polyval(np.polyfit(x, y, 2), xs)
-            ys[(ys < y.min() - 0.02) | (ys > y.max() + 0.02)] = np.nan  # no extrapolation in B
-            ax.plot(xs, ys, color=col, lw=2.2, label=label)
+            ok = (ys >= y.min() - 0.02) & (ys <= y.max() + 0.02)  # no extrapolation in B
+            # one line: the longest stretch of x where the fit stays in range
+            runs, start = [], None
+            for k, v in enumerate(np.append(ok, False)):
+                if v and start is None:
+                    start = k
+                elif not v and start is not None:
+                    runs.append((start, k))
+                    start = None
+            a, b = max(runs, key=lambda r: r[1] - r[0])
+            ax.plot(xs[a:b], ys[a:b], color=col, lw=2.2, label=label)
         else:
             ax.plot([], [], color=col, lw=2.2, label=label)
     else:  # no frontier evaluation: the tau picks only
