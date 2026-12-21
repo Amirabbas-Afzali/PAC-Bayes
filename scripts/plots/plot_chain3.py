@@ -1,5 +1,5 @@
 """Two-stage vs three-stage chain-rule certificates (Llama Guard 3 1B, seed 1): certified bound
-against held-out error along each code's trade-off curve, per dataset (rows) and adapter / n
+against held-out error along each code's trade-off curve (points, and a quadratic least-squares fit), per dataset (rows) and adapter / n
 (columns). Dashed: trained adapter; dotted: pi_ref; grey band: vacuous.
 
     python scripts/plots/plot_chain3.py <experiments dir> <out.png>
@@ -9,6 +9,7 @@ import os
 import sys
 
 import matplotlib.pyplot as plt
+import numpy as np
 
 E, OUT = sys.argv[1], sys.argv[2]
 ROWS = [("BeaverTails", "BeaverTails"), ("Aegis-AI-Content-Safety-Dataset-2.0", "Aegis 2.0")]
@@ -19,12 +20,21 @@ TWO, THREE, INK, SHADE = "#f2a541", "#5b3ab0", "#191919", "#ececec"
 
 def curve(ax, d, col, mk, label):
     fr = sorted([p for p in d["points"] if "heldout_risk" in p], key=lambda p: p["dis_cal"])
-    if fr:
-        ax.plot([p["heldout_risk"] for p in fr], [min(p["B"], 1) for p in fr], color=col, marker=mk,
-                ms=4, lw=1.6, label=label)
+    if fr:  # points, plus a quadratic least-squares fit of the bound on held-out error
+        x = np.array([p["heldout_risk"] for p in fr])
+        y = np.array([min(p["B"], 1) for p in fr])
+        ax.scatter(x, y, color=col, marker=mk, s=18, alpha=0.55, lw=0)
+        if len(fr) >= 3 and np.ptp(x) > 0:
+            xs = np.linspace(x.min(), x.max(), 400)
+            ys = np.polyval(np.polyfit(x, y, 2), xs)
+            ys[(ys < y.min() - 0.02) | (ys > y.max() + 0.02)] = np.nan  # no extrapolation in B
+            ax.plot(xs, ys, color=col, lw=2.2, label=label)
+        else:
+            ax.plot([], [], color=col, lw=2.2, label=label)
     else:  # no frontier evaluation: the tau picks only
         pts = {(r["heldout_risk"], r["B"]) for r in d["results"] if "B" in r}
-        ax.scatter([h for h, _ in pts], [b for _, b in pts], color=col, marker=mk, s=30, label=label)
+        ax.scatter([h for h, _ in pts], [b for _, b in pts], color=col, marker=mk, s=30)
+        ax.plot([], [], color=col, lw=2.2, label=label)
 
 
 fig, axes = plt.subplots(2, 4, figsize=(17, 7.6), sharey=True)
