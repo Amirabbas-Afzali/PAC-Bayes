@@ -1,0 +1,222 @@
+Job 9711371 (pb-chain3) started on nid010355 at Sun Dec 20 22:19:19 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset nvidia/Aegis-AI-Content-Safety-Dataset-2.0 -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+/lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes/.venv/lib/python3.11/site-packages/peft/tuners/vera/config.py:158: UserWarning: Specified to not save vera_A and vera_B within the state dictionary, instead they will be restored using the PRNG key store in `config.projection_prng_key`. Consider setting `config.save_projection` to `True` to guarantee restoring the checkpoint correctly on all system configurations.
+  warnings.warn(
+[stage 1] u1 = 376832, u2 = 28672; Fisher rank 1348
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+[trained] train 0.005 held-out 0.104
+[stage 1-2] s1 0.001 (code 2554, nnz 780) s2 0.003162 (code 1134, nnz 374) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.013, 177s
+   stage 3 g None s None: code 3694 (nnz 0) | disagreement 0.167
+   stage 3 g 0.5 s 0.00032: code 8464 (nnz 1233) | disagreement 0.103
+   stage 3 g 0.5 s 0.001: code 6924 (nnz 1016) | disagreement 0.105
+   stage 3 g 0.5 s 0.00316: code 5468 (nnz 619) | disagreement 0.105
+   stage 3 g 0.5 s 0.01: code 4319 (nnz 220) | disagreement 0.113
+   stage 3 g 0.5 s 0.03162: code 3828 (nnz 43) | disagreement 0.123
+   stage 3 g 0.5 s 0.1: code 3717 (nnz 4) | disagreement 0.126
+   stage 3 g 0.5 s 0.31623: code 3699 (nnz 1) | disagreement 0.143
+   stage 3 g 0.5 s 1.0: code 3695 (nnz 0) | disagreement 0.167
+   stage 3 g 0.5 s 3.16228: code 3695 (nnz 0) | disagreement 0.167
+   stage 3 g 0.25 s 0.00032: code 11567 (nnz 1339) | disagreement 0.106
+   stage 3 g 0.25 s 0.001: code 10015 (nnz 1326) | disagreement 0.105
+   stage 3 g 0.25 s 0.00316: code 8465 (nnz 1278) | disagreement 0.104
+   stage 3 g 0.25 s 0.01: code 6931 (nnz 1108) | disagreement 0.103
+   stage 3 g 0.25 s 0.03162: code 5448 (nnz 680) | disagreement 0.103
+   stage 3 g 0.25 s 0.1: code 4173 (nnz 156) | disagreement 0.113
+   stage 3 g 0.25 s 0.31623: code 3733 (nnz 8) | disagreement 0.129
+   stage 3 g 0.25 s 1.0: code 3695 (nnz 0) | disagreement 0.167
+   stage 3 g 0.25 s 3.16228: code 3695 (nnz 0) | disagreement 0.167
+[stage 1-2] s1 0.001 (code 2554, nnz 780) s2 0.03162 (code 129, nnz 37) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.010, 177s
+   stage 3 g None s None: code 2690 (nnz 0) | disagreement 0.174
+   stage 3 g 0.5 s 0.00032: code 7443 (nnz 1208) | disagreement 0.167
+   stage 3 g 0.5 s 0.001: code 5906 (nnz 1015) | disagreement 0.171
+   stage 3 g 0.5 s 0.00316: code 4434 (nnz 607) | disagreement 0.172
+   stage 3 g 0.5 s 0.01: code 3323 (nnz 224) | disagreement 0.176
+   stage 3 g 0.5 s 0.03162: code 2819 (nnz 40) | disagreement 0.173
+   stage 3 g 0.5 s 0.1: code 2696 (nnz 1) | disagreement 0.159
+   stage 3 g 0.5 s 0.31623: code 2695 (nnz 1) | disagreement 0.158
+   stage 3 g 0.5 s 1.0: code 2690 (nnz 0) | disagreement 0.174
+   stage 3 g 0.5 s 3.16228: code 2690 (nnz 0) | disagreement 0.174
+   stage 3 g 0.25 s 0.00032: code 10477 (nnz 1338) | disagreement 0.169
+   stage 3 g 0.25 s 0.001: code 8925 (nnz 1310) | disagreement 0.166
+   stage 3 g 0.25 s 0.00316: code 7374 (nnz 1249) | disagreement 0.169
+   stage 3 g 0.25 s 0.01: code 5833 (nnz 1090) | disagreement 0.167
+   stage 3 g 0.25 s 0.03162: code 4381 (nnz 655) | disagreement 0.173
+   stage 3 g 0.25 s 0.1: code 3118 (nnz 125) | disagreement 0.172
+   stage 3 g 0.25 s 0.31623: code 2703 (nnz 2) | disagreement 0.158
+   stage 3 g 0.25 s 1.0: code 2690 (nnz 0) | disagreement 0.174
+   stage 3 g 0.25 s 3.16228: code 2690 (nnz 0) | disagreement 0.174
+[stage 1-2] s1 0.003162 (code 1257, nnz 427) s2 0.003162 (code 1081, nnz 364) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.014, 177s
+   stage 3 g None s None: code 2344 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 0.00032: code 7179 (nnz 1221) | disagreement 0.119
+   stage 3 g 0.5 s 0.001: code 5648 (nnz 1014) | disagreement 0.123
+   stage 3 g 0.5 s 0.00316: code 4190 (nnz 644) | disagreement 0.121
+   stage 3 g 0.5 s 0.01: code 3013 (nnz 237) | disagreement 0.128
+   stage 3 g 0.5 s 0.03162: code 2481 (nnz 47) | disagreement 0.125
+   stage 3 g 0.5 s 0.1: code 2361 (nnz 4) | disagreement 0.129
+   stage 3 g 0.5 s 0.31623: code 2349 (nnz 1) | disagreement 0.154
+   stage 3 g 0.5 s 1.0: code 2345 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 3.16228: code 2345 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 0.00032: code 10290 (nnz 1339) | disagreement 0.121
+   stage 3 g 0.25 s 0.001: code 8739 (nnz 1316) | disagreement 0.123
+   stage 3 g 0.25 s 0.00316: code 7189 (nnz 1259) | disagreement 0.123
+   stage 3 g 0.25 s 0.01: code 5649 (nnz 1094) | disagreement 0.121
+   stage 3 g 0.25 s 0.03162: code 4162 (nnz 697) | disagreement 0.121
+   stage 3 g 0.25 s 0.1: code 2885 (nnz 166) | disagreement 0.132
+   stage 3 g 0.25 s 0.31623: code 2386 (nnz 10) | disagreement 0.129
+   stage 3 g 0.25 s 1.0: code 2345 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 3.16228: code 2345 (nnz 0) | disagreement 0.173
+[stage 1-2] s1 0.003162 (code 1257, nnz 427) s2 0.03162 (code 130, nnz 39) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.011, 177s
+   stage 3 g None s None: code 1393 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 0.00032: code 6202 (nnz 1229) | disagreement 0.160
+   stage 3 g 0.5 s 0.001: code 4662 (nnz 1016) | disagreement 0.160
+   stage 3 g 0.5 s 0.00316: code 3217 (nnz 636) | disagreement 0.162
+   stage 3 g 0.5 s 0.01: code 2044 (nnz 234) | disagreement 0.161
+   stage 3 g 0.5 s 0.03162: code 1522 (nnz 38) | disagreement 0.159
+   stage 3 g 0.5 s 0.1: code 1401 (nnz 1) | disagreement 0.156
+   stage 3 g 0.5 s 0.31623: code 1398 (nnz 1) | disagreement 0.156
+   stage 3 g 0.5 s 1.0: code 1394 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 3.16228: code 1394 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 0.00032: code 9251 (nnz 1345) | disagreement 0.156
+   stage 3 g 0.25 s 0.001: code 7699 (nnz 1331) | disagreement 0.156
+   stage 3 g 0.25 s 0.00316: code 6149 (nnz 1279) | disagreement 0.159
+   stage 3 g 0.25 s 0.01: code 4607 (nnz 1098) | disagreement 0.158
+   stage 3 g 0.25 s 0.03162: code 3131 (nnz 676) | disagreement 0.160
+   stage 3 g 0.25 s 0.1: code 1849 (nnz 134) | disagreement 0.176
+   stage 3 g 0.25 s 0.31623: code 1398 (nnz 1) | disagreement 0.159
+   stage 3 g 0.25 s 1.0: code 1394 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 3.16228: code 1394 (nnz 0) | disagreement 0.173
+[stage 1-2] s1 0.01 (code 465, nnz 170) s2 0.003162 (code 982, nnz 312) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.018, 177s
+   stage 3 g None s None: code 1453 (nnz 0) | disagreement 0.202
+   stage 3 g 0.5 s 0.00032: code 6368 (nnz 1249) | disagreement 0.125
+   stage 3 g 0.5 s 0.001: code 4832 (nnz 1025) | disagreement 0.127
+   stage 3 g 0.5 s 0.00316: code 3337 (nnz 644) | disagreement 0.126
+   stage 3 g 0.5 s 0.01: code 2158 (nnz 244) | disagreement 0.141
+   stage 3 g 0.5 s 0.03162: code 1611 (nnz 51) | disagreement 0.136
+   stage 3 g 0.5 s 0.1: code 1480 (nnz 6) | disagreement 0.148
+   stage 3 g 0.5 s 0.31623: code 1458 (nnz 1) | disagreement 0.171
+   stage 3 g 0.5 s 1.0: code 1454 (nnz 0) | disagreement 0.202
+   stage 3 g 0.5 s 3.16228: code 1453 (nnz 0) | disagreement 0.202
+   stage 3 g 0.25 s 0.00032: code 9522 (nnz 1340) | disagreement 0.127
+   stage 3 g 0.25 s 0.001: code 7970 (nnz 1325) | disagreement 0.128
+   stage 3 g 0.25 s 0.00316: code 6420 (nnz 1287) | disagreement 0.126
+   stage 3 g 0.25 s 0.01: code 4869 (nnz 1130) | disagreement 0.124
+   stage 3 g 0.25 s 0.03162: code 3393 (nnz 727) | disagreement 0.123
+   stage 3 g 0.25 s 0.1: code 2034 (nnz 190) | disagreement 0.131
+   stage 3 g 0.25 s 0.31623: code 1492 (nnz 10) | disagreement 0.142
+   stage 3 g 0.25 s 1.0: code 1458 (nnz 1) | disagreement 0.165
+   stage 3 g 0.25 s 3.16228: code 1453 (nnz 0) | disagreement 0.202
+[stage 1-2] s1 0.01 (code 465, nnz 170) s2 0.03162 (code 114, nnz 34) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.013, 177s
+   stage 3 g None s None: code 585 (nnz 0) | disagreement 0.208
+   stage 3 g 0.5 s 0.00032: code 5391 (nnz 1215) | disagreement 0.177
+   stage 3 g 0.5 s 0.001: code 3851 (nnz 1003) | disagreement 0.179
+   stage 3 g 0.5 s 0.00316: code 2401 (nnz 638) | disagreement 0.182
+   stage 3 g 0.5 s 0.01: code 1272 (nnz 246) | disagreement 0.187
+   stage 3 g 0.5 s 0.03162: code 737 (nnz 50) | disagreement 0.175
+   stage 3 g 0.5 s 0.1: code 600 (nnz 3) | disagreement 0.181
+   stage 3 g 0.5 s 0.31623: code 590 (nnz 1) | disagreement 0.176
+   stage 3 g 0.5 s 1.0: code 585 (nnz 0) | disagreement 0.208
+   stage 3 g 0.5 s 3.16228: code 585 (nnz 0) | disagreement 0.208
+   stage 3 g 0.25 s 0.00032: code 8502 (nnz 1341) | disagreement 0.179
+   stage 3 g 0.25 s 0.001: code 6951 (nnz 1324) | disagreement 0.179
+   stage 3 g 0.25 s 0.00316: code 5401 (nnz 1275) | disagreement 0.179
+   stage 3 g 0.25 s 0.01: code 3862 (nnz 1118) | disagreement 0.178
+   stage 3 g 0.25 s 0.03162: code 2372 (nnz 698) | disagreement 0.176
+   stage 3 g 0.25 s 0.1: code 1103 (nnz 162) | disagreement 0.190
+   stage 3 g 0.25 s 0.31623: code 603 (nnz 3) | disagreement 0.179
+   stage 3 g 0.25 s 1.0: code 585 (nnz 0) | disagreement 0.208
+   stage 3 g 0.25 s 3.16228: code 585 (nnz 0) | disagreement 0.208
+[stage 1-2] s1 0.03162 (code 133, nnz 38) s2 0.003162 (code 828, nnz 257) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.021, 177s
+   stage 3 g None s None: code 967 (nnz 0) | disagreement 0.216
+   stage 3 g 0.5 s 0.00032: code 5919 (nnz 1230) | disagreement 0.148
+   stage 3 g 0.5 s 0.001: code 4374 (nnz 1002) | disagreement 0.149
+   stage 3 g 0.5 s 0.00316: code 2924 (nnz 663) | disagreement 0.148
+   stage 3 g 0.5 s 0.01: code 1758 (nnz 272) | disagreement 0.160
+   stage 3 g 0.5 s 0.03162: code 1171 (nnz 63) | disagreement 0.177
+   stage 3 g 0.5 s 0.1: code 1002 (nnz 8) | disagreement 0.168
+   stage 3 g 0.5 s 0.31623: code 972 (nnz 1) | disagreement 0.188
+   stage 3 g 0.5 s 1.0: code 968 (nnz 0) | disagreement 0.216
+   stage 3 g 0.5 s 3.16228: code 968 (nnz 0) | disagreement 0.216
+   stage 3 g 0.25 s 0.00032: code 9098 (nnz 1338) | disagreement 0.145
+   stage 3 g 0.25 s 0.001: code 7546 (nnz 1320) | disagreement 0.146
+   stage 3 g 0.25 s 0.00316: code 5998 (nnz 1281) | disagreement 0.143
+   stage 3 g 0.25 s 0.01: code 4461 (nnz 1117) | disagreement 0.146
+   stage 3 g 0.25 s 0.03162: code 2962 (nnz 740) | disagreement 0.149
+   stage 3 g 0.25 s 0.1: code 1640 (nnz 222) | disagreement 0.161
+   stage 3 g 0.25 s 0.31623: code 1040 (nnz 21) | disagreement 0.178
+   stage 3 g 0.25 s 1.0: code 968 (nnz 0) | disagreement 0.216
+   stage 3 g 0.25 s 3.16228: code 968 (nnz 0) | disagreement 0.216
+[stage 1-2] s1 0.03162 (code 133, nnz 38) s2 0.03162 (code 105, nnz 29) | stage-3 Fisher rank 1348, share of |B - B1|^2 in its span 0.016, 177s
+   stage 3 g None s None: code 244 (nnz 0) | disagreement 0.217
+   stage 3 g 0.5 s 0.00032: code 5100 (nnz 1211) | disagreement 0.184
+   stage 3 g 0.5 s 0.001: code 3566 (nnz 1005) | disagreement 0.184
+   stage 3 g 0.5 s 0.00316: code 2126 (nnz 649) | disagreement 0.189
+   stage 3 g 0.5 s 0.01: code 996 (nnz 274) | disagreement 0.197
+   stage 3 g 0.5 s 0.03162: code 417 (nnz 62) | disagreement 0.189
+   stage 3 g 0.5 s 0.1: code 271 (nnz 6) | disagreement 0.203
+   stage 3 g 0.5 s 0.31623: code 249 (nnz 1) | disagreement 0.197
+   stage 3 g 0.5 s 1.0: code 245 (nnz 0) | disagreement 0.217
+   stage 3 g 0.5 s 3.16228: code 245 (nnz 0) | disagreement 0.217
+   stage 3 g 0.25 s 0.00032: code 8271 (nnz 1343) | disagreement 0.181
+   stage 3 g 0.25 s 0.001: code 6719 (nnz 1323) | disagreement 0.185
+   stage 3 g 0.25 s 0.00316: code 5168 (nnz 1272) | disagreement 0.184
+   stage 3 g 0.25 s 0.01: code 3625 (nnz 1113) | disagreement 0.184
+   stage 3 g 0.25 s 0.03162: code 2162 (nnz 741) | disagreement 0.180
+   stage 3 g 0.25 s 0.1: code 847 (nnz 204) | disagreement 0.189
+   stage 3 g 0.25 s 0.31623: code 293 (nnz 11) | disagreement 0.209
+   stage 3 g 0.25 s 1.0: code 245 (nnz 0) | disagreement 0.217
+   stage 3 g 0.25 s 3.16228: code 245 (nnz 0) | disagreement 0.217
+[frontier] disagreement 0.103 code 5448 | train 0.166 | B 0.726
+[frontier] disagreement 0.113 code 4319 | train 0.173 | B 0.677
+[frontier] disagreement 0.113 code 4173 | train 0.174 | B 0.669
+[frontier] disagreement 0.121 code 4162 | train 0.178 | B 0.673
+[frontier] disagreement 0.123 code 3393 | train 0.186 | B 0.635
+[frontier] disagreement 0.125 code 2481 | train 0.190 | B 0.574
+[frontier] disagreement 0.129 code 2361 | train 0.196 | B 0.571
+[frontier] disagreement 0.131 code 2034 | train 0.192 | B 0.538
+[frontier] disagreement 0.136 code 1611 | train 0.199 | B 0.506
+[frontier] disagreement 0.142 code 1492 | train 0.212 | B 0.509
+[frontier] disagreement 0.148 code 1480 | train 0.212 | B 0.508
+[frontier] disagreement 0.156 code 1398 | train 0.219 | B 0.507
+[frontier] disagreement 0.168 code 1002 | train 0.231 | B 0.474
+[frontier] disagreement 0.175 code 737 | train 0.246 | B 0.454
+[frontier] disagreement 0.176 code 590 | train 0.242 | B 0.427
+[frontier] disagreement 0.189 code 417 | train 0.255 | B 0.410
+[frontier] disagreement 0.197 code 249 | train 0.269 | B 0.389
+[frontier] disagreement 0.217 code 244 | train 0.283 | B 0.402
+[frontier eval] disagreement 0.103 B 0.726 | held-out 0.159 | D 0.123
+[frontier eval] disagreement 0.113 B 0.677 | held-out 0.167 | D 0.128
+[frontier eval] disagreement 0.113 B 0.669 | held-out 0.170 | D 0.129
+[frontier eval] disagreement 0.121 B 0.673 | held-out 0.172 | D 0.140
+[frontier eval] disagreement 0.123 B 0.635 | held-out 0.182 | D 0.144
+[frontier eval] disagreement 0.125 B 0.574 | held-out 0.186 | D 0.145
+[frontier eval] disagreement 0.129 B 0.571 | held-out 0.198 | D 0.163
+[frontier eval] disagreement 0.131 B 0.538 | held-out 0.190 | D 0.152
+[frontier eval] disagreement 0.136 B 0.506 | held-out 0.200 | D 0.154
+[frontier eval] disagreement 0.142 B 0.509 | held-out 0.214 | D 0.170
+[frontier eval] disagreement 0.148 B 0.508 | held-out 0.209 | D 0.177
+[frontier eval] disagreement 0.156 B 0.507 | held-out 0.214 | D 0.179
+[frontier eval] disagreement 0.168 B 0.474 | held-out 0.224 | D 0.198
+[frontier eval] disagreement 0.175 B 0.454 | held-out 0.238 | D 0.214
+[frontier eval] disagreement 0.176 B 0.427 | held-out 0.239 | D 0.209
+[frontier eval] disagreement 0.189 B 0.410 | held-out 0.241 | D 0.221
+[frontier eval] disagreement 0.197 B 0.389 | held-out 0.255 | D 0.233
+[frontier eval] disagreement 0.217 B 0.402 | held-out 0.272 | D 0.252
+[tau 0.05] none
+[tau 0.1] none
+[tau 0.12] B 0.669 (train 0.174, code 4173) | held-out 0.170 (trained 0.104) | D 0.129
+[tau 0.15] B 0.506 (train 0.199, code 1611) | held-out 0.200 (trained 0.104) | D 0.154
+[tau 0.17] B 0.474 (train 0.231, code 1002) | held-out 0.224 (trained 0.104) | D 0.198
+[tau 0.2] B 0.389 (train 0.269, code 249) | held-out 0.255 (trained 0.104) | D 0.233
+[tau 0.3] B 0.389 (train 0.269, code 249) | held-out 0.255 (trained 0.104) | D 0.233
+-> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/vera_r256_n_8000_e6_s_1/chain3_certify.json (67 min)
+Job finished at Sun Dec 20 23:26:25 UTC 2026

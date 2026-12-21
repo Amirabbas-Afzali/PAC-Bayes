@@ -1,0 +1,88 @@
+{
+ "traj_config": {
+  "base_model": "meta-llama/Llama-Guard-3-1B",
+  "dataset_name": "nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
+  "adapter_type": "lora",
+  "rank": 1,
+  "svd_rank": 4,
+  "weight_tying": false,
+  "n_train": 24984,
+  "subsample_seed": 0,
+  "train_epochs": 6,
+  "learning_rate": 0.001,
+  "batch_size": 8,
+  "seed": 1,
+  "bits": "4",
+  "every": 100,
+  "max_heldout": null,
+  "n_kl": 512,
+  "delta": 0.05,
+  "fisher_dir": "experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/fisher/lora_r1_s_1",
+  "fisher_subspace": 0,
+  "reserve": 4000,
+  "group": "sweep",
+  "output_root": "./experiments",
+  "origin_fp": [
+   1.5028634774498641,
+   37.24948995712148,
+   -0.023869633674621582
+  ]
+ },
+ "u1": 376832,
+ "u2": 327680,
+ "rank1": 1348,
+ "share1_sq_norm": 0.008958958456339317,
+ "stage2_at_w1": {
+  "rank": 1348,
+  "share_sq_norm": 0.026662671031655625
+ },
+ "stage2_at_Pw1": {
+  "rank": 1348,
+  "share_sq_norm": 0.015217084730226258
+ },
+ "models": {
+  "pi_ref": {
+   "dis_cal": 0.4096126255380201,
+   "dis_fresh": 0.4145,
+   "train_risk": 0.4345180915786103,
+   "heldout_risk": 0.43
+  },
+  "B_A0": {
+   "dis_cal": 0.36441893830703015,
+   "dis_fresh": 0.367,
+   "train_risk": 0.39008965738072365,
+   "heldout_risk": 0.386
+  },
+  "PB_A0": {
+   "dis_cal": 0.3629842180774749,
+   "dis_fresh": 0.3715,
+   "train_risk": 0.39857508805635605,
+   "heldout_risk": 0.397
+  },
+  "PB_A": {
+   "dis_cal": 0.25251076040172166,
+   "dis_fresh": 0.2505,
+   "train_risk": 0.2840217739353186,
+   "heldout_risk": 0.2825
+  },
+  "B_P2A": {
+   "dis_cal": 0.06456241032998565,
+   "dis_fresh": 0.0685,
+   "train_risk": 0.0883365353826449,
+   "heldout_risk": 0.1145
+  },
+  "PB_P2A": {
+   "dis_cal": 0.2503586800573888,
+   "dis_fresh": 0.258,
+   "train_risk": 0.2893451809157861,
+   "heldout_risk": 0.2855
+  },
+  "trained": {
+   "dis_cal": 0.0,
+   "dis_fresh": 0.0,
+   "train_risk": 0.004522894652577649,
+   "heldout_risk": 0.105
+  }
+ },
+ "seconds": 1146.1522641181946
+}

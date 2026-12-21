@@ -21,3 +21,7 @@ Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_ca
   PB_A0    dis cal 0.182 fresh 0.203 | train 0.235 held-out 0.236
   PB_A     dis cal 0.117 fresh 0.138 | train 0.185 held-out 0.196
   B_P2A    dis cal 0.022 fresh 0.025 | train 0.045 held-out 0.180
+  PB_P2A   dis cal 0.118 fresh 0.140 | train 0.188 held-out 0.198
+  trained  dis cal 0.000 fresh 0.000 | train 0.016 held-out 0.183
+-> experiments/BeaverTails/Llama-Guard-3-1B/sweep/vera_r256_n_8000_e6_s_1/chain_diagnose.json (15 min)
+Job finished at Sun Dec 20 22:11:04 UTC 2026

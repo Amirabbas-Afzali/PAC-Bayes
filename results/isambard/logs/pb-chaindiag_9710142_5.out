@@ -17,3 +17,9 @@ Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_ca
   pi_ref   dis cal 0.410 fresh 0.414 | train 0.435 held-out 0.430
   B_A0     dis cal 0.364 fresh 0.367 | train 0.390 held-out 0.386
   PB_A0    dis cal 0.363 fresh 0.371 | train 0.399 held-out 0.397
+  PB_A     dis cal 0.253 fresh 0.251 | train 0.284 held-out 0.282
+  B_P2A    dis cal 0.065 fresh 0.069 | train 0.088 held-out 0.115
+  PB_P2A   dis cal 0.250 fresh 0.258 | train 0.289 held-out 0.285
+  trained  dis cal 0.000 fresh 0.000 | train 0.005 held-out 0.105
+-> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/lora_r1_n_24984_e6_s_1/chain_diagnose.json (19 min)
+Job finished at Sun Dec 20 22:16:15 UTC 2026

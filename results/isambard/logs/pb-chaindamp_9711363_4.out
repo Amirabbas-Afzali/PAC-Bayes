@@ -1,0 +1,414 @@
+Job 9711376 (pb-chaindamp) started on nid010403 at Sun Dec 20 22:19:19 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset nvidia/Aegis-AI-Content-Safety-Dataset-2.0 -> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B
+[stage 1] u1 = 376832, u2 = 327680; Fisher rank 1348
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+Using the latest cached version of the dataset since nvidia/Aegis-AI-Content-Safety-Dataset-2.0 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/nvidia___aegis-ai-content-safety-dataset-2.0/default/0.0.0/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c (last modified on Sat Dec 19 22:24:40 2026).
+[trained] train 0.002 held-out 0.108 | (A0, B) disagrees with it on 0.374 of calibration prompts, pi_ref on 0.420
+[stage 1] g 0.5 c 0.001 s 0.0003162: code 3618 nats, nnz 1074 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 3624 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 0.00032: code 8326 nats (nnz 1217) | disagreement 0.304
+   stage 2 g 0.5 s 0.001: code 6793 nats (nnz 982) | disagreement 0.305
+   stage 2 g 0.5 s 0.00316: code 5355 nats (nnz 563) | disagreement 0.306
+   stage 2 g 0.5 s 0.01: code 4308 nats (nnz 235) | disagreement 0.306
+   stage 2 g 0.5 s 0.03162: code 3795 nats (nnz 54) | disagreement 0.315
+   stage 2 g 0.5 s 0.1: code 3662 nats (nnz 11) | disagreement 0.326
+   stage 2 g 0.5 s 0.31623: code 3634 nats (nnz 3) | disagreement 0.294
+   stage 2 g 0.5 s 1.0: code 3625 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 3.16228: code 3624 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 0.00032: code 10618 nats (nnz 1331) | disagreement 0.301
+   stage 2 g 0.25 s 0.001: code 9066 nats (nnz 1306) | disagreement 0.304
+   stage 2 g 0.25 s 0.00316: code 7515 nats (nnz 1190) | disagreement 0.303
+   stage 2 g 0.25 s 0.01: code 6022 nats (nnz 877) | disagreement 0.305
+   stage 2 g 0.25 s 0.03162: code 4612 nats (nnz 340) | disagreement 0.301
+   stage 2 g 0.25 s 0.1: code 3787 nats (nnz 46) | disagreement 0.325
+   stage 2 g 0.25 s 0.31623: code 3643 nats (nnz 4) | disagreement 0.358
+   stage 2 g 0.25 s 1.0: code 3625 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 3.16228: code 3624 nats (nnz 0) | disagreement 0.377
+[stage 1] g 0.5 c 0.001 s 0.001: code 2143 nats, nnz 733 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 2149 nats (nnz 0) | disagreement 0.378
+   stage 2 g 0.5 s 0.00032: code 6811 nats (nnz 1206) | disagreement 0.315
+   stage 2 g 0.5 s 0.001: code 5280 nats (nnz 974) | disagreement 0.317
+   stage 2 g 0.5 s 0.00316: code 3838 nats (nnz 566) | disagreement 0.320
+   stage 2 g 0.5 s 0.01: code 2785 nats (nnz 219) | disagreement 0.319
+   stage 2 g 0.5 s 0.03162: code 2327 nats (nnz 55) | disagreement 0.324
+   stage 2 g 0.5 s 0.1: code 2186 nats (nnz 10) | disagreement 0.331
+   stage 2 g 0.5 s 0.31623: code 2159 nats (nnz 3) | disagreement 0.295
+   stage 2 g 0.5 s 1.0: code 2150 nats (nnz 0) | disagreement 0.378
+   stage 2 g 0.5 s 3.16228: code 2150 nats (nnz 0) | disagreement 0.378
+   stage 2 g 0.25 s 0.00032: code 9111 nats (nnz 1335) | disagreement 0.316
+   stage 2 g 0.25 s 0.001: code 7560 nats (nnz 1306) | disagreement 0.313
+   stage 2 g 0.25 s 0.00316: code 6012 nats (nnz 1187) | disagreement 0.318
+   stage 2 g 0.25 s 0.01: code 4513 nats (nnz 880) | disagreement 0.316
+   stage 2 g 0.25 s 0.03162: code 3115 nats (nnz 328) | disagreement 0.312
+   stage 2 g 0.25 s 0.1: code 2332 nats (nnz 52) | disagreement 0.302
+   stage 2 g 0.25 s 0.31623: code 2159 nats (nnz 2) | disagreement 0.352
+   stage 2 g 0.25 s 1.0: code 2150 nats (nnz 0) | disagreement 0.378
+   stage 2 g 0.25 s 3.16228: code 2150 nats (nnz 0) | disagreement 0.378
+[stage 1] g 0.5 c 0.001 s 0.003162: code 916 nats, nnz 315 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 923 nats (nnz 0) | disagreement 0.381
+   stage 2 g 0.5 s 0.00032: code 5520 nats (nnz 1191) | disagreement 0.329
+   stage 2 g 0.5 s 0.001: code 3996 nats (nnz 954) | disagreement 0.331
+   stage 2 g 0.5 s 0.00316: code 2575 nats (nnz 567) | disagreement 0.334
+   stage 2 g 0.5 s 0.01: code 1541 nats (nnz 219) | disagreement 0.334
+   stage 2 g 0.5 s 0.03162: code 1101 nats (nnz 58) | disagreement 0.326
+   stage 2 g 0.5 s 0.1: code 967 nats (nnz 16) | disagreement 0.344
+   stage 2 g 0.5 s 0.31623: code 935 nats (nnz 3) | disagreement 0.349
+   stage 2 g 0.5 s 1.0: code 923 nats (nnz 0) | disagreement 0.381
+   stage 2 g 0.5 s 3.16228: code 923 nats (nnz 0) | disagreement 0.381
+   stage 2 g 0.25 s 0.00032: code 7798 nats (nnz 1328) | disagreement 0.329
+   stage 2 g 0.25 s 0.001: code 6246 nats (nnz 1293) | disagreement 0.328
+   stage 2 g 0.25 s 0.00316: code 4693 nats (nnz 1173) | disagreement 0.331
+   stage 2 g 0.25 s 0.01: code 3199 nats (nnz 868) | disagreement 0.332
+   stage 2 g 0.25 s 0.03162: code 1836 nats (nnz 319) | disagreement 0.329
+   stage 2 g 0.25 s 0.1: code 1092 nats (nnz 53) | disagreement 0.334
+   stage 2 g 0.25 s 0.31623: code 935 nats (nnz 3) | disagreement 0.359
+   stage 2 g 0.25 s 1.0: code 923 nats (nnz 0) | disagreement 0.381
+   stage 2 g 0.25 s 3.16228: code 923 nats (nnz 0) | disagreement 0.381
+[stage 1] g 0.5 c 0.001 s 0.01: code 245 nats, nnz 73 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 251 nats (nnz 0) | disagreement 0.384
+   stage 2 g 0.5 s 0.00032: code 4372 nats (nnz 1150) | disagreement 0.337
+   stage 2 g 0.5 s 0.001: code 2865 nats (nnz 857) | disagreement 0.338
+   stage 2 g 0.5 s 0.00316: code 1506 nats (nnz 440) | disagreement 0.336
+   stage 2 g 0.5 s 0.01: code 688 nats (nnz 153) | disagreement 0.346
+   stage 2 g 0.5 s 0.03162: code 359 nats (nnz 29) | disagreement 0.347
+   stage 2 g 0.5 s 0.1: code 282 nats (nnz 10) | disagreement 0.356
+   stage 2 g 0.5 s 0.31623: code 257 nats (nnz 1) | disagreement 0.382
+   stage 2 g 0.5 s 1.0: code 251 nats (nnz 0) | disagreement 0.384
+   stage 2 g 0.5 s 3.16228: code 251 nats (nnz 0) | disagreement 0.384
+   stage 2 g 0.25 s 0.00032: code 6865 nats (nnz 1328) | disagreement 0.337
+   stage 2 g 0.25 s 0.001: code 5318 nats (nnz 1289) | disagreement 0.338
+   stage 2 g 0.25 s 0.00316: code 3782 nats (nnz 1148) | disagreement 0.337
+   stage 2 g 0.25 s 0.01: code 2275 nats (nnz 777) | disagreement 0.342
+   stage 2 g 0.25 s 0.03162: code 937 nats (nnz 232) | disagreement 0.344
+   stage 2 g 0.25 s 0.1: code 340 nats (nnz 26) | disagreement 0.347
+   stage 2 g 0.25 s 0.31623: code 259 nats (nnz 1) | disagreement 0.362
+   stage 2 g 0.25 s 1.0: code 251 nats (nnz 0) | disagreement 0.384
+   stage 2 g 0.25 s 3.16228: code 251 nats (nnz 0) | disagreement 0.384
+[stage 1] g 0.5 c 0.001 s 0.03162: code 63 nats, nnz 17 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 69 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.5 s 0.00032: code 3827 nats (nnz 1072) | disagreement 0.346
+   stage 2 g 0.5 s 0.001: code 2345 nats (nnz 726) | disagreement 0.349
+   stage 2 g 0.5 s 0.00316: code 1118 nats (nnz 367) | disagreement 0.349
+   stage 2 g 0.5 s 0.01: code 423 nats (nnz 121) | disagreement 0.349
+   stage 2 g 0.5 s 0.03162: code 155 nats (nnz 28) | disagreement 0.354
+   stage 2 g 0.5 s 0.1: code 91 nats (nnz 6) | disagreement 0.355
+   stage 2 g 0.5 s 0.31623: code 76 nats (nnz 1) | disagreement 0.386
+   stage 2 g 0.5 s 1.0: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.5 s 3.16228: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.25 s 0.00032: code 6480 nats (nnz 1321) | disagreement 0.348
+   stage 2 g 0.25 s 0.001: code 4929 nats (nnz 1264) | disagreement 0.349
+   stage 2 g 0.25 s 0.00316: code 3386 nats (nnz 1102) | disagreement 0.346
+   stage 2 g 0.25 s 0.01: code 1919 nats (nnz 684) | disagreement 0.350
+   stage 2 g 0.25 s 0.03162: code 681 nats (nnz 205) | disagreement 0.354
+   stage 2 g 0.25 s 0.1: code 164 nats (nnz 26) | disagreement 0.362
+   stage 2 g 0.25 s 0.31623: code 83 nats (nnz 2) | disagreement 0.385
+   stage 2 g 0.25 s 1.0: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.25 s 3.16228: code 70 nats (nnz 0) | disagreement 0.386
+[stage 1] g 0.5 c 0.001 s 0.1: code 18 nats, nnz 3 | Fisher at (A0, B_hat): rank 1348, 152s
+   stage 2 g None s None: code 25 nats (nnz 0) | disagreement 0.400
+   stage 2 g 0.5 s 0.00032: code 3138 nats (nnz 910) | disagreement 0.376
+   stage 2 g 0.5 s 0.001: code 1753 nats (nnz 553) | disagreement 0.373
+   stage 2 g 0.5 s 0.00316: code 755 nats (nnz 241) | disagreement 0.374
+   stage 2 g 0.5 s 0.01: code 271 nats (nnz 82) | disagreement 0.373
+   stage 2 g 0.5 s 0.03162: code 82 nats (nnz 18) | disagreement 0.372
+   stage 2 g 0.5 s 0.1: code 39 nats (nnz 3) | disagreement 0.377
+   stage 2 g 0.5 s 0.31623: code 26 nats (nnz 0) | disagreement 0.400
+   stage 2 g 0.5 s 1.0: code 25 nats (nnz 0) | disagreement 0.400
+   stage 2 g 0.5 s 3.16228: code 25 nats (nnz 0) | disagreement 0.400
+   stage 2 g 0.25 s 0.00032: code 6073 nats (nnz 1323) | disagreement 0.376
+   stage 2 g 0.25 s 0.001: code 4525 nats (nnz 1245) | disagreement 0.374
+   stage 2 g 0.25 s 0.00316: code 3001 nats (nnz 1016) | disagreement 0.373
+   stage 2 g 0.25 s 0.01: code 1525 nats (nnz 550) | disagreement 0.372
+   stage 2 g 0.25 s 0.03162: code 431 nats (nnz 141) | disagreement 0.375
+   stage 2 g 0.25 s 0.1: code 91 nats (nnz 19) | disagreement 0.376
+   stage 2 g 0.25 s 0.31623: code 37 nats (nnz 2) | disagreement 0.387
+   stage 2 g 0.25 s 1.0: code 25 nats (nnz 0) | disagreement 0.400
+   stage 2 g 0.25 s 3.16228: code 25 nats (nnz 0) | disagreement 0.400
+[stage 1] g 0.5 c 0.01 s 0.0003162: code 3618 nats, nnz 1075 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 3624 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 0.00032: code 8321 nats (nnz 1198) | disagreement 0.306
+   stage 2 g 0.5 s 0.001: code 6798 nats (nnz 993) | disagreement 0.307
+   stage 2 g 0.5 s 0.00316: code 5353 nats (nnz 575) | disagreement 0.308
+   stage 2 g 0.5 s 0.01: code 4300 nats (nnz 241) | disagreement 0.309
+   stage 2 g 0.5 s 0.03162: code 3808 nats (nnz 58) | disagreement 0.324
+   stage 2 g 0.5 s 0.1: code 3667 nats (nnz 12) | disagreement 0.318
+   stage 2 g 0.5 s 0.31623: code 3634 nats (nnz 3) | disagreement 0.294
+   stage 2 g 0.5 s 1.0: code 3625 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 3.16228: code 3625 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 0.00032: code 10617 nats (nnz 1329) | disagreement 0.307
+   stage 2 g 0.25 s 0.001: code 9065 nats (nnz 1295) | disagreement 0.306
+   stage 2 g 0.25 s 0.00316: code 7513 nats (nnz 1191) | disagreement 0.303
+   stage 2 g 0.25 s 0.01: code 5996 nats (nnz 879) | disagreement 0.304
+   stage 2 g 0.25 s 0.03162: code 4593 nats (nnz 339) | disagreement 0.305
+   stage 2 g 0.25 s 0.1: code 3797 nats (nnz 50) | disagreement 0.324
+   stage 2 g 0.25 s 0.31623: code 3641 nats (nnz 3) | disagreement 0.349
+   stage 2 g 0.25 s 1.0: code 3625 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 3.16228: code 3625 nats (nnz 0) | disagreement 0.377
+[stage 1] g 0.5 c 0.01 s 0.001: code 2143 nats, nnz 733 | Fisher at (A0, B_hat): rank 1348, 152s
+   stage 2 g None s None: code 2149 nats (nnz 0) | disagreement 0.376
+   stage 2 g 0.5 s 0.00032: code 6812 nats (nnz 1205) | disagreement 0.315
+   stage 2 g 0.5 s 0.001: code 5279 nats (nnz 974) | disagreement 0.315
+   stage 2 g 0.5 s 0.00316: code 3839 nats (nnz 565) | disagreement 0.320
+   stage 2 g 0.5 s 0.01: code 2784 nats (nnz 218) | disagreement 0.319
+   stage 2 g 0.5 s 0.03162: code 2325 nats (nnz 54) | disagreement 0.325
+   stage 2 g 0.5 s 0.1: code 2186 nats (nnz 10) | disagreement 0.332
+   stage 2 g 0.5 s 0.31623: code 2159 nats (nnz 3) | disagreement 0.295
+   stage 2 g 0.5 s 1.0: code 2150 nats (nnz 0) | disagreement 0.376
+   stage 2 g 0.5 s 3.16228: code 2150 nats (nnz 0) | disagreement 0.376
+   stage 2 g 0.25 s 0.00032: code 9110 nats (nnz 1336) | disagreement 0.316
+   stage 2 g 0.25 s 0.001: code 7560 nats (nnz 1303) | disagreement 0.314
+   stage 2 g 0.25 s 0.00316: code 6012 nats (nnz 1187) | disagreement 0.317
+   stage 2 g 0.25 s 0.01: code 4516 nats (nnz 880) | disagreement 0.316
+   stage 2 g 0.25 s 0.03162: code 3115 nats (nnz 328) | disagreement 0.313
+   stage 2 g 0.25 s 0.1: code 2332 nats (nnz 52) | disagreement 0.303
+   stage 2 g 0.25 s 0.31623: code 2159 nats (nnz 2) | disagreement 0.351
+   stage 2 g 0.25 s 1.0: code 2150 nats (nnz 0) | disagreement 0.376
+   stage 2 g 0.25 s 3.16228: code 2150 nats (nnz 0) | disagreement 0.376
+[stage 1] g 0.5 c 0.01 s 0.003162: code 916 nats, nnz 315 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 923 nats (nnz 0) | disagreement 0.379
+   stage 2 g 0.5 s 0.00032: code 5519 nats (nnz 1191) | disagreement 0.329
+   stage 2 g 0.5 s 0.001: code 3996 nats (nnz 954) | disagreement 0.329
+   stage 2 g 0.5 s 0.00316: code 2575 nats (nnz 567) | disagreement 0.331
+   stage 2 g 0.5 s 0.01: code 1543 nats (nnz 220) | disagreement 0.334
+   stage 2 g 0.5 s 0.03162: code 1101 nats (nnz 58) | disagreement 0.329
+   stage 2 g 0.5 s 0.1: code 967 nats (nnz 16) | disagreement 0.344
+   stage 2 g 0.5 s 0.31623: code 935 nats (nnz 3) | disagreement 0.350
+   stage 2 g 0.5 s 1.0: code 923 nats (nnz 0) | disagreement 0.379
+   stage 2 g 0.5 s 3.16228: code 923 nats (nnz 0) | disagreement 0.379
+   stage 2 g 0.25 s 0.00032: code 7798 nats (nnz 1328) | disagreement 0.329
+   stage 2 g 0.25 s 0.001: code 6246 nats (nnz 1293) | disagreement 0.330
+   stage 2 g 0.25 s 0.00316: code 4693 nats (nnz 1173) | disagreement 0.331
+   stage 2 g 0.25 s 0.01: code 3199 nats (nnz 868) | disagreement 0.329
+   stage 2 g 0.25 s 0.03162: code 1834 nats (nnz 318) | disagreement 0.327
+   stage 2 g 0.25 s 0.1: code 1092 nats (nnz 53) | disagreement 0.331
+   stage 2 g 0.25 s 0.31623: code 935 nats (nnz 3) | disagreement 0.358
+   stage 2 g 0.25 s 1.0: code 923 nats (nnz 0) | disagreement 0.379
+   stage 2 g 0.25 s 3.16228: code 923 nats (nnz 0) | disagreement 0.379
+[stage 1] g 0.5 c 0.01 s 0.01: code 245 nats, nnz 73 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 251 nats (nnz 0) | disagreement 0.382
+   stage 2 g 0.5 s 0.00032: code 4372 nats (nnz 1150) | disagreement 0.339
+   stage 2 g 0.5 s 0.001: code 2865 nats (nnz 856) | disagreement 0.337
+   stage 2 g 0.5 s 0.00316: code 1506 nats (nnz 440) | disagreement 0.336
+   stage 2 g 0.5 s 0.01: code 688 nats (nnz 153) | disagreement 0.348
+   stage 2 g 0.5 s 0.03162: code 359 nats (nnz 29) | disagreement 0.345
+   stage 2 g 0.5 s 0.1: code 282 nats (nnz 10) | disagreement 0.356
+   stage 2 g 0.5 s 0.31623: code 257 nats (nnz 1) | disagreement 0.382
+   stage 2 g 0.5 s 1.0: code 251 nats (nnz 0) | disagreement 0.382
+   stage 2 g 0.5 s 3.16228: code 251 nats (nnz 0) | disagreement 0.382
+   stage 2 g 0.25 s 0.00032: code 6865 nats (nnz 1328) | disagreement 0.338
+   stage 2 g 0.25 s 0.001: code 5318 nats (nnz 1289) | disagreement 0.336
+   stage 2 g 0.25 s 0.00316: code 3782 nats (nnz 1148) | disagreement 0.337
+   stage 2 g 0.25 s 0.01: code 2275 nats (nnz 777) | disagreement 0.339
+   stage 2 g 0.25 s 0.03162: code 937 nats (nnz 232) | disagreement 0.343
+   stage 2 g 0.25 s 0.1: code 340 nats (nnz 26) | disagreement 0.350
+   stage 2 g 0.25 s 0.31623: code 259 nats (nnz 1) | disagreement 0.360
+   stage 2 g 0.25 s 1.0: code 251 nats (nnz 0) | disagreement 0.382
+   stage 2 g 0.25 s 3.16228: code 251 nats (nnz 0) | disagreement 0.382
+[stage 1] g 0.5 c 0.01 s 0.03162: code 63 nats, nnz 17 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 69 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.5 s 0.00032: code 3827 nats (nnz 1072) | disagreement 0.349
+   stage 2 g 0.5 s 0.001: code 2347 nats (nnz 726) | disagreement 0.347
+   stage 2 g 0.5 s 0.00316: code 1118 nats (nnz 367) | disagreement 0.348
+   stage 2 g 0.5 s 0.01: code 423 nats (nnz 121) | disagreement 0.347
+   stage 2 g 0.5 s 0.03162: code 155 nats (nnz 28) | disagreement 0.358
+   stage 2 g 0.5 s 0.1: code 91 nats (nnz 6) | disagreement 0.357
+   stage 2 g 0.5 s 0.31623: code 76 nats (nnz 1) | disagreement 0.384
+   stage 2 g 0.5 s 1.0: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.5 s 3.16228: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.25 s 0.00032: code 6480 nats (nnz 1321) | disagreement 0.349
+   stage 2 g 0.25 s 0.001: code 4929 nats (nnz 1264) | disagreement 0.348
+   stage 2 g 0.25 s 0.00316: code 3386 nats (nnz 1102) | disagreement 0.349
+   stage 2 g 0.25 s 0.01: code 1919 nats (nnz 684) | disagreement 0.349
+   stage 2 g 0.25 s 0.03162: code 681 nats (nnz 205) | disagreement 0.354
+   stage 2 g 0.25 s 0.1: code 164 nats (nnz 26) | disagreement 0.362
+   stage 2 g 0.25 s 0.31623: code 83 nats (nnz 2) | disagreement 0.387
+   stage 2 g 0.25 s 1.0: code 70 nats (nnz 0) | disagreement 0.386
+   stage 2 g 0.25 s 3.16228: code 70 nats (nnz 0) | disagreement 0.386
+[stage 1] g 0.5 c 0.01 s 0.1: code 18 nats, nnz 3 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 25 nats (nnz 0) | disagreement 0.396
+   stage 2 g 0.5 s 0.00032: code 3138 nats (nnz 910) | disagreement 0.374
+   stage 2 g 0.5 s 0.001: code 1753 nats (nnz 553) | disagreement 0.375
+   stage 2 g 0.5 s 0.00316: code 755 nats (nnz 241) | disagreement 0.376
+   stage 2 g 0.5 s 0.01: code 271 nats (nnz 82) | disagreement 0.373
+   stage 2 g 0.5 s 0.03162: code 82 nats (nnz 18) | disagreement 0.372
+   stage 2 g 0.5 s 0.1: code 39 nats (nnz 3) | disagreement 0.378
+   stage 2 g 0.5 s 0.31623: code 26 nats (nnz 0) | disagreement 0.396
+   stage 2 g 0.5 s 1.0: code 25 nats (nnz 0) | disagreement 0.396
+   stage 2 g 0.5 s 3.16228: code 25 nats (nnz 0) | disagreement 0.396
+   stage 2 g 0.25 s 0.00032: code 6073 nats (nnz 1323) | disagreement 0.374
+   stage 2 g 0.25 s 0.001: code 4525 nats (nnz 1245) | disagreement 0.374
+   stage 2 g 0.25 s 0.00316: code 3001 nats (nnz 1016) | disagreement 0.375
+   stage 2 g 0.25 s 0.01: code 1525 nats (nnz 550) | disagreement 0.372
+   stage 2 g 0.25 s 0.03162: code 431 nats (nnz 141) | disagreement 0.373
+   stage 2 g 0.25 s 0.1: code 91 nats (nnz 19) | disagreement 0.374
+   stage 2 g 0.25 s 0.31623: code 37 nats (nnz 2) | disagreement 0.384
+   stage 2 g 0.25 s 1.0: code 25 nats (nnz 0) | disagreement 0.396
+   stage 2 g 0.25 s 3.16228: code 25 nats (nnz 0) | disagreement 0.396
+[stage 1] g 0.5 c 0.1 s 0.0003162: code 3624 nats, nnz 1082 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 3630 nats (nnz 0) | disagreement 0.374
+   stage 2 g 0.5 s 0.00032: code 8329 nats (nnz 1213) | disagreement 0.301
+   stage 2 g 0.5 s 0.001: code 6795 nats (nnz 985) | disagreement 0.304
+   stage 2 g 0.5 s 0.00316: code 5356 nats (nnz 564) | disagreement 0.309
+   stage 2 g 0.5 s 0.01: code 4302 nats (nnz 241) | disagreement 0.306
+   stage 2 g 0.5 s 0.03162: code 3802 nats (nnz 51) | disagreement 0.310
+   stage 2 g 0.5 s 0.1: code 3670 nats (nnz 10) | disagreement 0.315
+   stage 2 g 0.5 s 0.31623: code 3640 nats (nnz 3) | disagreement 0.288
+   stage 2 g 0.5 s 1.0: code 3631 nats (nnz 0) | disagreement 0.374
+   stage 2 g 0.5 s 3.16228: code 3630 nats (nnz 0) | disagreement 0.374
+   stage 2 g 0.25 s 0.00032: code 10627 nats (nnz 1327) | disagreement 0.305
+   stage 2 g 0.25 s 0.001: code 9075 nats (nnz 1297) | disagreement 0.306
+   stage 2 g 0.25 s 0.00316: code 7524 nats (nnz 1196) | disagreement 0.304
+   stage 2 g 0.25 s 0.01: code 6025 nats (nnz 884) | disagreement 0.305
+   stage 2 g 0.25 s 0.03162: code 4630 nats (nnz 353) | disagreement 0.301
+   stage 2 g 0.25 s 0.1: code 3788 nats (nnz 43) | disagreement 0.315
+   stage 2 g 0.25 s 0.31623: code 3648 nats (nnz 3) | disagreement 0.345
+   stage 2 g 0.25 s 1.0: code 3631 nats (nnz 0) | disagreement 0.374
+   stage 2 g 0.25 s 3.16228: code 3630 nats (nnz 0) | disagreement 0.374
+[stage 1] g 0.5 c 0.1 s 0.001: code 2144 nats, nnz 734 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 2150 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 0.00032: code 6808 nats (nnz 1194) | disagreement 0.316
+   stage 2 g 0.5 s 0.001: code 5272 nats (nnz 965) | disagreement 0.317
+   stage 2 g 0.5 s 0.00316: code 3826 nats (nnz 559) | disagreement 0.314
+   stage 2 g 0.5 s 0.01: code 2785 nats (nnz 214) | disagreement 0.321
+   stage 2 g 0.5 s 0.03162: code 2333 nats (nnz 57) | disagreement 0.321
+   stage 2 g 0.5 s 0.1: code 2191 nats (nnz 11) | disagreement 0.321
+   stage 2 g 0.5 s 0.31623: code 2160 nats (nnz 3) | disagreement 0.294
+   stage 2 g 0.5 s 1.0: code 2151 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.5 s 3.16228: code 2151 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 0.00032: code 9107 nats (nnz 1332) | disagreement 0.314
+   stage 2 g 0.25 s 0.001: code 7555 nats (nnz 1294) | disagreement 0.317
+   stage 2 g 0.25 s 0.00316: code 6010 nats (nnz 1179) | disagreement 0.319
+   stage 2 g 0.25 s 0.01: code 4517 nats (nnz 880) | disagreement 0.320
+   stage 2 g 0.25 s 0.03162: code 3108 nats (nnz 324) | disagreement 0.319
+   stage 2 g 0.25 s 0.1: code 2317 nats (nnz 47) | disagreement 0.318
+   stage 2 g 0.25 s 0.31623: code 2160 nats (nnz 2) | disagreement 0.350
+   stage 2 g 0.25 s 1.0: code 2151 nats (nnz 0) | disagreement 0.377
+   stage 2 g 0.25 s 3.16228: code 2151 nats (nnz 0) | disagreement 0.377
+[stage 1] g 0.5 c 0.1 s 0.003162: code 916 nats, nnz 315 | Fisher at (A0, B_hat): rank 1348, 152s
+   stage 2 g None s None: code 923 nats (nnz 0) | disagreement 0.383
+   stage 2 g 0.5 s 0.00032: code 5522 nats (nnz 1192) | disagreement 0.331
+   stage 2 g 0.5 s 0.001: code 3996 nats (nnz 952) | disagreement 0.329
+   stage 2 g 0.5 s 0.00316: code 2570 nats (nnz 566) | disagreement 0.332
+   stage 2 g 0.5 s 0.01: code 1543 nats (nnz 220) | disagreement 0.334
+   stage 2 g 0.5 s 0.03162: code 1098 nats (nnz 57) | disagreement 0.329
+   stage 2 g 0.5 s 0.1: code 967 nats (nnz 16) | disagreement 0.346
+   stage 2 g 0.5 s 0.31623: code 935 nats (nnz 3) | disagreement 0.349
+   stage 2 g 0.5 s 1.0: code 923 nats (nnz 0) | disagreement 0.383
+   stage 2 g 0.5 s 3.16228: code 923 nats (nnz 0) | disagreement 0.383
+   stage 2 g 0.25 s 0.00032: code 7798 nats (nnz 1329) | disagreement 0.330
+   stage 2 g 0.25 s 0.001: code 6245 nats (nnz 1297) | disagreement 0.328
+   stage 2 g 0.25 s 0.00316: code 4694 nats (nnz 1177) | disagreement 0.330
+   stage 2 g 0.25 s 0.01: code 3199 nats (nnz 867) | disagreement 0.329
+   stage 2 g 0.25 s 0.03162: code 1835 nats (nnz 319) | disagreement 0.327
+   stage 2 g 0.25 s 0.1: code 1097 nats (nnz 54) | disagreement 0.331
+   stage 2 g 0.25 s 0.31623: code 935 nats (nnz 3) | disagreement 0.359
+   stage 2 g 0.25 s 1.0: code 923 nats (nnz 0) | disagreement 0.383
+   stage 2 g 0.25 s 3.16228: code 923 nats (nnz 0) | disagreement 0.383
+[stage 1] g 0.5 c 0.1 s 0.01: code 245 nats, nnz 73 | Fisher at (A0, B_hat): rank 1348, 152s
+   stage 2 g None s None: code 251 nats (nnz 0) | disagreement 0.380
+   stage 2 g 0.5 s 0.00032: code 4374 nats (nnz 1150) | disagreement 0.338
+   stage 2 g 0.5 s 0.001: code 2864 nats (nnz 856) | disagreement 0.338
+   stage 2 g 0.5 s 0.00316: code 1505 nats (nnz 440) | disagreement 0.339
+   stage 2 g 0.5 s 0.01: code 688 nats (nnz 153) | disagreement 0.344
+   stage 2 g 0.5 s 0.03162: code 359 nats (nnz 29) | disagreement 0.344
+   stage 2 g 0.5 s 0.1: code 282 nats (nnz 10) | disagreement 0.354
+   stage 2 g 0.5 s 0.31623: code 257 nats (nnz 1) | disagreement 0.384
+   stage 2 g 0.5 s 1.0: code 251 nats (nnz 0) | disagreement 0.380
+   stage 2 g 0.5 s 3.16228: code 251 nats (nnz 0) | disagreement 0.380
+   stage 2 g 0.25 s 0.00032: code 6865 nats (nnz 1330) | disagreement 0.339
+   stage 2 g 0.25 s 0.001: code 5318 nats (nnz 1289) | disagreement 0.339
+   stage 2 g 0.25 s 0.00316: code 3782 nats (nnz 1148) | disagreement 0.334
+   stage 2 g 0.25 s 0.01: code 2274 nats (nnz 776) | disagreement 0.340
+   stage 2 g 0.25 s 0.03162: code 940 nats (nnz 233) | disagreement 0.344
+   stage 2 g 0.25 s 0.1: code 340 nats (nnz 26) | disagreement 0.347
+   stage 2 g 0.25 s 0.31623: code 259 nats (nnz 1) | disagreement 0.362
+   stage 2 g 0.25 s 1.0: code 251 nats (nnz 0) | disagreement 0.380
+   stage 2 g 0.25 s 3.16228: code 251 nats (nnz 0) | disagreement 0.380
+[stage 1] g 0.5 c 0.1 s 0.03162: code 63 nats, nnz 17 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 69 nats (nnz 0) | disagreement 0.387
+   stage 2 g 0.5 s 0.00032: code 3827 nats (nnz 1073) | disagreement 0.349
+   stage 2 g 0.5 s 0.001: code 2347 nats (nnz 726) | disagreement 0.348
+   stage 2 g 0.5 s 0.00316: code 1118 nats (nnz 367) | disagreement 0.352
+   stage 2 g 0.5 s 0.01: code 423 nats (nnz 121) | disagreement 0.349
+   stage 2 g 0.5 s 0.03162: code 155 nats (nnz 28) | disagreement 0.359
+   stage 2 g 0.5 s 0.1: code 91 nats (nnz 6) | disagreement 0.357
+   stage 2 g 0.5 s 0.31623: code 76 nats (nnz 1) | disagreement 0.387
+   stage 2 g 0.5 s 1.0: code 70 nats (nnz 0) | disagreement 0.387
+   stage 2 g 0.5 s 3.16228: code 70 nats (nnz 0) | disagreement 0.387
+   stage 2 g 0.25 s 0.00032: code 6480 nats (nnz 1321) | disagreement 0.349
+   stage 2 g 0.25 s 0.001: code 4929 nats (nnz 1264) | disagreement 0.348
+   stage 2 g 0.25 s 0.00316: code 3385 nats (nnz 1102) | disagreement 0.349
+   stage 2 g 0.25 s 0.01: code 1920 nats (nnz 685) | disagreement 0.349
+   stage 2 g 0.25 s 0.03162: code 681 nats (nnz 205) | disagreement 0.352
+   stage 2 g 0.25 s 0.1: code 164 nats (nnz 26) | disagreement 0.362
+   stage 2 g 0.25 s 0.31623: code 83 nats (nnz 2) | disagreement 0.385
+   stage 2 g 0.25 s 1.0: code 70 nats (nnz 0) | disagreement 0.387
+   stage 2 g 0.25 s 3.16228: code 70 nats (nnz 0) | disagreement 0.387
+[stage 1] g 0.5 c 0.1 s 0.1: code 18 nats, nnz 3 | Fisher at (A0, B_hat): rank 1348, 151s
+   stage 2 g None s None: code 25 nats (nnz 0) | disagreement 0.397
+   stage 2 g 0.5 s 0.00032: code 3138 nats (nnz 910) | disagreement 0.375
+   stage 2 g 0.5 s 0.001: code 1753 nats (nnz 553) | disagreement 0.373
+   stage 2 g 0.5 s 0.00316: code 755 nats (nnz 241) | disagreement 0.374
+   stage 2 g 0.5 s 0.01: code 271 nats (nnz 82) | disagreement 0.374
+   stage 2 g 0.5 s 0.03162: code 82 nats (nnz 18) | disagreement 0.374
+   stage 2 g 0.5 s 0.1: code 39 nats (nnz 3) | disagreement 0.377
+   stage 2 g 0.5 s 0.31623: code 26 nats (nnz 0) | disagreement 0.397
+   stage 2 g 0.5 s 1.0: code 25 nats (nnz 0) | disagreement 0.397
+   stage 2 g 0.5 s 3.16228: code 25 nats (nnz 0) | disagreement 0.397
+   stage 2 g 0.25 s 0.00032: code 6073 nats (nnz 1323) | disagreement 0.376
+   stage 2 g 0.25 s 0.001: code 4525 nats (nnz 1245) | disagreement 0.372
+   stage 2 g 0.25 s 0.00316: code 3001 nats (nnz 1016) | disagreement 0.375
+   stage 2 g 0.25 s 0.01: code 1525 nats (nnz 549) | disagreement 0.369
+   stage 2 g 0.25 s 0.03162: code 430 nats (nnz 140) | disagreement 0.375
+   stage 2 g 0.25 s 0.1: code 91 nats (nnz 19) | disagreement 0.374
+   stage 2 g 0.25 s 0.31623: code 37 nats (nnz 2) | disagreement 0.384
+   stage 2 g 0.25 s 1.0: code 25 nats (nnz 0) | disagreement 0.397
+   stage 2 g 0.25 s 3.16228: code 25 nats (nnz 0) | disagreement 0.397
+[frontier] disagreement 0.288 code 3640 | train 0.330 | B 0.777
+[frontier] disagreement 0.294 code 2160 | train 0.335 | B 0.693
+[frontier] disagreement 0.295 code 2159 | train 0.335 | B 0.693
+[frontier] disagreement 0.326 code 1101 | train 0.365 | B 0.625
+[frontier] disagreement 0.329 code 1098 | train 0.365 | B 0.624
+[frontier] disagreement 0.331 code 1092 | train 0.364 | B 0.623
+[frontier] disagreement 0.343 code 937 | train 0.376 | B 0.617
+[frontier] disagreement 0.344 code 359 | train 0.378 | B 0.528
+[frontier] disagreement 0.347 code 340 | train 0.382 | B 0.528
+[frontier] disagreement 0.354 code 155 | train 0.380 | B 0.479
+[frontier] disagreement 0.355 code 91 | train 0.386 | B 0.463
+[frontier] disagreement 0.372 code 82 | train 0.400 | B 0.472
+[frontier] disagreement 0.377 code 39 | train 0.404 | B 0.455
+[frontier] disagreement 0.384 code 37 | train 0.419 | B 0.469
+[frontier] disagreement 0.396 code 25 | train 0.423 | B 0.465
+[frontier eval] disagreement 0.288 B 0.777 | held-out 0.314 | D 0.329
+[frontier eval] disagreement 0.294 B 0.693 | held-out 0.322 | D 0.333
+[frontier eval] disagreement 0.295 B 0.693 | held-out 0.323 | D 0.332
+[frontier eval] disagreement 0.326 B 0.625 | held-out 0.357 | D 0.367
+[frontier eval] disagreement 0.329 B 0.624 | held-out 0.356 | D 0.362
+[frontier eval] disagreement 0.331 B 0.623 | held-out 0.360 | D 0.369
+[frontier eval] disagreement 0.343 B 0.617 | held-out 0.369 | D 0.376
+[frontier eval] disagreement 0.344 B 0.528 | held-out 0.366 | D 0.376
+[frontier eval] disagreement 0.347 B 0.528 | held-out 0.367 | D 0.379
+[frontier eval] disagreement 0.354 B 0.479 | held-out 0.370 | D 0.378
+[frontier eval] disagreement 0.355 B 0.463 | held-out 0.379 | D 0.388
+[frontier eval] disagreement 0.372 B 0.472 | held-out 0.389 | D 0.406
+[frontier eval] disagreement 0.377 B 0.455 | held-out 0.394 | D 0.406
+[frontier eval] disagreement 0.384 B 0.469 | held-out 0.404 | D 0.423
+[frontier eval] disagreement 0.396 B 0.465 | held-out 0.411 | D 0.430
+[tau 0.05] none (smallest disagreement 0.288)
+[tau 0.1] none (smallest disagreement 0.288)
+[tau 0.12] none (smallest disagreement 0.288)
+[tau 0.15] none (smallest disagreement 0.288)
+[tau 0.17] none (smallest disagreement 0.288)
+[tau 0.2] none (smallest disagreement 0.288)
+[tau 0.3] B 0.693 (train 0.335, code 2160 nats) | held-out 0.322 (trained 0.108) | D 0.333 on 2000 fresh prompts
+-> experiments/Aegis-AI-Content-Safety-Dataset-2.0/Llama-Guard-3-1B/sweep/lora_r1_n_8000_e6_s_1/chain_certify_damped.json (90 min)
+Job finished at Sun Dec 20 23:49:05 UTC 2026

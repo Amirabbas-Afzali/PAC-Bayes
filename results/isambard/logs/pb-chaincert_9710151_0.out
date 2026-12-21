@@ -45,3 +45,32 @@ Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_ca
    stage 2 g 0.5 s 1.0: code 2097 nats (nnz 0) | disagreement 0.232
    stage 2 g 0.5 s 3.16228: code 2097 nats (nnz 0) | disagreement 0.232
    stage 2 g 0.25 s 0.00032: code 12003 nats (nnz 1951) | disagreement 0.161
+   stage 2 g 0.25 s 0.001: code 9716 nats (nnz 1888) | disagreement 0.162
+   stage 2 g 0.25 s 0.00316: code 7436 nats (nnz 1675) | disagreement 0.161
+   stage 2 g 0.25 s 0.01: code 5240 nats (nnz 1144) | disagreement 0.164
+   stage 2 g 0.25 s 0.03162: code 3280 nats (nnz 423) | disagreement 0.161
+   stage 2 g 0.25 s 0.1: code 2307 nats (nnz 58) | disagreement 0.173
+   stage 2 g 0.25 s 0.31623: code 2107 nats (nnz 3) | disagreement 0.221
+   stage 2 g 0.25 s 1.0: code 2097 nats (nnz 0) | disagreement 0.232
+   stage 2 g 0.25 s 3.16228: code 2097 nats (nnz 0) | disagreement 0.232
+[stage 1] g 0.5 c 0 s 0.003162: code 815 nats, nnz 266 | Fisher at (A0, B_hat): rank 1986, 217s
+   stage 2 g None s None: code 822 nats (nnz 0) | disagreement 0.230
+   stage 2 g 0.5 s 0.00032: code 6286 nats (nnz 1525) | disagreement 0.173
+   stage 2 g 0.5 s 0.001: code 4141 nats (nnz 1016) | disagreement 0.173
+   stage 2 g 0.5 s 0.00316: code 2395 nats (nnz 544) | disagreement 0.173
+   stage 2 g 0.5 s 0.01: code 1384 nats (nnz 195) | disagreement 0.175
+   stage 2 g 0.5 s 0.03162: code 949 nats (nnz 34) | disagreement 0.178
+   stage 2 g 0.5 s 0.1: code 844 nats (nnz 5) | disagreement 0.180
+   stage 2 g 0.5 s 0.31623: code 830 nats (nnz 2) | disagreement 0.182
+   stage 2 g 0.5 s 1.0: code 822 nats (nnz 0) | disagreement 0.230
+   stage 2 g 0.5 s 3.16228: code 822 nats (nnz 0) | disagreement 0.230
+   stage 2 g 0.25 s 0.00032: code 10361 nats (nnz 1952) | disagreement 0.173
+   stage 2 g 0.25 s 0.001: code 8073 nats (nnz 1874) | disagreement 0.172
+   stage 2 g 0.25 s 0.00316: code 5801 nats (nnz 1623) | disagreement 0.173
+   stage 2 g 0.25 s 0.01: code 3616 nats (nnz 1013) | disagreement 0.173
+   stage 2 g 0.25 s 0.03162: code 1801 nats (nnz 331) | disagreement 0.175
+   stage 2 g 0.25 s 0.1: code 982 nats (nnz 40) | disagreement 0.181
+   stage 2 g 0.25 s 0.31623: code 829 nats (nnz 1) | disagreement 0.218
+   stage 2 g 0.25 s 1.0: code 822 nats (nnz 0) | disagreement 0.230
+   stage 2 g 0.25 s 3.16228: code 822 nats (nnz 0) | disagreement 0.230
+[2026-12-20T22:18:55.125] error: *** JOB 9710310 ON nid011034 CANCELLED AT 2026-12-20T22:18:55 DUE to SIGNAL Terminated ***

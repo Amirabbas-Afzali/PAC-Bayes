@@ -1,0 +1,218 @@
+Job 9711366 (pb-chain3) started on nid010268 at Sun Dec 20 22:19:20 UTC 2026 in /lus/lfs1aip2/projects/u6aes/amirafzali/PAC-Bayes
+NVIDIA GH200 120GB, 97871 MiB
+model meta-llama/Llama-Guard-3-1B, dataset PKU-Alignment/BeaverTails -> experiments/BeaverTails/Llama-Guard-3-1B
+[stage 1] u1 = 376832, u2 = 327680; Fisher rank 1987
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+Using the latest cached version of the dataset since PKU-Alignment/BeaverTails couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_cache/datasets/PKU-Alignment___beaver_tails/default/0.0.0/8401fe609d288129cc684a9b3be6a93e41cfe678 (last modified on Sat Dec 19 10:12:41 2026).
+[trained] train 0.026 held-out 0.170
+[stage 1-2] s1 0.001 (code 2276, nnz 727) s2 0.003162 (code 2297, nnz 744) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.012, 219s
+   stage 3 g None s None: code 4580 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 0.00032: code 11075 (nnz 1712) | disagreement 0.179
+   stage 3 g 0.5 s 0.001: code 8850 (nnz 1261) | disagreement 0.180
+   stage 3 g 0.5 s 0.00316: code 6796 (nnz 727) | disagreement 0.178
+   stage 3 g 0.5 s 0.01: code 5477 (nnz 318) | disagreement 0.172
+   stage 3 g 0.5 s 0.03162: code 4823 (nnz 83) | disagreement 0.169
+   stage 3 g 0.5 s 0.1: code 4617 (nnz 8) | disagreement 0.181
+   stage 3 g 0.5 s 0.31623: code 4588 (nnz 1) | disagreement 0.163
+   stage 3 g 0.5 s 1.0: code 4580 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 3.16228: code 4580 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 0.00032: code 14477 (nnz 1957) | disagreement 0.178
+   stage 3 g 0.25 s 0.001: code 12192 (nnz 1906) | disagreement 0.178
+   stage 3 g 0.25 s 0.00316: code 9912 (nnz 1698) | disagreement 0.179
+   stage 3 g 0.25 s 0.01: code 7704 (nnz 1149) | disagreement 0.178
+   stage 3 g 0.25 s 0.03162: code 5732 (nnz 414) | disagreement 0.180
+   stage 3 g 0.25 s 0.1: code 4743 (nnz 46) | disagreement 0.158
+   stage 3 g 0.25 s 0.31623: code 4592 (nnz 2) | disagreement 0.166
+   stage 3 g 0.25 s 1.0: code 4580 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 3.16228: code 4580 (nnz 0) | disagreement 0.173
+[stage 1-2] s1 0.001 (code 2276, nnz 727) s2 0.03162 (code 273, nnz 91) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.011, 218s
+   stage 3 g None s None: code 2556 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 0.00032: code 9264 (nnz 1723) | disagreement 0.154
+   stage 3 g 0.5 s 0.001: code 7017 (nnz 1329) | disagreement 0.153
+   stage 3 g 0.5 s 0.00316: code 4918 (nnz 778) | disagreement 0.154
+   stage 3 g 0.5 s 0.01: code 3515 (nnz 338) | disagreement 0.154
+   stage 3 g 0.5 s 0.03162: code 2830 (nnz 87) | disagreement 0.156
+   stage 3 g 0.5 s 0.1: code 2602 (nnz 16) | disagreement 0.163
+   stage 3 g 0.5 s 0.31623: code 2557 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 1.0: code 2557 (nnz 0) | disagreement 0.173
+   stage 3 g 0.5 s 3.16228: code 2556 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 0.00032: code 12523 (nnz 1956) | disagreement 0.154
+   stage 3 g 0.25 s 0.001: code 10236 (nnz 1892) | disagreement 0.154
+   stage 3 g 0.25 s 0.00316: code 7957 (nnz 1713) | disagreement 0.154
+   stage 3 g 0.25 s 0.01: code 5727 (nnz 1173) | disagreement 0.157
+   stage 3 g 0.25 s 0.03162: code 3755 (nnz 411) | disagreement 0.154
+   stage 3 g 0.25 s 0.1: code 2739 (nnz 51) | disagreement 0.153
+   stage 3 g 0.25 s 0.31623: code 2557 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 1.0: code 2557 (nnz 0) | disagreement 0.173
+   stage 3 g 0.25 s 3.16228: code 2556 (nnz 0) | disagreement 0.173
+[stage 1-2] s1 0.003162 (code 954, nnz 339) s2 0.003162 (code 1977, nnz 664) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.013, 218s
+   stage 3 g None s None: code 2938 (nnz 0) | disagreement 0.177
+   stage 3 g 0.5 s 0.00032: code 9599 (nnz 1719) | disagreement 0.116
+   stage 3 g 0.5 s 0.001: code 7377 (nnz 1276) | disagreement 0.118
+   stage 3 g 0.5 s 0.00316: code 5292 (nnz 757) | disagreement 0.118
+   stage 3 g 0.5 s 0.01: code 3925 (nnz 343) | disagreement 0.117
+   stage 3 g 0.5 s 0.03162: code 3234 (nnz 107) | disagreement 0.122
+   stage 3 g 0.5 s 0.1: code 2984 (nnz 11) | disagreement 0.124
+   stage 3 g 0.5 s 0.31623: code 2945 (nnz 1) | disagreement 0.137
+   stage 3 g 0.5 s 1.0: code 2943 (nnz 1) | disagreement 0.160
+   stage 3 g 0.5 s 3.16228: code 2938 (nnz 0) | disagreement 0.177
+   stage 3 g 0.25 s 0.00032: code 12916 (nnz 1961) | disagreement 0.117
+   stage 3 g 0.25 s 0.001: code 10629 (nnz 1910) | disagreement 0.116
+   stage 3 g 0.25 s 0.00316: code 8350 (nnz 1721) | disagreement 0.118
+   stage 3 g 0.25 s 0.01: code 6164 (nnz 1194) | disagreement 0.120
+   stage 3 g 0.25 s 0.03162: code 4164 (nnz 424) | disagreement 0.117
+   stage 3 g 0.25 s 0.1: code 3142 (nnz 57) | disagreement 0.129
+   stage 3 g 0.25 s 0.31623: code 2948 (nnz 2) | disagreement 0.128
+   stage 3 g 0.25 s 1.0: code 2938 (nnz 0) | disagreement 0.177
+   stage 3 g 0.25 s 3.16228: code 2938 (nnz 0) | disagreement 0.177
+[stage 1-2] s1 0.003162 (code 954, nnz 339) s2 0.03162 (code 198, nnz 63) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.009, 218s
+   stage 3 g None s None: code 1158 (nnz 0) | disagreement 0.174
+   stage 3 g 0.5 s 0.00032: code 7380 (nnz 1616) | disagreement 0.146
+   stage 3 g 0.5 s 0.001: code 5186 (nnz 1195) | disagreement 0.142
+   stage 3 g 0.5 s 0.00316: code 3282 (nnz 683) | disagreement 0.147
+   stage 3 g 0.5 s 0.01: code 2010 (nnz 303) | disagreement 0.146
+   stage 3 g 0.5 s 0.03162: code 1381 (nnz 70) | disagreement 0.145
+   stage 3 g 0.5 s 0.1: code 1182 (nnz 7) | disagreement 0.153
+   stage 3 g 0.5 s 0.31623: code 1163 (nnz 1) | disagreement 0.148
+   stage 3 g 0.5 s 1.0: code 1159 (nnz 0) | disagreement 0.174
+   stage 3 g 0.5 s 3.16228: code 1159 (nnz 0) | disagreement 0.174
+   stage 3 g 0.25 s 0.00032: code 10802 (nnz 1945) | disagreement 0.144
+   stage 3 g 0.25 s 0.001: code 8512 (nnz 1862) | disagreement 0.144
+   stage 3 g 0.25 s 0.00316: code 6256 (nnz 1650) | disagreement 0.144
+   stage 3 g 0.25 s 0.01: code 4064 (nnz 1072) | disagreement 0.143
+   stage 3 g 0.25 s 0.03162: code 2171 (nnz 358) | disagreement 0.147
+   stage 3 g 0.25 s 0.1: code 1268 (nnz 30) | disagreement 0.147
+   stage 3 g 0.25 s 0.31623: code 1159 (nnz 0) | disagreement 0.174
+   stage 3 g 0.25 s 1.0: code 1159 (nnz 0) | disagreement 0.174
+   stage 3 g 0.25 s 3.16228: code 1159 (nnz 0) | disagreement 0.174
+[stage 1-2] s1 0.01 (code 284, nnz 86) s2 0.003162 (code 1547, nnz 531) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.013, 218s
+   stage 3 g None s None: code 1837 (nnz 0) | disagreement 0.205
+   stage 3 g 0.5 s 0.00032: code 8119 (nnz 1640) | disagreement 0.145
+   stage 3 g 0.5 s 0.001: code 5914 (nnz 1208) | disagreement 0.147
+   stage 3 g 0.5 s 0.00316: code 4049 (nnz 714) | disagreement 0.148
+   stage 3 g 0.5 s 0.01: code 2731 (nnz 308) | disagreement 0.142
+   stage 3 g 0.5 s 0.03162: code 2119 (nnz 99) | disagreement 0.147
+   stage 3 g 0.5 s 0.1: code 1886 (nnz 13) | disagreement 0.152
+   stage 3 g 0.5 s 0.31623: code 1844 (nnz 1) | disagreement 0.146
+   stage 3 g 0.5 s 1.0: code 1842 (nnz 1) | disagreement 0.145
+   stage 3 g 0.5 s 3.16228: code 1837 (nnz 0) | disagreement 0.205
+   stage 3 g 0.25 s 0.00032: code 11665 (nnz 1942) | disagreement 0.146
+   stage 3 g 0.25 s 0.001: code 9381 (nnz 1872) | disagreement 0.146
+   stage 3 g 0.25 s 0.00316: code 7107 (nnz 1661) | disagreement 0.146
+   stage 3 g 0.25 s 0.01: code 4900 (nnz 1144) | disagreement 0.147
+   stage 3 g 0.25 s 0.03162: code 2972 (nnz 390) | disagreement 0.145
+   stage 3 g 0.25 s 0.1: code 2034 (nnz 53) | disagreement 0.145
+   stage 3 g 0.25 s 0.31623: code 1852 (nnz 2) | disagreement 0.154
+   stage 3 g 0.25 s 1.0: code 1838 (nnz 0) | disagreement 0.205
+   stage 3 g 0.25 s 3.16228: code 1837 (nnz 0) | disagreement 0.205
+[stage 1-2] s1 0.01 (code 284, nnz 86) s2 0.03162 (code 141, nnz 41) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.010, 218s
+   stage 3 g None s None: code 432 (nnz 0) | disagreement 0.206
+   stage 3 g 0.5 s 0.00032: code 6385 (nnz 1590) | disagreement 0.164
+   stage 3 g 0.5 s 0.001: code 4198 (nnz 1115) | disagreement 0.164
+   stage 3 g 0.5 s 0.00316: code 2416 (nnz 632) | disagreement 0.164
+   stage 3 g 0.5 s 0.01: code 1222 (nnz 277) | disagreement 0.162
+   stage 3 g 0.5 s 0.03162: code 663 (nnz 79) | disagreement 0.162
+   stage 3 g 0.5 s 0.1: code 470 (nnz 10) | disagreement 0.173
+   stage 3 g 0.5 s 0.31623: code 441 (nnz 2) | disagreement 0.166
+   stage 3 g 0.5 s 1.0: code 432 (nnz 0) | disagreement 0.206
+   stage 3 g 0.5 s 3.16228: code 432 (nnz 0) | disagreement 0.206
+   stage 3 g 0.25 s 0.00032: code 9970 (nnz 1952) | disagreement 0.162
+   stage 3 g 0.25 s 0.001: code 7683 (nnz 1869) | disagreement 0.162
+   stage 3 g 0.25 s 0.00316: code 5415 (nnz 1607) | disagreement 0.161
+   stage 3 g 0.25 s 0.01: code 3251 (nnz 1014) | disagreement 0.166
+   stage 3 g 0.25 s 0.03162: code 1417 (nnz 345) | disagreement 0.165
+   stage 3 g 0.25 s 0.1: code 591 (nnz 42) | disagreement 0.164
+   stage 3 g 0.25 s 0.31623: code 441 (nnz 2) | disagreement 0.149
+   stage 3 g 0.25 s 1.0: code 432 (nnz 0) | disagreement 0.206
+   stage 3 g 0.25 s 3.16228: code 432 (nnz 0) | disagreement 0.206
+[stage 1-2] s1 0.03162 (code 75, nnz 16) s2 0.003162 (code 1326, nnz 430) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.013, 218s
+   stage 3 g None s None: code 1407 (nnz 0) | disagreement 0.216
+   stage 3 g 0.5 s 0.00032: code 7650 (nnz 1681) | disagreement 0.132
+   stage 3 g 0.5 s 0.001: code 5436 (nnz 1214) | disagreement 0.130
+   stage 3 g 0.5 s 0.00316: code 3554 (nnz 679) | disagreement 0.133
+   stage 3 g 0.5 s 0.01: code 2298 (nnz 318) | disagreement 0.134
+   stage 3 g 0.5 s 0.03162: code 1685 (nnz 95) | disagreement 0.135
+   stage 3 g 0.5 s 0.1: code 1473 (nnz 20) | disagreement 0.142
+   stage 3 g 0.5 s 0.31623: code 1420 (nnz 3) | disagreement 0.180
+   stage 3 g 0.5 s 1.0: code 1412 (nnz 1) | disagreement 0.172
+   stage 3 g 0.5 s 3.16228: code 1408 (nnz 0) | disagreement 0.216
+   stage 3 g 0.25 s 0.00032: code 11227 (nnz 1960) | disagreement 0.133
+   stage 3 g 0.25 s 0.001: code 8943 (nnz 1891) | disagreement 0.134
+   stage 3 g 0.25 s 0.00316: code 6663 (nnz 1701) | disagreement 0.135
+   stage 3 g 0.25 s 0.01: code 4480 (nnz 1125) | disagreement 0.133
+   stage 3 g 0.25 s 0.03162: code 2547 (nnz 398) | disagreement 0.129
+   stage 3 g 0.25 s 0.1: code 1614 (nnz 66) | disagreement 0.141
+   stage 3 g 0.25 s 0.31623: code 1433 (nnz 6) | disagreement 0.179
+   stage 3 g 0.25 s 1.0: code 1408 (nnz 0) | disagreement 0.216
+   stage 3 g 0.25 s 3.16228: code 1408 (nnz 0) | disagreement 0.216
+[stage 1-2] s1 0.03162 (code 75, nnz 16) s2 0.03162 (code 83, nnz 19) | stage-3 Fisher rank 1987, share of |B - B1|^2 in its span 0.009, 218s
+   stage 3 g None s None: code 164 (nnz 0) | disagreement 0.226
+   stage 3 g 0.5 s 0.00032: code 5180 (nnz 1452) | disagreement 0.174
+   stage 3 g 0.5 s 0.001: code 3080 (nnz 911) | disagreement 0.172
+   stage 3 g 0.5 s 0.00316: code 1501 (nnz 441) | disagreement 0.174
+   stage 3 g 0.5 s 0.01: code 657 (nnz 177) | disagreement 0.176
+   stage 3 g 0.5 s 0.03162: code 286 (nnz 43) | disagreement 0.178
+   stage 3 g 0.5 s 0.1: code 188 (nnz 5) | disagreement 0.192
+   stage 3 g 0.5 s 0.31623: code 169 (nnz 1) | disagreement 0.192
+   stage 3 g 0.5 s 1.0: code 165 (nnz 0) | disagreement 0.226
+   stage 3 g 0.5 s 3.16228: code 165 (nnz 0) | disagreement 0.226
+   stage 3 g 0.25 s 0.00032: code 9166 (nnz 1942) | disagreement 0.173
+   stage 3 g 0.25 s 0.001: code 6885 (nnz 1860) | disagreement 0.172
+   stage 3 g 0.25 s 0.00316: code 4633 (nnz 1533) | disagreement 0.176
+   stage 3 g 0.25 s 0.01: code 2478 (nnz 845) | disagreement 0.172
+   stage 3 g 0.25 s 0.03162: code 794 (nnz 218) | disagreement 0.170
+   stage 3 g 0.25 s 0.1: code 251 (nnz 24) | disagreement 0.176
+   stage 3 g 0.25 s 0.31623: code 169 (nnz 1) | disagreement 0.171
+   stage 3 g 0.25 s 1.0: code 165 (nnz 0) | disagreement 0.226
+   stage 3 g 0.25 s 3.16228: code 165 (nnz 0) | disagreement 0.226
+[frontier] disagreement 0.116 code 9599 | train 0.165 | B 0.590
+[frontier] disagreement 0.117 code 4164 | train 0.166 | B 0.437
+[frontier] disagreement 0.117 code 3925 | train 0.168 | B 0.431
+[frontier] disagreement 0.122 code 3234 | train 0.170 | B 0.406
+[frontier] disagreement 0.124 code 2984 | train 0.175 | B 0.402
+[frontier] disagreement 0.128 code 2948 | train 0.176 | B 0.402
+[frontier] disagreement 0.129 code 2547 | train 0.173 | B 0.380
+[frontier] disagreement 0.134 code 2298 | train 0.175 | B 0.371
+[frontier] disagreement 0.135 code 1685 | train 0.175 | B 0.340
+[frontier] disagreement 0.141 code 1614 | train 0.178 | B 0.339
+[frontier] disagreement 0.142 code 1473 | train 0.182 | B 0.336
+[frontier] disagreement 0.145 code 1381 | train 0.193 | B 0.343
+[frontier] disagreement 0.147 code 1268 | train 0.194 | B 0.338
+[frontier] disagreement 0.148 code 1163 | train 0.188 | B 0.324
+[frontier] disagreement 0.149 code 441 | train 0.194 | B 0.275
+[frontier] disagreement 0.171 code 169 | train 0.208 | B 0.258
+[frontier] disagreement 0.226 code 164 | train 0.247 | B 0.299
+[frontier eval] disagreement 0.116 B 0.590 | held-out 0.167 | D 0.157
+[frontier eval] disagreement 0.117 B 0.437 | held-out 0.169 | D 0.156
+[frontier eval] disagreement 0.117 B 0.431 | held-out 0.170 | D 0.160
+[frontier eval] disagreement 0.122 B 0.406 | held-out 0.173 | D 0.160
+[frontier eval] disagreement 0.124 B 0.402 | held-out 0.178 | D 0.167
+[frontier eval] disagreement 0.128 B 0.402 | held-out 0.178 | D 0.171
+[frontier eval] disagreement 0.129 B 0.380 | held-out 0.175 | D 0.172
+[frontier eval] disagreement 0.134 B 0.371 | held-out 0.180 | D 0.169
+[frontier eval] disagreement 0.135 B 0.340 | held-out 0.176 | D 0.180
+[frontier eval] disagreement 0.141 B 0.339 | held-out 0.177 | D 0.171
+[frontier eval] disagreement 0.142 B 0.336 | held-out 0.185 | D 0.178
+[frontier eval] disagreement 0.145 B 0.343 | held-out 0.197 | D 0.193
+[frontier eval] disagreement 0.147 B 0.338 | held-out 0.198 | D 0.192
+[frontier eval] disagreement 0.148 B 0.324 | held-out 0.188 | D 0.192
+[frontier eval] disagreement 0.149 B 0.275 | held-out 0.194 | D 0.206
+[frontier eval] disagreement 0.171 B 0.258 | held-out 0.211 | D 0.211
+[frontier eval] disagreement 0.226 B 0.299 | held-out 0.249 | D 0.255
+[tau 0.05] none
+[tau 0.1] none
+[tau 0.12] B 0.431 (train 0.168, code 3925) | held-out 0.170 (trained 0.170) | D 0.160
+[tau 0.15] B 0.275 (train 0.194, code 441) | held-out 0.194 (trained 0.170) | D 0.206
+[tau 0.17] B 0.275 (train 0.194, code 441) | held-out 0.194 (trained 0.170) | D 0.206
+[tau 0.2] B 0.258 (train 0.208, code 169) | held-out 0.211 (trained 0.170) | D 0.211
+[tau 0.3] B 0.258 (train 0.208, code 169) | held-out 0.211 (trained 0.170) | D 0.211
+-> experiments/BeaverTails/Llama-Guard-3-1B/sweep/lora_r1_n_24984_e6_s_1/chain3_certify.json (101 min)
+Job finished at Mon Dec 21 00:00:12 UTC 2026

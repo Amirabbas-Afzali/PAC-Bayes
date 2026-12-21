@@ -18,3 +18,8 @@ Found the latest cached dataset configuration 'default' at /projects/u6aes/hf_ca
 [stage 2 at (P1 w1, 0)] rank 1987; share of |w2|^2 in the span 0.1427
   pi_ref   dis cal 0.258 fresh 0.267 | train 0.295 held-out 0.298
   B_A0     dis cal 0.190 fresh 0.200 | train 0.226 held-out 0.235
+  PB_A0    dis cal 0.191 fresh 0.206 | train 0.238 held-out 0.243
+  PB_A     dis cal 0.141 fresh 0.168 | train 0.201 held-out 0.209
+  B_P2A    dis cal 0.041 fresh 0.035 | train 0.087 held-out 0.162
+  PB_P2A   dis cal 0.141 fresh 0.169 | train 0.203 held-out 0.210
+[2026-12-20T22:18:55.107] error: *** JOB 9710300 ON nid010523 CANCELLED AT 2026-12-20T22:18:55 DUE to SIGNAL Terminated ***
