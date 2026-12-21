@@ -1,5 +1,5 @@
 """Two-stage vs three-stage chain-rule certificates (Llama Guard 3 1B, seed 1): certified bound
-against held-out error along each code's trade-off curve (points, and a quadratic least-squares fit), per dataset (rows) and adapter / n
+against held-out error along each code's trade-off curve (points, and a U-shaped quadratic least-squares fit whose bottom is kept at the data), per dataset (rows) and adapter / n
 (columns). Dashed: trained adapter; dotted: pi_ref; grey band: vacuous.
 
     python scripts/plots/plot_chain3.py <experiments dir> <out.png>
@@ -18,6 +18,21 @@ COLS = [("lora_r1", 8000, "LoRA r = 1", "n = 8k"), ("lora_r1", 24984, "LoRA r = 
 TWO, THREE, INK, SHADE = "#f2a541", "#5b3ab0", "#191919", "#ececec"
 
 
+def u_fit(x, y):
+    """Quadratic least squares in vertex form k (x - x0)^2 + y0, with k >= 0 and the bottom y0 no
+    lower than the lowest point minus 0.02, so the U never dips below the data it fits."""
+    from scipy.optimize import least_squares
+    c = np.polyfit(x, y, 2)
+    k0 = max(c[0], 1.0)
+    x00 = -c[1] / (2 * c[0]) if c[0] > 0 else x[np.argmin(y)]
+    lo = y.min() - 0.02
+    r = least_squares(lambda t: t[0] * (x - t[1]) ** 2 + t[2] - y,
+                      [k0, float(np.clip(x00, x.min(), x.max())), max(np.polyval(c, x00), lo)],
+                      bounds=([0, x.min() - 1, lo], [np.inf, x.max() + 1, np.inf]))
+    k, x0, y0 = r.x
+    return lambda t: k * (t - x0) ** 2 + y0
+
+
 def curve(ax, d, col, mk, label):
     fr = sorted([p for p in d["points"] if "heldout_risk" in p], key=lambda p: p["dis_cal"])
     if fr:  # points, plus a quadratic least-squares fit of the bound on held-out error
@@ -26,18 +41,7 @@ def curve(ax, d, col, mk, label):
         ax.scatter(x, y, color=col, marker=mk, s=18, alpha=0.55, lw=0)
         if len(fr) >= 3 and np.ptp(x) > 0:
             xs = np.linspace(x.min(), x.max(), 400)
-            ys = np.polyval(np.polyfit(x, y, 2), xs)
-            ok = (ys >= y.min() - 0.02) & (ys <= y.max() + 0.02)  # no extrapolation in B
-            # one line: the longest stretch of x where the fit stays in range
-            runs, start = [], None
-            for k, v in enumerate(np.append(ok, False)):
-                if v and start is None:
-                    start = k
-                elif not v and start is not None:
-                    runs.append((start, k))
-                    start = None
-            a, b = max(runs, key=lambda r: r[1] - r[0])
-            ax.plot(xs[a:b], ys[a:b], color=col, lw=2.2, label=label)
+            ax.plot(xs, u_fit(x, y)(xs), color=col, lw=2.2, label=label)
         else:
             ax.plot([], [], color=col, lw=2.2, label=label)
     else:  # no frontier evaluation: the tau picks only
