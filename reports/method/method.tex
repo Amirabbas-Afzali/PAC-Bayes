@@ -316,75 +316,109 @@ VeRA has the same structure: $\Delta W = \Lambda_b B \Lambda_d A$ with frozen ra
 $\lambda_b$ initialised at 0 and $\lambda_d$ at $d_0 = 0.1$; at $\pref$ the gradient in $\lambda_d$
 vanishes.
 
-\subsection{Two-stage code}
+\subsection{Chain-rule codes}
 Split the coordinates into a \emph{first} block $w_1$ (LoRA: $B$; VeRA: $\lambda_b$) and a
-\emph{second} block $w_2$ (LoRA: $A - A_0$; VeRA: $\lambda_d - d_0$), and describe the adapter in two
-stages, each with the behavioural code of \S\ref{sec:code} in its own metric:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Stage 1.} Code $w_1$ in the calibration Fisher at $\pref$, restricted to the first
-        block: $F_1 = F_{[w_1, w_1]}$. Menu entry $k_1 = (\gamma_1, c_1, s_1)$; integer vector $q_1$;
-        decoded $\hat w_1$.
-  \item \textbf{Stage 2.} Code $w_2$ in the calibration Fisher of the second block at the model the
-        decoded stage 1 describes, $(\hat w_1, w_2 = 0)$, i.e.\ at $(\hat B, A_0)$:
-        \begin{equation}
-          F_2(\hat w_1) = \frac1N \sum_{x\in\Xcal} p(x)\bigl(1-p(x)\bigr)\, g^{(2)}_x g^{(2)\top}_x,
-          \qquad g^{(2)}_x = \nabla_{w_2}\, l_{(\hat w_1,\, w_2)}(x)\big|_{w_2 = 0},
-        \end{equation}
-        where $\hat B \neq 0$ makes $A$ matter. Menu entry $k_2 = (\gamma_2, c_2, s_2)$, integer vector
-        $q_2$, decoded $\hat w_2$. The candidate $\hat w_2 = 0$ (keep $A = A_0$) is always included.
-\end{enumerate}
-The certified hypothesis is $\what = (\hat w_1, \hat w_2)$.
+\emph{second} block $w_2$ (LoRA: $A - A_0$; VeRA: $\lambda_d - d_0$). A chain-rule code describes the
+adapter in $J$ stages. Stage $j$ codes one block (or what remains of it) with the behavioural code of
+\S\ref{sec:code}, in the calibration Fisher of that block at the model described by the stages
+decoded so far. For a block $b$ and a model $v$,
+\begin{equation}\label{eq:block-fisher}
+  F_b(v) = \frac1N \sum_{x\in\Xcal} p_v(x)\bigl(1-p_v(x)\bigr)\, g^{(b)}_x(v)\, g^{(b)}_x(v)^\top,
+  \qquad g^{(b)}_x(v) = \nabla_{w_b}\, l_{w}(x)\big|_{w = v},
+\end{equation}
+and stage $j$ picks a menu entry $k_j = (\gamma_j, c_j, s_j)$, rounds in the whitened coordinates of
+$F_{b_j}(\hat v_{j-1})$, and outputs an integer vector $q_j$ that updates the decoded model
+$\hat v_{j-1} \to \hat v_j$. The certified hypothesis is $\what = \hat v_J$.
 
 \begin{proposition}[validity]
-The chain-rule code is a valid prior. $F_2$ is a deterministic function of the decoded
-$q_1$ (through $\hat w_1$), $\pref$, the seed and the unlabelled $\Xcal$, never of $S$; so
-$P_2(\cdot \mid q_1)$ is a valid conditional prior and
-$\sum_{k_1, q_1} \sum_{k_2, q_2} \tfrac{1}{K_1} P_1(q_1)\, \tfrac{1}{K_2} P_2(q_2 \mid q_1) = 1$.
-The code length is
-\begin{equation}
-  C(\what) = \ln K_1 + \ln K_2 + \ell_{\mathrm{seed}}
-  + \ln\frac{1}{P_1(q_1)} + \ln\frac{1}{P_2(q_2 \mid q_1)},
+Any chain-rule code is a valid prior. The metric of stage $j$ is a deterministic function of
+$q_1, \dots, q_{j-1}$ (through $\hat v_{j-1}$), $\pref$, the seed and the unlabelled $\Xcal$, never
+of $S$; so $P_j(\cdot \mid q_{<j})$ is a valid conditional prior and
+$\sum \prod_{j} \tfrac{1}{K_j} P_j(q_j \mid q_{<j}) = 1$ over all $(k_j, q_j)_{j \le J}$. The code
+length is
+\begin{equation}\label{eq:chain-code}
+  C(\what) = \ell_{\mathrm{seed}} + \sum_{j=1}^{J} \Bigl(\ln K_j + \ln\frac{1}{P_j(q_j \mid q_{<j})}\Bigr),
 \end{equation}
-with the residual terms of \eqref{eq:code} added in each stage when $c > 0$, and \eqref{eq:occam}
-holds for every $(k_1, q_1, k_2, q_2)$ simultaneously.
+with the residual terms of \eqref{eq:code} added in a stage when $c_j > 0$, and \eqref{eq:occam}
+holds for every codeword simultaneously.
 \end{proposition}
-Both menus are the full $3 \times 5 \times 33$ menus ($K_1 = K_2 = 495$), paid for in full even
-though only a subset is searched.
+Every stage pays the full $3 \times 5 \times 33$ menu ($K_j = 495$), even though only a subset is
+searched.
+
+\paragraph{Two-stage code.} Stage 1 codes $w_1$ in $F_1(0)$, the calibration Fisher at $\pref$
+(decoded $\hat w_1$); stage 2 codes $w_2$ in $F_2(\hat w_1, 0)$, at $(\hat B, A_0)$, where
+$\hat B \neq 0$ makes $A$ matter. The candidate $\hat w_2 = 0$ (keep $A = A_0$) is always included.
+
+\subsection{Why two stages are not enough}
+On LoRA and VeRA the two-stage code certifies, but loses much of the trained behaviour: even at the
+finest resolutions its rounding disagrees with the trained adapter on $11$--$13\%$ of prompts on
+BeaverTails and $17$--$29\%$ on Aegis, and stage 2 contributes little. A diagnostic without rounding
+locates the loss. Let $P_1$ project onto the non-flat eigenvectors of $F_1(0)$, and
+$P_2(v)$ onto those of $F_2(v)$. Against the trained adapter (Llama Guard 3 1B, $n = 8$k):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $(w_1,\, P_2(w_1, 0)\, w_2)$, i.e.\ $B$ exact and $A$'s change projected onto the stage-2
+        span, disagrees on only $1$--$7\%$ of prompts and keeps the held-out error (e.g.\ Aegis LoRA
+        $0.124$ against $0.108$); stage 2's span is enough;
+  \item $(P_1 w_1,\, w_2)$, i.e.\ $B$ projected onto the stage-1 span with the \emph{trained} $A$,
+        disagrees on $15$--$31\%$: projecting $B$ is where the behaviour is lost. Only $1$--$3\%$ of
+        $\|B\|^2$ lies in the stage-1 span.
+\end{itemize}
+The reason is that $F_1(0)$ sees $B$ only through the random $A_0$ ($\nabla_B l$ at $\pref$ depends on
+$A_0$), while the trained $B$ acts through the trained $A$. The part of $B$ that matters is invisible
+at $\pref$; more calibration prompts (rank $\le N \ll u_1$) or damping stage 1 do not recover it
+(damping gave identical floors and bounds in all eight runs).
+
+\subsection{Three-stage code}
+The fix is to come back to $B$ once $A$ has moved:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Stage 1.} Code $w_1$ in $F_1(0)$ $\to$ $\hat w_1^{(1)}$.
+  \item \textbf{Stage 2.} Code $w_2$ in $F_2(\hat w_1^{(1)}, 0)$ $\to$ $\hat w_2$.
+  \item \textbf{Stage 3.} Code the remainder $r = w_1 - \hat w_1^{(1)}$ in the Fisher of the first block at
+        the model decoded so far, $F_1(\hat w_1^{(1)}, \hat w_2)$, i.e.\ at $(\hat B, \hat A)$, where
+        $B$'s gradients act through the moved $A$ $\to$ $\hat r$; set $\hat w_1 = \hat w_1^{(1)} + \hat r$.
+\end{enumerate}
+The certified hypothesis is $\what = (\hat w_1, \hat w_2)$, with code length \eqref{eq:chain-code}
+for $J = 3$ (it pays $3 \ln 495$). The candidate $\hat r = 0$ is always included, so the three-stage
+search contains the two-stage codewords (at $\ln K_3$ extra cost). The stage-3 span holds only about
+$1\%$ of $\|r\|^2$, but that is the part of $B$ the behaviour depends on.
 
 \subsection{Selection by behavioural disagreement}
-Stage 1 cannot be judged on its own: $(\hat B, A_0)$ is itself close to $\pref$, since $B$ acts
+No stage can be judged on its own: $(\hat B, A_0)$ is itself close to $\pref$, since $B$ acts
 through the random $A_0$. A cap on the training-error increase is also the wrong preservation
-criterion here: the trained LoRA's training error ($\approx 0.01$) is mostly memorisation that does
-not transfer, while the chain-rule linearisation keeps essentially all of its held-out behaviour.
-We therefore select on \emph{disagreement with the trained adapter on the calibration prompts},
-which uses no labels and none of $\Xfresh$:
+criterion here: the trained adapter's training error ($\approx 0.01$) is mostly memorisation that does
+not transfer. We therefore select on \emph{disagreement with the trained adapter on the calibration
+prompts}, which uses no labels and none of $\Xfresh$:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item For a few stage-1 resolutions $s_1$ (and $\gamma_1 = \tfrac12$, $c_1 = 0$): decode $\hat w_1$,
-        compute $F_2(\hat w_1)$ on $\Xcal$, and form the stage-2 candidates over a grid of
-        $(\gamma_2, s_2)$ with $c_2 = 0$, plus $\hat w_2 = 0$.
-  \item For every candidate final model, record its code length $C$ and its calibration
-        disagreement $d_{\mathrm{cal}} = \frac1N\sum_{x\in\Xcal}\mathbb{1}[h_{\what}(x) \neq h_w(x)]$
-        (one forward pass each).
+  \item For a few stage-1 resolutions $s_1$ ($\gamma_1 = \tfrac12$, $c_1 = 0$): decode
+        $\hat w_1^{(1)}$ and compute $F_2(\hat w_1^{(1)}, 0)$ on $\Xcal$.
+  \item For a few stage-2 resolutions $s_2$ ($\gamma_2 = \tfrac12$, $c_2 = 0$): decode $\hat w_2$ and
+        compute $F_1(\hat w_1^{(1)}, \hat w_2)$ on $\Xcal$.
+  \item Form the stage-3 candidates over a grid of $(\gamma_3, s_3)$ with $c_3 = 0$, plus $\hat r = 0$.
+        For every candidate final model, record its code length $C$ and its calibration disagreement
+        $d_{\mathrm{cal}} = \frac1N\sum_{x\in\Xcal}\mathbb{1}[h_{\what}(x) \neq h_w(x)]$.
   \item Keep the \emph{frontier}: the candidates with the shortest code at each disagreement level.
         Compute the exact training error and $B$ (at $\delta/2$) for the frontier points.
   \item For a cap $\tau$ fixed in advance, certify
-        $\what^\star = \argmin \{B(\what) : \what \in \text{frontier},\ d_{\mathrm{cal}}(\what) \le \tau\}$.
-  \item Certify the change $D$ of $\what^\star$ against $w$ on $\Xfresh$ exactly as in \S\ref{sec:D}.
+        $\what^\star = \argmin \{B(\what) : \what \in \text{frontier},\ d_{\mathrm{cal}}(\what) \le \tau\}$,
+        and its change $D$ against $w$ on $\Xfresh$ exactly as in \S\ref{sec:D}.
 \end{enumerate}
-Since every frontier point is a codeword of the same prior, any choice among them, including the
-cap and its use of $S$, leaves \eqref{eq:occam} valid.
+Every frontier point is a codeword of the same prior, so any choice among them, including the cap and
+its use of $S$, leaves \eqref{eq:occam} valid. When the calibration prompts are borrowed from another
+dataset (the small datasets), every stage uses the prompts of the stage-1 Fisher.
 
 \begin{algorithm}[t]
-\caption{Chain-rule behavioural code (LoRA / VeRA)}\label{alg:chain}
+\caption{Three-stage chain-rule behavioural code (LoRA / VeRA)}\label{alg:chain}
 \begin{algorithmic}[1]
 \Require trained $w = (w_1, w_2)$, $\pref$, $S$, $\Xcal$, $\Xfresh$, cap $\tau$, $\delta$
-\State $F_1 \gets$ calibration Fisher at $\pref$, first block
+\State $F_1 \gets$ calibration Fisher of the first block at $\pref$
 \For{each stage-1 resolution $s_1$}
-  \State round $w_1$ in $F_1$ $\to (q_1, \hat w_1)$
-  \State $F_2 \gets$ calibration Fisher of the second block at $(\hat w_1, 0)$
-  \For{$\hat w_2 = 0$ and each $(\gamma_2, s_2)$}
-     \State round $w_2$ in $F_2$ $\to (q_2, \hat w_2)$; $\what \gets (\hat w_1, \hat w_2)$
-     \State record $C(\what)$ and $d_{\mathrm{cal}}(\what)$
+  \State round $w_1$ in $F_1$ $\to (q_1, \hat w_1^{(1)})$; \ $F_2 \gets$ second-block Fisher at $(\hat w_1^{(1)}, 0)$
+  \For{each stage-2 resolution $s_2$}
+     \State round $w_2$ in $F_2$ $\to (q_2, \hat w_2)$; \ $F_3 \gets$ first-block Fisher at $(\hat w_1^{(1)}, \hat w_2)$
+     \For{$\hat r = 0$ and each $(\gamma_3, s_3)$}
+        \State round $w_1 - \hat w_1^{(1)}$ in $F_3$ $\to (q_3, \hat r)$; \ $\what \gets (\hat w_1^{(1)} + \hat r,\ \hat w_2)$
+        \State record $C(\what)$ by \eqref{eq:chain-code} and $d_{\mathrm{cal}}(\what)$
+     \EndFor
   \EndFor
 \EndFor
 \State frontier $\gets$ shortest code at each $d_{\mathrm{cal}}$; exact $\Rhat_S$ and $B$ (at $\delta/2$) on it
@@ -394,13 +428,14 @@ cap and its use of $S$, leaves \eqref{eq:occam} valid.
 \end{algorithm}
 
 \begin{remark}[what the experiments show so far]
-On Llama Guard 3 1B / BeaverTails (LoRA $r = 1$) the chain-rule code gives the first non-vacuous LoRA
-certificates (e.g.\ $n = 25$k, $\tau = 0.15$: $B = 0.38$, held-out error $0.193$ against $0.170$ for
-the trained adapter and $0.297$ for $\pref$). Two limitations: (i) calibration disagreement has a
-floor of $\approx 0.13$ even at the finest resolutions, because stage 1 can only describe $B$ within
-the span of the $N$ calibration gradients; (ii) stage 2 contributes little (the best points keep only
-a handful of $A$ coordinates), plausibly because the trained $A$ was learnt together with the trained
-$B$, not with $\hat B$.
+Llama Guard 3 1B, seed 1, $n = 25$k. The three-stage code certifies LoRA on BeaverTails at the trained
+adapter's own held-out error ($B = 0.44$ at held-out $0.169$, against $0.170$ trained and $0.297$ for
+$\pref$; $B = 0.38$ at $0.175$). On Aegis it lowers the disagreement floor from $0.24$ to $0.13$
+(LoRA) and from $0.17$ to $0.12$ (VeRA), and the held-out error of non-vacuous certificates from
+$0.28$ to $0.18$ (LoRA, $B = 0.46$) and from $0.23$ to $0.18$ (VeRA, $B = 0.46$); a gap of about
+$0.07$ to the trained adapters ($0.10$) remains. On BeaverTails VeRA, already well described by two
+stages, it changes nothing. $D$ for these points is large ($0.15$--$0.20$), since it counts flips in
+both directions.
 \end{remark}
 
 \section{Settings used}
@@ -412,7 +447,10 @@ Menu (each stage) & $\gamma \in \{\frac12, \frac38, \frac14\}$, $c \in \{0, 10^{
 Prior mixture & spike-and-slab ($33 \times 8$) and rank-ordered ($33 \times 5$) components \\
 Preservation cap & main: $\tau = 0.05$ on predicted training-error increase; \\
                  & chain rule: $\tau$ on calibration disagreement \\
-Calibration prompts & Aegis: validation split ($N = 1{,}394$); BeaverTails: $N = 2{,}000$ held-out pool rows \\
+Calibration prompts & Aegis: validation split ($N = 1{,}394$); BeaverTails: $N = 2{,}000$ held-out pool rows; \\
+                    & small datasets (Egida, OpenAI Moderation): borrowed from Aegis or BeaverTails \\
+Chain-rule search & stage 1: 4 resolutions; stage 2: 2 resolutions ($\gamma = \frac12$); \\
+                  & stage 3: $\gamma \in \{\frac12, \frac14\}$ $\times$ 9 resolutions, plus $\hat r = 0$ \\
 Fresh prompts & $m = 2{,}000$ from a fixed reserve outside $S$ (also $500, 1{,}000$ reported) \\
 Large adapters & $u > 16{,}384$: low-rank metric from calibration gradients; damped residual \\
 \bottomrule
