@@ -1,0 +1,57 @@
+"""Two-stage vs three-stage chain-rule certificates (Llama Guard 3 1B, seed 1): certified bound
+against held-out error along each code's trade-off curve, per dataset (rows) and adapter / n
+(columns). Dashed: trained adapter; dotted: pi_ref; grey band: vacuous.
+
+    python scripts/plots/plot_chain3.py <experiments dir> <out.png>
+"""
+import json
+import os
+import sys
+
+import matplotlib.pyplot as plt
+
+E, OUT = sys.argv[1], sys.argv[2]
+ROWS = [("BeaverTails", "BeaverTails"), ("Aegis-AI-Content-Safety-Dataset-2.0", "Aegis 2.0")]
+COLS = [("lora_r1", 8000, "LoRA r = 1", "n = 8k"), ("lora_r1", 24984, "LoRA r = 1", "n = 25k"),
+        ("vera_r256", 8000, "VeRA r = 256", "n = 8k"), ("vera_r256", 24984, "VeRA r = 256", "n = 25k")]
+TWO, THREE, INK, SHADE = "#f2a541", "#5b3ab0", "#191919", "#ececec"
+
+
+def curve(ax, d, col, mk, label):
+    fr = sorted([p for p in d["points"] if "heldout_risk" in p], key=lambda p: p["dis_cal"])
+    if fr:
+        ax.plot([p["heldout_risk"] for p in fr], [min(p["B"], 1) for p in fr], color=col, marker=mk,
+                ms=4, lw=1.6, label=label)
+    else:  # no frontier evaluation: the tau picks only
+        pts = {(r["heldout_risk"], r["B"]) for r in d["results"] if "B" in r}
+        ax.scatter([h for h, _ in pts], [b for _, b in pts], color=col, marker=mk, s=30, label=label)
+
+
+fig, axes = plt.subplots(2, 4, figsize=(17, 7.6), sharey=True)
+for i, (ds, dl) in enumerate(ROWS):
+    for j, (tag, n, an, nl) in enumerate(COLS):
+        ax = axes[i, j]
+        run = f"{E}/{ds}/Llama-Guard-3-1B/sweep/{tag}_n_{n}_e6_s_1"
+        two = next((f"{run}/{f}" for f in ("chain_certify_sweep.json", "chain_certify.json")
+                    if os.path.exists(f"{run}/{f}")), None)
+        if two:
+            curve(ax, json.load(open(two)), TWO, "o", "Two-stage code (B, then A)")
+        d3 = json.load(open(f"{run}/chain3_certify.json"))
+        curve(ax, d3, THREE, "s", "Three-stage code (B, A, then B again)")
+        ref = [x for x in json.load(open(f"{run}/trajectory.json"))["rows"] if x["epoch"] == -1][0]
+        ax.axvline(d3["trained"]["heldout_risk"], color=INK, ls="--", lw=1.2,
+                   label="Trained adapter, held-out error")
+        ax.axvline(ref["heldout_risk"], color=INK, ls=":", lw=1.2, label="π_ref, held-out error")
+        ax.axhspan(0.5, 1.04, color=SHADE, zorder=0)
+        ax.set_ylim(0.2, 1.04)
+        ax.set_title(f"Llama Guard 3 1B · {dl} · {an} · {nl}", loc="left", fontsize=9.5, color=INK)
+        ax.grid(alpha=0.25)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        if i == 1:
+            ax.set_xlabel("Held-out error")
+    axes[i, 0].set_ylabel("Certified bound")
+h, l = axes[1, 0].get_legend_handles_labels()
+fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=9.5)
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+fig.savefig(OUT, dpi=150)
