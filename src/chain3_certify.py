@@ -36,12 +36,12 @@ import numpy as np
 from transformers import set_seed
 
 import project_certify as pc
-from chain_certify import Signs, a_fisher, blocks
+from chain_certify import Signs, a_fisher, blocks, eval_data
 from preference.metric import DAMPS, Metric, code_length_damped
 from preference.occam import occam_bound
 from preference.whitened import GAMMAS, S_GRID_FINE
 from preserve_certify import kl_upper
-from select_certify import final_w, training_set
+from select_certify import final_w
 
 
 def parse_args():
@@ -64,6 +64,8 @@ def parse_args():
     p.add_argument("--grad_batch_size", type=int, default=4)
     p.add_argument("--grad_max_tokens", type=int, default=4096)
     p.add_argument("--delta", type=float, default=0.05)
+    p.add_argument("--fisher_dir", default=None, help="Stage-1 Fisher from elsewhere (same frame); its "
+                                                      "calibration prompts are used by every stage.")
     return p.parse_args()
 
 
@@ -78,7 +80,11 @@ def main():
     _, w = final_w(args.traj_dir)
     t0 = time.time()
 
-    fz = np.load(os.path.join(traj["fisher_dir"], "fisher.npz"))
+    data = eval_data(cfg, traj, args)
+    p_cal, p_s, safe_s, safe_h = data["p_cal"], data["p_s"], data["safe_s"], data["safe_h"]
+    p_h, p_f, cal_ds = data["p_h"], data["p_f"], data["cal_ds"]
+    n = len(p_s)
+    fz = np.load(os.path.join(data["fisher_dir"], "fisher.npz"))
     if "G" not in fz.files:
         raise SystemExit("needs the calibration gradients G (large-frame Fisher)")
     judge = pc.Judge(cfg, args.batch_size)
@@ -88,27 +94,14 @@ def main():
     m1 = Metric.from_gradients(fz["G"][:, one], fz["l0"])
     del fz
     print(f"[stage 1] u1 = {len(one)}, u2 = {len(two)}; Fisher rank {len(m1.phi)}", flush=True)
-
-    cal = pc.load_calibration(cfg["dataset_name"], None, 0)
-    p_cal = list(pc.judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])[0])
-    p_s, safe_s = training_set(cfg)
-    n = len(p_s)
-    pool, _ = pc.load_splits(cfg["dataset_name"])
-    h_idx = pc.reporting_heldout(cfg, len(pool), args.max_heldout)
-    p_h, y_h = pc.judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
-    safe_h = np.array(list(y_h), bool)
-    if not cfg.get("reserve"):
-        raise SystemExit("needs a run with a reserve (fresh prompts for D)")
-    fresh_c = pc.reserve_split(len(pool), cfg["reserve"], cfg["subsample_seed"])[1]
-    fresh = np.random.default_rng(777).permutation(fresh_c)[:args.m].tolist()
-    p_f = list(pc.judge_prompts(pool.select(fresh), cfg["base_model"], cfg["dataset_name"])[0])
     sign = Signs(judge, {"cal": p_cal, "S": p_s, "held": list(p_h), "fresh": p_f})
     err = lambda wv, part, safe: float(np.mean(sign(wv, part) != ~safe))  # noqa: E731
 
     ref_cal = sign(w, "cal")
     trained = {"train_risk": err(w, "S", safe_s), "heldout_risk": err(w, "held", safe_h)}
     print(f"[trained] train {trained['train_risk']:.3f} held-out {trained['heldout_risk']:.3f}", flush=True)
-    out = {"config": vars(args), "traj_config": cfg, "n": n, "K": K, "trained": trained,
+    out = {"config": vars(args), "traj_config": cfg, "fisher_dir": data["fisher_dir"],
+           "cal_dataset": cal_ds, "n": n, "K": K, "trained": trained,
            "points": [], "results": []}
 
     def full(b, a):
@@ -126,7 +119,7 @@ def main():
         s1 = S_GRID_FINE[j1]
         q1, q1r, b1 = m1.quantise(w[one], 0.5, 0.0, s1, z1)
         c1 = code_length_damped(q1, q1r, s1, K, cfg["seed"])
-        m2 = a_fisher(cfg, full(b1, 0.0), two, p_cal, args, "second")
+        m2 = a_fisher(cfg, full(b1, 0.0), two, p_cal, args, "second", cal_ds)
         if not len(m2.phi):
             print(f"[stage 1] s {s1:.4g}: B1 = 0, nothing to expand", flush=True)
             continue
@@ -136,7 +129,7 @@ def main():
             q2, q2r, a_hat = m2.quantise(w[two], 0.5, 0.0, s2, z2)
             code2, nnz2 = stage_nats(q2, q2r, s2)
             t3 = time.time()
-            m3 = a_fisher(cfg, full(b1, a_hat), one, p_cal, args, "first")
+            m3 = a_fisher(cfg, full(b1, a_hat), one, p_cal, args, "first", cal_ds)
             r = w[one] - b1
             z3 = m3.project(r)
             share = float(np.dot(m3.lift(z3), m3.lift(z3)) / max(np.dot(r, r), 1e-300))

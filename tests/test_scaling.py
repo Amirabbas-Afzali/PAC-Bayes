@@ -637,3 +637,57 @@ def test_chain3_certify_end_to_end(tmp_path, tok, monkeypatch, traj, adapter_typ
     loose = [r for r in p["results"] if r["tau"] == 1.0][0]
     assert 0 <= loose["train_risk"] <= loose["B"] <= 1 and set(loose["D"]) == {"5", "10"}
     assert (out / "chain3_certify_w_hat_tau1.0.npy").exists()
+
+
+def test_chain3_small_dataset_borrowed_fisher(tmp_path, tok, monkeypatch, traj):
+    """A run trained on a whole small pool (heldout_source = test) with a Fisher from elsewhere:
+    held-out and fresh prompts come from the test split; every stage uses that Fisher's dataset's
+    calibration prompts; a Fisher for another frame is refused."""
+    import shutil
+
+    from datasets import Dataset
+
+    seen = run_trajectory(tmp_path, tok, monkeypatch, traj, adapter_type="lora", rank=1,
+                          dense_max=50, extra=["--reserve", "20", "--group", "sweep"], group="sweep")
+    out, base = seen["out"], seen["base"]
+    res = json.loads((out / "trajectory.json").read_text())
+    res["config"].update(heldout_source="test", reserve=0, max_heldout=None)
+    (out / "trajectory.json").write_text(json.dumps(res))
+    bt = "PKU-Alignment/BeaverTails"
+    fd = tmp_path / "borrowed_fisher"
+    shutil.copytree(res["fisher_dir"], fd)
+    meta = json.loads((fd / "fisher_meta.json").read_text())
+    meta["config"]["dataset_name"] = bt
+    (fd / "fisher_meta.json").write_text(json.dumps(meta))
+    for m in ("project_certify", "select_certify", "preserve_certify", "chain_certify", "chain3_certify"):
+        sys.modules.pop(m, None)
+    import chain3_certify as c3
+    import project_certify as pc
+
+    aegis = "nvidia/Aegis-AI-Content-Safety-Dataset-2.0"
+    asked = []
+    monkeypatch.setattr(pc, "build_adapter", lambda *a, **k: copy.deepcopy(base))
+    pool = Dataset.from_dict({"i": list(range(60))})
+    test = Dataset.from_dict({"i": list(range(100, 112))})
+    monkeypatch.setattr(pc, "load_splits", lambda name: (pool, test))
+    monkeypatch.setattr(pc, "judge_prompts", lambda ds, m, d: (
+        [f"<bos> w{i % 40} w{(3 * i) % 40}" for i in ds["i"]], [bool(i % 2) for i in ds["i"]]))
+    monkeypatch.setattr(pc, "load_calibration", lambda name, n, seed: (
+        asked.append(name), Dataset.from_dict({"i": list(range(200, 230))}))[1])
+    monkeypatch.setattr(pc, "load_tokenizer", lambda *a, **k: tok)
+    monkeypatch.setattr(pc, "MAX_MODEL_LEN", {aegis: 64, bt: 64})
+    sv = np.load(out / "w.npz")
+    np.savez(out / "w.npz", w=sv["w"] * 400, epoch=sv["epoch"])
+    argv = ["chain3_certify.py", "--traj_dir", str(out), "--taus", "1.0", "--s1_index", "0",
+            "--s2_index", "16", "--s3_index", "32", "--m", "100", "--ms_report", "5",
+            "--max_heldout", "2000", "--fisher_dir", str(fd)]
+    monkeypatch.setattr(sys, "argv", argv)
+    c3.main()
+    p = json.loads((out / "chain3_certify.json").read_text())
+    assert p["cal_dataset"] == bt and set(asked) == {bt} and p["fisher_dir"] == str(fd)
+    r = p["results"][0]
+    assert set(r["D"]) == {"5", "12"}  # all 12 test prompts are the fresh prompts
+    meta["config"]["seed"] = 2  # another frame
+    (fd / "fisher_meta.json").write_text(json.dumps(meta))
+    with pytest.raises(SystemExit):
+        c3.main()

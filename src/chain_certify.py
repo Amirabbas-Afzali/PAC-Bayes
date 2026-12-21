@@ -44,7 +44,7 @@ from preference.metric import DAMPS, Metric, code_length_damped
 from preference.occam import occam_bound
 from preference.whitened import GAMMAS, S_GRID_FINE
 from preserve_certify import kl_upper
-from select_certify import final_w, training_set
+from select_certify import check_fisher_frame, final_w, training_set
 
 SECOND = ("lora_A", "vera_lambda_d")  # zero gradient at pi_ref: coded in stage 2
 
@@ -72,6 +72,10 @@ def parse_args():
     p.add_argument("--grad_batch_size", type=int, default=4)
     p.add_argument("--grad_max_tokens", type=int, default=4096)
     p.add_argument("--delta", type=float, default=0.05)
+    p.add_argument("--fisher_dir", default=None,
+                   help="Stage-1 Fisher from elsewhere (same model, adapter and seed; e.g. computed on "
+                        "another dataset's calibration prompts). Its calibration prompts are then used "
+                        "for every later stage too.")
     return p.parse_args()
 
 
@@ -110,7 +114,48 @@ def coarsest_within(feasible, n_grid):  # (kept for reference; the frontier sear
     return lo
 
 
-def a_fisher(cfg, w_stage1, two_idx, prompts, args, which="second"):
+def cal_max_len(cfg, cal_ds):
+    return pc.MAX_MODEL_LEN.get(cal_ds) or pc.MAX_MODEL_LEN[cfg["dataset_name"]]
+
+
+def eval_data(cfg, traj, args):
+    """Everything but the model: the stage-1 Fisher's directory and calibration dataset, the
+    calibration prompts (those of that Fisher, used by every stage and for selection), S, the
+    labelled held-out prompts (reporting) and the fresh unlabelled prompts (D only).
+
+    Held-out and fresh prompts come from the reserve (n-sweep runs) or, for runs trained on a whole
+    small pool (heldout_source = test), from the dataset's own test split, as preserve_certify does."""
+    fisher_dir = getattr(args, "fisher_dir", None) or traj["fisher_dir"]
+    if fisher_dir != traj["fisher_dir"]:
+        check_fisher_frame(fisher_dir, cfg)
+    meta = os.path.join(fisher_dir, "fisher_meta.json")
+    fds = json.load(open(meta))["config"].get("dataset_name") if os.path.exists(meta) else None
+    cal_ds = fds or cfg.get("cal_dataset") or cfg["dataset_name"]
+    cal = pc.load_calibration(cal_ds, None, 0)
+    p_cal = list(pc.judge_prompts(cal, cfg["base_model"], cal_ds)[0])
+    p_s, safe_s = training_set(cfg)
+    pool, test = pc.load_splits(cfg["dataset_name"])
+    if cfg.get("heldout_source") == "test":
+        h_ds = test
+        if args.max_heldout and args.max_heldout < len(test):  # the subset setup_evaluation uses
+            h_ds = test.select(sorted(np.random.default_rng(54321).choice(
+                len(test), size=args.max_heldout, replace=False).tolist()))
+        f_ds, cand = test, list(range(len(test)))
+    else:
+        h_ds = pool.select(pc.reporting_heldout(cfg, len(pool), args.max_heldout))
+        if not cfg.get("reserve"):
+            raise SystemExit("needs a run with a reserve (fresh prompts for D)")
+        f_ds, cand = pool, pc.reserve_split(len(pool), cfg["reserve"], cfg["subsample_seed"])[1]
+    p_h, y_h = pc.judge_prompts(h_ds, cfg["base_model"], cfg["dataset_name"])
+    fresh = np.random.default_rng(777).permutation(cand)[:args.m].tolist()
+    p_f = list(pc.judge_prompts(f_ds.select(fresh), cfg["base_model"], cfg["dataset_name"])[0])
+    print(f"[data] calibration {len(p_cal)} ({cal_ds.split('/')[-1]}) | S {len(p_s)} | held-out "
+          f"{len(p_h)} | fresh {len(p_f)}", flush=True)
+    return {"fisher_dir": fisher_dir, "cal_ds": cal_ds, "p_cal": p_cal, "p_s": p_s, "safe_s": safe_s,
+            "p_h": list(p_h), "safe_h": np.array(list(y_h), bool), "p_f": p_f}
+
+
+def a_fisher(cfg, w_stage1, two_idx, prompts, args, which="second", cal_ds=None):
     """Calibration gradients of the verdict w.r.t. one block (default: the stage-2 block) at the
     model w_stage1 and the metric they define. two_idx: that block's coordinates (size check)."""
     model = pc.build_judge_model(cfg).to(torch.float32).eval()
@@ -121,7 +166,7 @@ def a_fisher(cfg, w_stage1, two_idx, prompts, args, which="second"):
     tok = pc.load_tokenizer(cfg["base_model"], fix_mistral_regex=True)
     sorted_p, _ = pc.by_length(prompts)
     G, l0 = per_example_gradients(model, sub, tok, sorted_p, *verdict_token_ids(tok),
-                                  args.grad_batch_size, pc.MAX_MODEL_LEN[cfg["dataset_name"]],
+                                  args.grad_batch_size, cal_max_len(cfg, cal_ds or cfg["dataset_name"]),
                                   add_special_tokens=True, out_dtype=np.float32,
                                   max_batch_tokens=args.grad_max_tokens)
     del model
@@ -145,8 +190,14 @@ def main():
     _, w = final_w(args.traj_dir)
     t0 = time.time()
 
-    # stage-1 metric: the run's calibration Fisher at pi_ref, restricted to the stage-1 block
-    fz = np.load(os.path.join(traj["fisher_dir"], "fisher.npz"))
+    # data first: the stage-1 Fisher may come from elsewhere (--fisher_dir), with its own prompts
+    data = eval_data(cfg, traj, args)
+    p_cal, p_s, safe_s, safe_h = data["p_cal"], data["p_s"], data["safe_s"], data["safe_h"]
+    p_h, p_f, cal_ds = data["p_h"], data["p_f"], data["cal_ds"]
+    n = len(p_s)
+
+    # stage-1 metric: the calibration Fisher at pi_ref, restricted to the stage-1 block
+    fz = np.load(os.path.join(data["fisher_dir"], "fisher.npz"))
     if "G" not in fz.files:
         raise SystemExit("needs the calibration gradients G (large-frame Fisher)")
     judge = pc.Judge(cfg, args.batch_size)
@@ -159,21 +210,6 @@ def main():
     m1 = Metric.from_gradients(G[:, one], fz["l0"])
     del G, fz
     print(f"[stage 1] u1 = {len(one)}, u2 = {len(two)}; Fisher rank {len(m1.phi)}", flush=True)
-
-    # prompts: calibration (selection), S (training error), held-out (report), fresh (D only)
-    cal = pc.load_calibration(cfg["dataset_name"], None, 0)
-    p_cal = list(pc.judge_prompts(cal, cfg["base_model"], cfg["dataset_name"])[0])
-    p_s, safe_s = training_set(cfg)
-    n = len(p_s)
-    pool, _ = pc.load_splits(cfg["dataset_name"])
-    h_idx = pc.reporting_heldout(cfg, len(pool), args.max_heldout)
-    p_h, y_h = pc.judge_prompts(pool.select(h_idx), cfg["base_model"], cfg["dataset_name"])
-    safe_h = np.array(list(y_h), bool)
-    if not cfg.get("reserve"):
-        raise SystemExit("needs a run with a reserve (fresh prompts for D)")
-    fresh_c = pc.reserve_split(len(pool), cfg["reserve"], cfg["subsample_seed"])[1]
-    fresh = np.random.default_rng(777).permutation(fresh_c)[:args.m].tolist()
-    p_f = list(pc.judge_prompts(pool.select(fresh), cfg["base_model"], cfg["dataset_name"])[0])
     sign = Signs(judge, {"cal": p_cal, "S": p_s, "held": list(p_h), "fresh": p_f})
     err = lambda wv, part, safe: float(np.mean(sign(wv, part) != ~safe))  # noqa: E731
 
@@ -185,7 +221,8 @@ def main():
           f"(A0, B) disagrees with it on {np.mean(sign(w1, 'cal') != ref_cal):.3f} of calibration "
           f"prompts, pi_ref on {np.mean(sign(np.zeros_like(w), 'cal') != ref_cal):.3f}", flush=True)
     z1 = m1.project(w[one])
-    out = {"config": vars(args), "traj_config": cfg, "n": n, "K1": K1, "K2": K2,
+    out = {"config": vars(args), "traj_config": cfg, "fisher_dir": data["fisher_dir"],
+           "cal_dataset": cal_ds, "n": n, "K1": K1, "K2": K2,
            "trained": trained, "points": [], "results": []}
 
     # ---- the trade-off: stage-1 resolutions x stage-2 roundings, each final model's code and its
@@ -200,7 +237,7 @@ def main():
                 w1h = np.zeros_like(w)
                 w1h[one] = b_hat
                 t1 = time.time()
-                m2 = a_fisher(cfg, w1h, two, p_cal, args)
+                m2 = a_fisher(cfg, w1h, two, p_cal, args, cal_ds=cal_ds)
                 print(f"[stage 1] g {g1} c {c1:g} s {s1:.4g}: code {code1['total']:.0f} nats, nnz "
                       f"{code1['nonzero']} | Fisher at (A0, B_hat): rank {len(m2.phi)}, "
                       f"{time.time() - t1:.0f}s", flush=True)
