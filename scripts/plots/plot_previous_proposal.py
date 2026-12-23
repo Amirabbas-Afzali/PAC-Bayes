@@ -105,6 +105,6 @@ for ax in axes:
     ax.grid(alpha=0.25)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-fig.suptitle("Previous proposal · Llama Guard 3 1B · Aegis 2.0", x=0.01, ha="left", fontsize=12, color=INK)
+fig.suptitle("Llama Guard 3 1B · Aegis 2.0", x=0.01, ha="left", fontsize=12, color=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.95))
 fig.savefig(OUT, dpi=160)
