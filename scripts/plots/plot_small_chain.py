@@ -72,7 +72,7 @@ for i, (ds, dl) in enumerate(ROWS):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
         if i == 1:
-            ax.set_xlabel("Held-out error (test split)")
+            ax.set_xlabel("Held-out error")
     axes[i, 0].set_ylabel("Certified bound")
 h, l = axes[1, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=9.5)
