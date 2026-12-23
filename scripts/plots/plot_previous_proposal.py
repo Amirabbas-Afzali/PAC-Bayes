@@ -62,8 +62,7 @@ for name, f, col in parts:
     ax.barh(y, v, left=left, color=col, height=0.55, label=name, edgecolor="white", lw=1)
     left += v
 for yi, (_, e) in zip(y, rows):
-    share = e["parts_nats"]["precision"] / e["code_nats"]
-    ax.text(left[list(y).index(yi)] * 1.0 + 40, yi, f"{e['code_nats']:,.0f} nats ({share:.0%} precision)",
+    ax.text(left[list(y).index(yi)] * 1.0 + 40, yi, f"{e['code_nats']:,.0f} nats",
             va="center", fontsize=8.5, color=INK2)
 ax.set_yticks(y, [r for r, _ in rows])
 ax.set_xlim(0, 6400)
